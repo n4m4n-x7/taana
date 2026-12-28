@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAANA — Craft Commerce &amp; Provenance for Uttar Pradesh</title>
+  <meta name="description" content="Static interactive preview of TAANA — Craft Passport, capacity-aware wholesale, and ODOP craft commerce for Uttar Pradesh (Hack Uttar Pradesh 2026 · Team QUAD)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #173F35;
+      --forest-hover: #12332B;
+      --ink: #172D27;
+      --ivory: #F8F6EF;
+      --linen: #EEE9DE;
+      --terracotta: #A44832;
+      --brass: #A17A48;
+      --charcoal: #202924;
+      --subdued: #626D64;
+      --border: #DCDDD3;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--ivory); color: var(--charcoal); }
+    body { margin: 0; font-family: "Manrope", "Noto Sans Devanagari", system-ui, sans-serif; line-height: 1.55; background: var(--ivory); color: var(--charcoal); }
+    h1, h2, h3 { font-family: "Instrument Serif", "Noto Sans Devanagari", Georgia, serif; letter-spacing: -0.02em; color: var(--ink); font-weight: 400; margin: 0; }
+    a { color: inherit; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .banner { background: var(--linen); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--charcoal); padding: 7px 0; }
+    .banner .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .dot { display: inline-block; width: 6px; height: 6px; border-radius: 99px; background: var(--brass); margin-right: 6px; vertical-align: middle; }
+    header { position: sticky; top: 0; z-index: 30; background: rgba(248,246,239,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav-bar { height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Instrument Serif", serif; font-size: 22px; letter-spacing: 0.14em; color: var(--ink); }
+    nav { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+    nav a { text-decoration: none; color: var(--charcoal); }
+    nav a:hover { color: var(--forest); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; font-size: 14px; font-weight: 500; padding: 11px 20px; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: background 0.15s, border-color 0.15s; }
+    .btn-primary { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
+    .btn-primary:hover { background: var(--forest-hover); }
+    .btn-outline { background: transparent; color: var(--forest); border-color: var(--forest); }
+    .btn-outline:hover { background: rgba(23,63,53,0.06); }
+    .btn-accent { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+    .btn-lang { padding: 6px 12px; font-size: 12px; background: var(--white); border: 1px solid var(--border); border-radius: 6px; color: var(--charcoal); cursor: pointer; }
+    .hero { padding: 56px 0 80px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+    .kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); font-weight: 600; margin: 0 0 14px; }
+    .hero h1 { font-size: clamp(46px, 6.2vw, 76px); line-height: 0.98; }
+    .hero h1 em { color: var(--forest); font-style: italic; }
+    .hero p.lead { font-size: 17px; max-width: 440px; color: rgba(32,41,36,0.86); margin: 24px 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-img { border-radius: 10px; border: 1px solid var(--border); overflow: hidden; background: var(--linen); aspect-ratio: 4/5; max-height: 640px; width: 100%; }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .caption { font-size: 11px; color: var(--subdued); margin-top: 8px; display: flex; justify-content: space-between; gap: 12px; }
+    section.band { padding: 72px 0; border-top: 1px solid var(--border); }
+    section.white { background: rgba(255,255,255,0.62); }
+    section.forest { background: var(--forest); color: var(--ivory); border-top: none; }
+    section.forest h2, section.forest h3 { color: var(--ivory); }
+    .sec-head { max-width: 680px; margin-bottom: 36px; }
+    .sec-head h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.06; margin-bottom: 10px; }
+    .sec-head p { color: var(--subdued); margin: 0; font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .product-card { text-decoration: none; display: block; }
+    .product-card .frame { aspect-ratio: 3/4; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); background: var(--linen); }
+    .product-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .product-card:hover img { transform: scale(1.03); }
+    .product-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 10px; }
+    .product-meta h3 { font-size: 20px; }
+    .product-meta span { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .sub { font-size: 12px; color: var(--subdued); }
+    .dist-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 36px; align-items: start; }
+    .dist-list { border-top: 1px solid var(--border); }
+    .dist-btn { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 14px 10px; display: flex; justify-content: space-between; align-items: baseline; cursor: pointer; text-align: left; font-family: inherit; }
+    .dist-btn.active { background: var(--linen); }
+    .dist-btn .dname { font-family: "Instrument Serif", serif; font-size: 24px; color: var(--ink); }
+    .dist-btn.active .dname { color: var(--forest); }
+    .dist-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .dist-panel img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+    .verify-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 28px; align-items: start; }
+    .chip { font-family: ui-monospace, monospace; font-size: 11px; padding: 6px 10px; border: 1px solid var(--border); background: var(--ivory); border-radius: 6px; cursor: pointer; }
+    .chip:hover { border-color: var(--forest); }
+    .input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; background: var(--white); }
+    .badge { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background: var(--linen); color: var(--charcoal); }
+    .badge-ok { background: #E6F1ED; border-color: rgba(23,63,53,0.25); color: var(--forest); }
+    .badge-rev { background: #FAF2E3; border-color: rgba(161,122,72,0.35); color: #6B4F29; }
+    .badge-bad { background: rgba(164,72,50,0.1); border-color: rgba(164,72,50,0.35); color: var(--terracotta); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subdued); background: rgba(238,233,222,0.6); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .calc-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .calc-controls label { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .diagram-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .diagram-grid img { width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--white); display: block; }
+    footer { background: var(--ink); color: var(--ivory); padding: 48px 0 32px; margin-top: 40px; }
+    footer p { color: rgba(248,246,239,0.72); font-size: 13px; }
+    .timeline { list-style: none; padding: 0; margin: 14px 0 0; border-left: 1px solid var(--border); padding-left: 16px; }
+    .timeline li { margin-bottom: 10px; font-size: 12px; }
+    @media (max-width: 900px) {
+      .hero-grid, .dist-grid, .verify-grid, .dist-panel { grid-template-columns: 1fr; }
+      .grid-3, .diagram-grid, .calc-controls { grid-template-columns: 1fr; }
+      nav a.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="container">
+      <span><span class="dot"></span><strong>GitHub Pages Static Preview</strong> — Interactive showcase of TAANA. Full-stack Next.js 16 + PostgreSQL + Auth + Gemini backend runs on Vercel/Neon or locally via <code>npm run dev</code>.</span>
+      <a href="https://github.com/n4m4n-x7/taana" style="font-weight:600;text-decoration:underline;text-underline-offset:3px;">View Full Source on GitHub →</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo">
+        <img src="brand/taana-mark.svg" alt="" width="28" height="28" />
+        <span data-i18n="brand">TAANA</span>
+      </a>
+      <nav>
+        <a href="#collection" class="hide-sm" data-i18n="nav_explore">Collection</a>
+        <a href="#districts" class="hide-sm" data-i18n="nav_districts">Districts</a>
+        <a href="#verify" class="hide-sm" data-i18n="nav_verify">Craft Passport</a>
+        <a href="#wholesale" class="hide-sm" data-i18n="nav_wholesale">Wholesale Engine</a>
+        <a href="#architecture" class="hide-sm">Architecture</a>
+        <button id="langBtn" class="btn-lang" type="button">हिन्दी</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker">Hack Uttar Pradesh 2026 · Team QUAD · ODOP Tech</p>
+          <h1 id="heroHeadline">Made by hand.<br /><em>Known by name.</em></h1>
+          <p class="lead" data-i18n="hero_sub">Discover the crafts of Uttar Pradesh, meet the people behind them, and trace each piece back to its workshop.</p>
+          <div class="actions">
+            <a href="#wholesale" class="btn btn-primary" data-i18n="cta_wholesale">Try Capacity Engine →</a>
+            <a href="#verify" class="btn btn-outline" data-i18n="cta_verify">Verify a Product</a>
+          </div>
+          <p class="sub" style="margin-top:20px;">Centre for Advanced Studies, AKTU Lucknow · Full Next.js 16 + Drizzle + PostgreSQL MVP in repo.</p>
+        </div>
+        <div>
+          <div class="hero-img"><img src="images/hero-chikankari.jpg" alt="Lucknow Chikankari embroidery on sage-green cotton" /></div>
+          <div class="caption">
+            <span>Lucknow Chikankari · Illustrative editorial photograph</span>
+            <span>26.84° N, 80.94° E</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="band white">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="feat_title">Selected pieces from Lucknow and beyond</h2>
+          <p>Sample catalogue photography generated for TAANA. Run the Next.js app locally for search, filters, wishlist, bag, simulated checkout, and Hindi artisan workflows.</p>
+        </div>
+        <div class="grid-3">
+          <div class="product-card">
+            <div class="frame"><img src="images/gulnaar-kurta.jpg" alt="Gulnaar Hand-Embroidered Kurta" /></div>
+            <div class="product-meta"><h3>Gulnaar Hand-Embroidered Kurta</h3><span>₹3,850</span></div>
+            <div class="sub">Lucknow · Nazaakat Collective · LKO-CHK-2026-0042</div>
+          </div>
+          <div class="product-card">
+            <div class="frame"><img src="images/meher-dupatta.jpg" alt="Meher Chikankari Dupatta" /></div>
+            <div class="product-meta"><h3>Meher Chikankari Dupatta</h3><span>₹2,950</span></div>
+            <div class="sub">Lucknow · Cotton Mulmul · MOQ 8</div>
+          </div>
+          <div class="product-card">
+            <div class="frame"><img src="images/noor-kurta.jpg" alt="Noor White Cotton Kurta" /></div>
+            <div class="product-meta"><h3>Noor White Cotton Kurta</h3><span>₹3,600</span></div>
+            <div class="sub">Lucknow · Kaiserbagh Guild · LKO-CHK-2026-0043</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="districts" class="band">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="dist_title">Eight craft districts of Uttar Pradesh</h2>
+          <p>Centered on Lucknow Chikankari across seven secondary ODOP districts (illustrative imagery).</p>
+        </div>
+        <div class="dist-grid">
+          <div class="dist-list" id="distList"></div>
+          <div class="dist-panel" id="distPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="verify" class="band forest">
+      <div class="container">
+        <div class="sec-head" style="color:var(--ivory);">
+          <p class="kicker" style="color:#C5A87E;">Interactive Static Preview · Craft Passport</p>
+          <h2 data-i18n="pass_title">Verify a Craft Passport</h2>
+          <p style="color:rgba(248,246,239,0.8);">Separates self-declared workshop notes, cooperative review, independent verification, revoked, and unknown records. Never claims blockchain or automatic authenticity.</p>
+        </div>
+        <div class="verify-grid">
+          <div class="card" style="color:var(--charcoal);">
+            <label for="codeInput" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">Craft Passport ID</label>
+            <input id="codeInput" class="input" value="LKO-CHK-2026-0042" style="font-family:ui-monospace,monospace;" />
+            <div style="margin-top:10px;display:flex;gap:8px;">
+              <button id="checkBtn" class="btn btn-primary" type="button" style="flex:1;">Check Record</button>
+            </div>
+            <p class="sub" style="margin:14px 0 6px;font-weight:600;">Sample IDs:</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button class="chip" data-code="LKO-CHK-2026-0042">0042 (Reviewed)</button>
+              <button class="chip" data-code="LKO-CHK-2026-0043">0043 (Verified)</button>
+              <button class="chip" data-code="LKO-CHK-2026-0045">0045 (Self-declared)</button>
+              <button class="chip" data-code="LKO-CHK-2026-0099">0099 (Revoked)</button>
+              <button class="chip" data-code="UNKNOWN-TAG-999">UNKNOWN</button>
+            </div>
+          </div>
+          <div class="card" id="verifyResult" style="color:var(--charcoal);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wholesale" class="band white">
+      <div class="container">
+        <div class="sec-head">
+          <p class="kicker" style="color:var(--terracotta);">Live Browser Execution · Deterministic Algorithm</p>
+          <h2 data-i18n="whl_title">Capacity-aware wholesale calculator</h2>
+          <p>Runs the exact same price-ranked, Mon–Sat net capacity &amp; finishing-buffer split algorithm as <code>src/lib/capacity-engine.ts</code> — zero LLM arithmetic.</p>
+        </div>
+        <div class="card">
+          <div class="calc-controls">
+            <div>
+              <label for="qtyInput">Order quantity (kurtas)</label>
+              <input id="qtyInput" type="number" min="1" max="200" value="60" class="input" />
+            </div>
+            <div>
+              <label for="daysInput">Delivery window (days)</label>
+              <input id="daysInput" type="number" min="5" max="90" value="30" class="input" />
+            </div>
+            <div>
+              <label for="budgetInput">Max unit budget (INR)</label>
+              <input id="budgetInput" type="number" min="1500" max="5000" step="50" value="2500" class="input" />
+            </div>
+          </div>
+          <div id="calcStatus" style="margin-bottom:14px;"></div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Workshop</th>
+                  <th>Area</th>
+                  <th class="num">Net / wk</th>
+                  <th class="num">Available</th>
+                  <th class="num">Allocated</th>
+                  <th class="num">Unit Rate</th>
+                  <th class="num">Line Total</th>
+                </tr>
+              </thead>
+              <tbody id="calcBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="band">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Architecture, Diagrams &amp; Screenshots</h2>
+          <p>Generated directly from editable Mermaid sources and captured from the running Next.js production server.</p>
+        </div>
+        <div class="diagram-grid">
+          <img src="diagrams/01-system-architecture.png" alt="High-Level System Architecture" />
+          <img src="diagrams/06-wholesale-allocation-algorithm.png" alt="Wholesale Allocation Algorithm" />
+          <img src="screenshots/06-cooperative-allocation.png" alt="Cooperative Allocation Engine running" />
+          <img src="screenshots/08-buyer-distributed-order.png" alt="Buyer Distributed Order Timeline" />
+        </div>
+        <div class="actions" style="margin-top:24px;">
+          <a class="btn btn-primary" href="https://github.com/n4m4n-x7/taana/blob/main/docs/DEMO_SCRIPT.md">Read 150-Second Demo Script</a>
+          <a class="btn btn-outline" href="https://github.com/n4m4n-x7/taana/blob/main/docs/DEPLOYMENT.md">Deploy Full-Stack (Vercel + Neon)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;">
+      <div style="max-width:460px;">
+        <div style="font-family:'Instrument Serif',serif;font-size:24px;letter-spacing:0.12em;">TAANA</div>
+        <p>Hack Uttar Pradesh 2026 · Problem Statement 02 (ODOP &amp; Cultural Heritage Tech)<br />
+        Team QUAD: Vikki Kharwar, Shivam Shukla, Shubh Rai, Nishant Kumar · CAS, AKTU Lucknow.</p>
+      </div>
+      <p style="max-width:420px;font-size:12px;">Independent hackathon prototype. Not affiliated with any government ministry and does not issue statutory GI certification marks. All artisans, orders, and scans shown here are fictional sample data.</p>
+    </div>
+  </footer>
+
+  <script>
+    const DISTRICTS = [
+      { slug:"lucknow", name:"Lucknow", nameHi:"लखनऊ", product:"Chikankari & Zari-Zardozi", region:"Awadh", img:"images/hero-chikankari.jpg", desc:"Fine shadow-work (bakhiya), tepchhi, and jaali hand embroidery across Chowk, Kaiserbagh, Aminabad, and Husainabad.", workshops:4 },
+      { slug:"varanasi", name:"Varanasi", nameHi:"वाराणसी", product:"Banarasi Silk & Brocades", region:"Purvanchal", img:"images/banarasi-silk.jpg", desc:"Pit-loom silk weaving interlaced with floral antique-gold zari motifs on dense katan silk warps.", workshops:1 },
+      { slug:"moradabad", name:"Moradabad", nameHi:"मुरादाबाद", product:"Metal Craft & Brassware", region:"Rohilkhand", img:"images/moradabad-brass.jpg", desc:"Sand-cast and hammered brass vessels refined with hand-chiseled naqqashi surface engraving.", workshops:1 },
+      { slug:"bhadohi", name:"Bhadohi", nameHi:"भदोही", product:"Handmade Carpets", region:"Purvanchal", img:"images/bhadohi-carpet.jpg", desc:"Hand-knotted wool and cotton rugs woven line by line over upright timber looms.", workshops:1 },
+      { slug:"firozabad", name:"Firozabad", nameHi:"फ़िरोज़ाबाद", product:"Glassware", region:"Braj", img:"images/firozabad-glass.jpg", desc:"Mouth-blown optical fluted carafes and tumblers shaped from mineral-tinted molten glass.", workshops:1 },
+      { slug:"kannauj", name:"Kannauj", nameHi:"कन्नौज", product:"Perfume (Ittar)", region:"Doab", img:"images/kannauj-ittar.svg", desc:"Botanical hydro-distillation using copper deg stills for khus, damask rose, and mitti oils.", workshops:1 },
+      { slug:"saharanpur", name:"Saharanpur", nameHi:"सहारनपुर", product:"Wood Craft", region:"Doab", img:"images/saharanpur-wood.svg", desc:"Seasoned sheesham wood carved with pierced botanical jali lattice and floral relief.", workshops:1 },
+      { slug:"gorakhpur", name:"Gorakhpur", nameHi:"गोरखपुर", product:"Terracotta", region:"Purvanchal", img:"images/gorakhpur-terracotta.svg", desc:"Unglazed alluvial river-clay vessels and hand-shaped ceremonial horse figures.", workshops:1 }
+    ];
+
+    const PASSPORTS = {
+      "LKO-CHK-2026-0042": { name:"Gulnaar Hand-Embroidered Kurta", workshop:"Nazaakat Chikankari Collective · Chowk, Lucknow", maker:"Rukhsana Bano (consented)", status:"COOPERATIVE_REVIEWED", badge:"badge-rev", label:"Cooperative reviewed", qr:"qr/LKO-CHK-2026-0042.svg", note:"Production notes reviewed by Awadh Craft Cooperative (demo). Distinct from statutory GI certification.", steps:["Cotton fabric received","Traditional block printing completed","Hand embroidery completed","Washing and finishing completed","Quality inspection completed","Workshop verification recorded","Product packed","Ready for dispatch"] },
+      "LKO-CHK-2026-0043": { name:"Noor White Cotton Kurta", workshop:"Kaiserbagh Taanka Guild · Lucknow", maker:"Shabnam Parveen (consented)", status:"INDEPENDENTLY_VERIFIED", badge:"badge-ok", label:"Independently verified (demo)", qr:"qr/LKO-CHK-2026-0043.svg", note:"Checked against physical batch records and evidence files by a reviewer in this demonstration.", steps:["Cotton fabric received","Block print layout stamped","Bakhiya shadow-work completed","Quality inspection passed","Independent review logged"] },
+      "LKO-CHK-2026-0045": { name:"Sadaf Georgette Saree", workshop:"Gomti Shadow-Work Studio · Husainabad", maker:"Meena Srivastava (consented)", status:"SELF_DECLARED", badge:"", label:"Self-declared by workshop", qr:"qr/LKO-CHK-2026-0045.svg", note:"Logged directly by the workshop. Transparent origin notes, not yet independently audited.", steps:["Georgette length received","Floral vine embroidery completed","Finishing logged by workshop"] },
+      "LKO-CHK-2026-0099": { name:"Archive Sample Kurta (Revoked)", workshop:"Nazaakat Chikankari Collective · Chowk", maker:"Rukhsana Bano", status:"REVOKED", badge:"badge-bad", label:"Revoked identifier", qr:"qr/LKO-CHK-2026-0099.svg", note:"Duplicate printed hangtag reported during sample audit. Do not rely on this label as proof of origin.", steps:["Original batch logged","Revocation appended preserving prior history"] }
+    };
+
+    const WORKSHOPS = [
+      { name:"Nazaakat Chikankari Collective", area:"Chowk", total:8, committed:6, netWk:2, futureNet:6, price:2150, buffer:2 },
+      { name:"Kaiserbagh Taanka Guild", area:"Kaiserbagh", total:6, committed:4, netWk:2, futureNet:5, price:2250, buffer:2 },
+      { name:"Aminabad Bakhiya House", area:"Aminabad", total:5, committed:2, netWk:3, futureNet:4, price:2320, buffer:2 },
+      { name:"Gomti Shadow-Work Studio", area:"Husainabad", total:9, committed:2, netWk:7, futureNet:8, price:2420, buffer:3 }
+    ];
+
+    let activeDist = DISTRICTS[0];
+    function renderDistricts() {
+      const list = document.getElementById("distList");
+      list.innerHTML = DISTRICTS.map(d =>
+        `<button class="dist-btn ${d.slug===activeDist.slug?'active':''}" data-slug="${d.slug}">
+          <span class="dname">${d.name}</span>
+          <span class="sub">${d.product}</span>
+        </button>`
+      ).join("");
+      list.querySelectorAll(".dist-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDist = DISTRICTS.find(x => x.slug === btn.dataset.slug);
+          renderDistricts();
+        });
+      });
+      document.getElementById("distPanel").innerHTML = `
+        <img src="${activeDist.img}" alt="${activeDist.name}" />
+        <div>
+          <p class="sub">${activeDist.region} · Uttar Pradesh</p>
+          <h3 style="font-size:34px;margin:4px 0;">${activeDist.name}</h3>
+          <p style="color:var(--forest);font-weight:600;font-size:14px;margin:0 0 12px;">${activeDist.product}</p>
+          <p style="font-size:14px;color:var(--charcoal);">${activeDist.desc}</p>
+          <p class="sub" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">${activeDist.workshops} demonstration workshop(s) · GI Registry listed (informational context only).</p>
+        </div>`;
+    }
+
+    function renderVerify(raw) {
+      const id = (raw || "").trim().toUpperCase();
+      document.getElementById("codeInput").value = id;
+      const p = PASSPORTS[id];
+      const box = document.getElementById("verifyResult");
+      if (!p) {
+        box.innerHTML = `<span class="badge badge-bad">Unknown identifier</span>
+          <h3 style="font-size:30px;margin:10px 0 6px;">No matching Craft Passport</h3>
+          <p class="sub" style="font-family:ui-monospace,monospace;">${id}</p>
+          <p style="font-size:14px;">This identifier is not present in the sample registry. TAANA never assumes authenticity from a failed lookup and exposes zero private artisan details.</p>`;
+        return;
+      }
+      box.innerHTML = `<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;">
+        <img src="${p.qr}" alt="QR for ${id}" width="116" height="116" style="border:1px solid var(--border);border-radius:6px;background:#fff;padding:4px;" />
+        <div style="flex:1;min-width:220px;">
+          <span class="badge ${p.badge}">${p.label}</span>
+          <h3 style="font-size:28px;margin:8px 0 4px;">${p.name}</h3>
+          <p style="font-family:ui-monospace,monospace;font-size:12px;color:var(--forest);margin:0;">${id}</p>
+          <p class="sub" style="margin:6px 0 0;">${p.workshop} · Maker: ${p.maker}</p>
+          <p style="font-size:13px;background:var(--ivory);border:1px solid var(--border);padding:10px;border-radius:6px;margin-top:12px;">${p.note}</p>
+          <ul class="timeline">${p.steps.map((s,i) => `<li><strong>${i+1}.</strong> ${s}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+    }
+
+    function runCalc() {
+      const qty = Math.max(1, Number(document.getElementById("qtyInput").value) || 60);
+      const days = Math.max(3, Number(document.getElementById("daysInput").value) || 30);
+      const budget = Math.max(1000, Number(document.getElementById("budgetInput").value) || 2500);
+      let rem = qty;
+      const rows = WORKSHOPS.map(w => {
+        const prodDays = Math.max(0, days - w.buffer);
+        const weeks = Math.floor((prodDays * 6) / 7 / 6);
+        const avail = prodDays <= 0 ? 0 : Math.max(0, (weeks >= 1 ? w.netWk : 0) + Math.max(0, weeks - 1) * w.futureNet);
+        const eligible = w.price <= budget;
+        const alloc = eligible ? Math.min(rem, avail) : 0;
+        if (eligible) rem -= alloc;
+        return { ...w, avail: eligible ? avail : 0, alloc, eligible };
+      });
+      const totalAlloc = qty - rem;
+      const subtotal = rows.reduce((s, r) => s + r.alloc * r.price, 0);
+      document.getElementById("calcStatus").innerHTML = rem === 0
+        ? `<span class="badge badge-ok">Feasible: ${totalAlloc} / ${qty} pcs allocated · ₹${subtotal.toLocaleString("en-IN")} merchandise</span>`
+        : `<span class="badge badge-bad">Shortfall of ${rem} pcs (${totalAlloc} / ${qty} fit in ${days}d at ≤ ₹${budget.toLocaleString("en-IN")})</span>`;
+      document.getElementById("calcBody").innerHTML = rows.map(r =>
+        `<tr>
+          <td><strong>${r.name}</strong>${!r.eligible ? '<br/><span class="sub" style="color:var(--terracotta);">Excluded: above unit budget</span>' : ''}</td>
+          <td>${r.area}</td>
+          <td class="num">${r.netWk} free</td>
+          <td class="num">${r.avail}</td>
+          <td class="num"><strong>${r.alloc}</strong></td>
+          <td class="num">₹${r.price.toLocaleString("en-IN")}</td>
+          <td class="num">₹${(r.alloc * r.price).toLocaleString("en-IN")}</td>
+        </tr>`
+      ).join("");
+    }
+
+    const HI = {
+      brand: "ता ना",
+      nav_explore: "शिल्प संग्रह",
+      nav_districts: "जिले",
+      nav_verify: "पासपोर्ट जांचें",
+      nav_wholesale: "थोक इंजन",
+      hero_sub: "उत्तर प्रदेश के पारंपरिक शिल्प देखें, उन्हें बनाने वाले कारीगरों से मिलें और हर वस्तु की कार्यशाला तक पहचान जांचें।",
+      cta_wholesale: "क्षमता इंजन चलाएं →",
+      cta_verify: "उत्पाद जांचें",
+      feat_title: "लखनऊ और प्रदेश के चुनिंदा शिल्प",
+      dist_title: "उत्तर प्रदेश के आठ शिल्प जिले",
+      pass_title: "क्राफ्ट पासपोर्ट जांचें",
+      whl_title: "क्षमता के अनुसार थोक कैलकुलेटर"
+    };
+    const EN = {
+      brand: "TAANA", nav_explore: "Collection", nav_districts: "Districts", nav_verify: "Craft Passport", nav_wholesale: "Wholesale Engine",
+      hero_sub: "Discover the crafts of Uttar Pradesh, meet the people behind them, and trace each piece back to its workshop.",
+      cta_wholesale: "Try Capacity Engine →", cta_verify: "Verify a Product", feat_title: "Selected pieces from Lucknow and beyond",
+      dist_title: "Eight craft districts of Uttar Pradesh", pass_title: "Verify a Craft Passport", whl_title: "Capacity-aware wholesale calculator"
+    };
+    let lang = "en";
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "hi" : "en";
+      const dict = lang === "hi" ? HI : EN;
+      document.getElementById("langBtn").textContent = lang === "hi" ? "English" : "हिन्दी";
+      document.getElementById("heroHeadline").innerHTML = lang === "hi" ? "हाथ से बना।<br /><em>नाम से पहचाना।</em>" : "Made by hand.<br /><em>Known by name.</em>";
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+    });
+
+    document.getElementById("checkBtn").addEventListener("click", () => renderVerify(document.getElementById("codeInput").value));
+    document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => renderVerify(c.dataset.code)));
+    ["qtyInput", "daysInput", "budgetInput"].forEach(id => document.getElementById(id).addEventListener("input", runCalc));
+
+    renderDistricts();
+    const qp = new URLSearchParams(location.search).get("passport");
+    renderVerify(qp || "LKO-CHK-2026-0042");
+    runCalc();
+  </script>
+</body>
+</html>
