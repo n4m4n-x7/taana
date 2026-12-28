@@ -36,26 +36,32 @@ export default async function CooperativeVerificationPage() {
       navItems={COOP_NAV}
       currentPath="/cooperative/verification"
     >
-      <div className="space-y-4">
+      <div className="divide-y divide-border-stone border-t border-b border-border-stone">
         {rows.map(({ req, passportPublicId, currentTrust, workshopNameEn }) => (
-          <div key={req.id} className="rounded-[8px] border border-border-stone bg-white p-6 space-y-3">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <Link href={`/passport/${passportPublicId}`} className="font-mono text-sm font-semibold text-forest hover:underline">
+          <div key={req.id} className="py-6 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="space-y-1 max-w-2xl">
+                <Link href={`/passport/${passportPublicId}`} className="font-mono text-xs text-forest hover:underline">
                   {passportPublicId}
                 </Link>
-                <p className="text-sm font-medium text-ink mt-0.5">{workshopNameEn}</p>
-                <p className="text-xs text-subdued mt-1">{req.submissionNotes}</p>
+                <p className="text-base font-medium text-ink">{workshopNameEn}</p>
+                <p className="text-xs text-subdued leading-relaxed">{req.submissionNotes}</p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-4 shrink-0">
                 <TrustBadge status={currentTrust} compact />
-                <span className="text-xs bg-linen px-2 py-1 rounded-[4px]">{req.status}</span>
+                <span className="text-[11px] font-medium text-ink border-b border-border-stone pb-0.5">
+                  {req.status.replace(/_/g, " ")}
+                </span>
               </div>
             </div>
             {(req.status === "PENDING" || req.status === "UNDER_REVIEW") ? (
               <VerificationDecisionClient requestId={req.id} />
             ) : (
-              req.reviewerNotes && <p className="text-xs text-subdued pt-2 border-t border-border-stone/70">Decision note: {req.reviewerNotes}</p>
+              req.reviewerNotes && (
+                <p className="text-xs text-subdued border-l-2 border-border-stone pl-3 py-0.5">
+                  Decision note: {req.reviewerNotes}
+                </p>
+              )
             )}
           </div>
         ))}

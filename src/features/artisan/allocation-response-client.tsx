@@ -55,39 +55,41 @@ export function AllocationResponseClient({
   }
 
   return (
-    <div className="space-y-3 pt-4 border-t border-border-stone">
+    <div className="space-y-3.5 pt-3">
       {done && (
-        <p className="text-sm font-medium text-forest bg-[#E6F1ED] border border-forest/25 p-3 rounded-[6px]" role="status">
+        <p className="text-sm font-medium text-forest border-l-2 border-forest pl-3 py-1" role="status">
           {done}
         </p>
       )}
       {error && (
-        <p className="text-sm text-terracotta bg-terracotta/10 border border-terracotta/25 p-3 rounded-[6px]" role="alert">
+        <p className="text-sm text-terracotta border-l-2 border-terracotta pl-3 py-1" role="alert">
           {error}
         </p>
       )}
       {showCounter && (
-        <div className="flex flex-wrap gap-2 items-center">
-          <Input
-            type="number"
-            value={counterPrice}
-            onChange={(e) => setCounterPrice(Number(e.target.value))}
-            className="h-12 w-36 tabular-nums"
-            aria-label="Counteroffer unit price INR"
-          />
-          <Input
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder={locale === "hi" ? "छोटी टिप्पणी लिखें…" : "Short note…"}
-            className="h-12 flex-1 min-w-[160px]"
-          />
-          <Button size="touch" variant="accent" disabled={busy} onClick={() => respond("COUNTER")}>
+        <div className="space-y-2.5 pt-2 pb-1 border-t border-border-stone">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Input
+              type="number"
+              value={counterPrice}
+              onChange={(e) => setCounterPrice(Number(e.target.value))}
+              className="h-12 text-base tabular-nums"
+              aria-label="Counteroffer unit price INR"
+            />
+            <Input
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder={locale === "hi" ? "छोटी टिप्पणी लिखें…" : "Short note…"}
+              className="h-12 text-base"
+            />
+          </div>
+          <Button size="touch" variant="accent" className="w-full sm:w-auto" disabled={busy} onClick={() => respond("COUNTER")}>
             {locale === "hi" ? "नई कीमत भेजें" : "Send counteroffer"}
           </Button>
         </div>
       )}
-      <div className="flex flex-wrap gap-2.5">
-        <Button size="touch" disabled={busy} onClick={() => respond("ACCEPT")}>
+      <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+        <Button size="touch" className="col-span-2 sm:w-auto" disabled={busy} onClick={() => respond("ACCEPT")}>
           {locale === "hi" ? "प्रस्ताव स्वीकार करें" : "Accept proposal"}
         </Button>
         <Button size="touch" variant="outline" disabled={busy} onClick={() => setShowCounter((v) => !v)}>

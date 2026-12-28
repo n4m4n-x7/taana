@@ -20,26 +20,32 @@ export default async function HomePage() {
   return (
     <div>
       {/* Hero — Asymmetric Editorial Plate */}
-      <section className="editorial-container pt-10 pb-20 lg:pt-14 lg:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-end">
-          <div className="lg:col-span-5 space-y-8 pb-2 lg:pb-8">
-            <h1 className="font-serif text-[52px] sm:text-[68px] lg:text-[78px] leading-[0.96] tracking-[-0.03em] text-ink">
+      <section className="editorial-container pt-6 pb-16 sm:pt-8 lg:pt-14 lg:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-14 items-end">
+          <div className="lg:col-span-5 space-y-5 lg:space-y-8 pb-0 lg:pb-8">
+            <h1
+              className={
+                locale === "hi"
+                  ? "text-[40px] sm:text-[56px] lg:text-[64px] leading-[1.18] tracking-normal font-medium text-ink"
+                  : "font-serif text-[44px] sm:text-[62px] lg:text-[78px] leading-[0.96] tracking-[-0.03em] text-ink"
+              }
+            >
               {dict.hero.headlineLine1}
               <br />
               {dict.hero.headlineLine2}
             </h1>
-            <p className="text-[15px] sm:text-base text-charcoal/80 leading-[1.65] max-w-sm">
+            <p className="text-[14px] sm:text-base text-charcoal/80 leading-[1.6] max-w-sm">
               {dict.hero.subcopy}
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <Button asChild size="lg">
+            <div className="flex flex-row flex-wrap items-center gap-3 pt-0.5">
+              <Button asChild size="lg" className="px-5 sm:px-7">
                 <Link href="/marketplace">{dict.hero.ctaPrimary}</Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="px-5 sm:px-7">
                 <Link href="/verify">{dict.hero.ctaSecondary}</Link>
               </Button>
             </div>
-            <div className="pt-6 border-t border-border-stone flex flex-wrap items-center gap-x-7 gap-y-2 text-[13px]">
+            <div className="pt-4 lg:pt-6 border-t border-border-stone flex flex-wrap items-center gap-x-7 gap-y-2 text-[13px]">
               <Link
                 href="/demo"
                 className="text-terracotta hover:underline underline-offset-4"
@@ -56,14 +62,14 @@ export default async function HomePage() {
           </div>
 
           <figure className="lg:col-span-7">
-            <div className="overflow-hidden bg-linen aspect-[4/4] sm:aspect-[5/4] lg:aspect-[6/5] w-full">
+            <div className="overflow-hidden bg-linen aspect-[4/3] sm:aspect-[16/10] lg:aspect-[6/5] w-full">
               <img
                 src="/images/hero-chikankari.jpg"
                 alt="Artisan hands embroidering white Lucknow Chikankari floral motifs over sage-green handloom cotton"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-center"
               />
             </div>
-            <figcaption className="mt-3 text-[11px] text-subdued flex flex-wrap items-center justify-between gap-4">
+            <figcaption className="mt-2.5 text-[11px] text-subdued flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <span>{dict.hero.caption}</span>
               <span className="tabular-nums">26.84° N, 80.94° E</span>
             </figcaption>

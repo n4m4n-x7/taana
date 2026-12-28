@@ -42,11 +42,13 @@ export function TaanaLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-serif text-[22px] tracking-[0.14em]",
+            locale === "hi"
+              ? "font-sans text-[21px] font-semibold tracking-normal leading-tight"
+              : "font-serif text-[22px] tracking-[0.14em]",
             inverted ? "text-ivory" : "text-ink"
           )}
         >
-          {locale === "hi" ? "ता ना" : "TAANA"}
+          {locale === "hi" ? "ताना" : "TAANA"}
         </span>
       </span>
     </span>

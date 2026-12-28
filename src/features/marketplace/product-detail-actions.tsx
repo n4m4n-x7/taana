@@ -90,10 +90,10 @@ export function ProductDetailActions({
                 key={v.id}
                 type="button"
                 onClick={() => setSelectedVariant(v.label)}
-                className={`px-3.5 py-2 text-xs rounded-[6px] border transition-colors cursor-pointer ${
+                className={`min-w-[48px] px-4 py-2 text-xs rounded-[2px] border transition-colors cursor-pointer ${
                   selectedVariant === v.label
-                    ? "border-forest bg-forest text-ivory font-medium"
-                    : "border-border-stone bg-white text-charcoal hover:border-forest"
+                    ? "border-ink bg-ink text-ivory font-medium"
+                    : "border-border-stone bg-transparent text-charcoal hover:border-ink"
                 }`}
               >
                 {v.label}

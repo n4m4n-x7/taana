@@ -31,38 +31,40 @@ export default async function AdminOverviewPage() {
       navItems={ADMIN_NAV}
       currentPath="/admin"
     >
-      <div className="space-y-8">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="rounded-[8px] border border-border-stone bg-white p-5">
-            <p className="text-xs text-subdued">Products</p>
-            <p className="font-serif text-4xl text-ink tabular-nums mt-1">{prodCnt[0]?.c ?? 0}</p>
+      <div className="space-y-10">
+        <dl className="grid grid-cols-2 lg:grid-cols-5 border-t border-b border-ink/20 divide-y lg:divide-y-0 lg:divide-x divide-border-stone">
+          <div className="py-5 lg:pr-5">
+            <dt className="text-xs text-subdued">Products</dt>
+            <dd className="font-serif text-3xl sm:text-4xl text-ink tabular-nums mt-1">{prodCnt[0]?.c ?? 0}</dd>
           </div>
-          <div className="rounded-[8px] border border-border-stone bg-white p-5">
-            <p className="text-xs text-subdued">Craft Passports</p>
-            <p className="font-serif text-4xl text-forest tabular-nums mt-1">{passCnt[0]?.c ?? 0}</p>
+          <div className="py-5 pl-4 lg:px-5">
+            <dt className="text-xs text-subdued">Craft Passports</dt>
+            <dd className="font-serif text-3xl sm:text-4xl text-forest tabular-nums mt-1">{passCnt[0]?.c ?? 0}</dd>
           </div>
-          <div className="rounded-[8px] border border-border-stone bg-white p-5">
-            <p className="text-xs text-subdued">Orders</p>
-            <p className="font-serif text-4xl text-ink tabular-nums mt-1">{ordCnt[0]?.c ?? 0}</p>
+          <div className="py-5 lg:px-5">
+            <dt className="text-xs text-subdued">Orders</dt>
+            <dd className="font-serif text-3xl sm:text-4xl text-ink tabular-nums mt-1">{ordCnt[0]?.c ?? 0}</dd>
           </div>
-          <div className="rounded-[8px] border border-border-stone bg-white p-5">
-            <p className="text-xs text-subdued">Review items</p>
-            <p className="font-serif text-4xl text-brass tabular-nums mt-1">{vCnt[0]?.c ?? 0}</p>
+          <div className="py-5 pl-4 lg:px-5">
+            <dt className="text-xs text-subdued">Review items</dt>
+            <dd className="font-serif text-3xl sm:text-4xl text-[#7A4E16] tabular-nums mt-1">{vCnt[0]?.c ?? 0}</dd>
           </div>
-          <div className="rounded-[8px] border border-border-stone bg-white p-5">
-            <p className="text-xs text-subdued">Flagged scans</p>
-            <p className="font-serif text-4xl text-terracotta tabular-nums mt-1">{flagCnt[0]?.c ?? 0}</p>
+          <div className="py-5 col-span-2 lg:col-span-1 lg:pl-5">
+            <dt className="text-xs text-subdued">Flagged scans</dt>
+            <dd className="font-serif text-3xl sm:text-4xl text-terracotta tabular-nums mt-1">{flagCnt[0]?.c ?? 0}</dd>
           </div>
-        </div>
+        </dl>
 
-        <div className="rounded-[8px] border border-border-stone bg-white overflow-hidden">
-          <div className="p-5 border-b border-border-stone flex items-center justify-between">
-            <h2 className="font-serif text-2xl text-ink">Recent audit trail</h2>
-            <Link href="/admin/reports" className="text-xs text-forest hover:underline">Open reports →</Link>
+        <div className="space-y-4">
+          <div className="pb-3 border-b border-border-stone flex items-baseline justify-between gap-2">
+            <h2 className="font-serif text-2xl sm:text-3xl text-ink">Recent audit trail</h2>
+            <Link href="/admin/reports" className="text-xs text-ink border-b border-border-stone hover:border-ink">
+              Open reports
+            </Link>
           </div>
-          <ul className="divide-y divide-border-stone/70 text-xs">
+          <ul className="divide-y divide-border-stone border-b border-border-stone text-xs">
             {recentLogs.map((l) => (
-              <li key={l.id} className="px-5 py-3.5 flex flex-wrap justify-between gap-2">
+              <li key={l.id} className="py-3.5 flex flex-wrap justify-between gap-2">
                 <span className="font-mono font-medium text-ink">{l.action}</span>
                 <span className="text-subdued">{l.entityType} · {l.entityId}</span>
               </li>

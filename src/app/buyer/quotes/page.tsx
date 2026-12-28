@@ -33,24 +33,29 @@ export default async function BuyerQuotesPage() {
         </Button>
       }
     >
-      <div className="divide-y divide-border-stone rounded-[8px] border border-border-stone bg-white">
+      <div className="divide-y divide-border-stone border-t border-b border-border-stone">
         {rows.length === 0 ? (
-          <p className="p-8 text-sm text-subdued">No wholesale briefs submitted yet.</p>
+          <div className="py-12 text-center space-y-3">
+            <p className="text-sm text-subdued">No wholesale briefs submitted yet.</p>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/wholesale">Create wholesale brief</Link>
+            </Button>
+          </div>
         ) : (
           rows.map((r) => (
             <Link
               key={r.id}
               href={`/buyer/quotes/${r.id}`}
-              className="flex flex-wrap items-center justify-between gap-4 p-5 hover:bg-linen/40"
+              className="flex flex-wrap items-center justify-between gap-4 py-5 hover:bg-linen/35 -mx-2 px-2 transition-colors"
             >
               <div>
-                <p className="font-mono text-xs font-semibold text-forest">{r.requestCode}</p>
+                <p className="font-mono text-xs font-medium text-forest">{r.requestCode}</p>
                 <p className="font-medium text-ink mt-0.5">{r.title}</p>
-                <p className="text-xs text-subdued">
+                <p className="text-xs text-subdued mt-0.5 tabular-nums">
                   {r.quantity} pcs · {r.requiredMaterial} · Needed by {formatShortDate(r.requestedByDate)}
                 </p>
               </div>
-              <span className="text-xs bg-ivory border border-border-stone px-2.5 py-1 rounded-[6px]">
+              <span className="text-xs text-ink border-b border-border-stone pb-0.5">
                 {r.status.replace(/_/g, " ")}
               </span>
             </Link>

@@ -29,35 +29,33 @@ export default async function BuyerOrdersPage() {
       navItems={BUYER_NAV}
       currentPath="/buyer/orders"
     >
-      <div className="rounded-[8px] border border-border-stone bg-white overflow-x-auto">
+      <div className="overflow-x-auto border-t border-b border-border-stone">
         <table className="w-full text-sm">
-          <thead className="bg-linen/60 text-left text-xs text-subdued border-b border-border-stone">
+          <thead className="text-left text-xs text-subdued border-b border-border-stone">
             <tr>
-              <th className="py-3 px-5 font-medium">Order</th>
-              <th className="py-3 px-4 font-medium">Type</th>
-              <th className="py-3 px-4 font-medium">Destination</th>
-              <th className="py-3 px-4 font-medium">Status</th>
-              <th className="py-3 px-4 font-medium">Est. Dispatch</th>
-              <th className="py-3 px-5 font-medium text-right">Total (INR)</th>
+              <th className="py-3 pr-4 font-normal">Order</th>
+              <th className="py-3 px-4 font-normal">Type</th>
+              <th className="py-3 px-4 font-normal">Destination</th>
+              <th className="py-3 px-4 font-normal">Status</th>
+              <th className="py-3 px-4 font-normal">Est. dispatch</th>
+              <th className="py-3 pl-4 font-normal text-right">Total (INR)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border-stone/70">
+          <tbody className="divide-y divide-border-stone">
             {rows.map((o) => (
-              <tr key={o.id} className="hover:bg-linen/30">
-                <td className="py-3.5 px-5">
-                  <Link href={`/buyer/orders/${o.id}`} className="font-mono text-xs font-semibold text-forest hover:underline">
+              <tr key={o.id} className="hover:bg-linen/35 transition-colors">
+                <td className="py-4 pr-4 whitespace-nowrap">
+                  <Link href={`/buyer/orders/${o.id}`} className="font-mono text-xs font-medium text-forest hover:underline">
                     {o.orderNumber}
                   </Link>
                 </td>
-                <td className="py-3.5 px-4 text-xs text-subdued">{o.orderType}</td>
-                <td className="py-3.5 px-4">{o.destinationCity}, {o.destinationCountry}</td>
-                <td className="py-3.5 px-4">
-                  <span className="text-xs bg-ivory border border-border-stone px-2 py-0.5 rounded-[4px]">
-                    {ORDER_STATUS_META[o.status]?.labelEn ?? o.status}
-                  </span>
+                <td className="py-4 px-4 text-xs text-subdued">{o.orderType}</td>
+                <td className="py-4 px-4">{o.destinationCity}, {o.destinationCountry}</td>
+                <td className="py-4 px-4 text-xs text-ink whitespace-nowrap">
+                  {ORDER_STATUS_META[o.status]?.labelEn ?? o.status}
                 </td>
-                <td className="py-3.5 px-4 text-xs text-subdued">{formatShortDate(o.estimatedDispatchDate)}</td>
-                <td className="py-3.5 px-5 text-right tabular-nums font-medium">{formatInrExact(o.totalPayablePaise)}</td>
+                <td className="py-4 px-4 text-xs text-subdued whitespace-nowrap">{formatShortDate(o.estimatedDispatchDate)}</td>
+                <td className="py-4 pl-4 text-right tabular-nums font-medium text-ink whitespace-nowrap">{formatInrExact(o.totalPayablePaise)}</td>
               </tr>
             ))}
           </tbody>

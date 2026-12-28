@@ -202,7 +202,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
   },
   hi: {
     brand: {
-      name: "ता ना",
+      name: "ताना",
       tagline: "हाथ से बना। नाम से पहचाना।",
       subline: "शिल्प वाणिज्य और उद्गम प्रमाण · उत्तर प्रदेश",
     },

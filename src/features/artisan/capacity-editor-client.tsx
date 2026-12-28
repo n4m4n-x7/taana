@@ -60,37 +60,82 @@ export function CapacityEditorClient({
 
   return (
     <div className="space-y-4">
-      {msg && <p className="text-xs text-forest bg-[#E6F1ED] border border-forest/25 p-3 rounded-[6px]" role="status">{msg}</p>}
-      {err && <p className="text-xs text-terracotta bg-terracotta/10 border border-terracotta/25 p-3 rounded-[6px]" role="alert">{err}</p>}
-      <div className="rounded-[10px] border border-border-stone bg-white divide-y divide-border-stone">
+      {msg && (
+        <p className="text-sm text-forest border-l-2 border-forest pl-3 py-1" role="status">
+          {msg}
+        </p>
+      )}
+      {err && (
+        <p className="text-sm text-terracotta border-l-2 border-terracotta pl-3 py-1" role="alert">
+          {err}
+        </p>
+      )}
+      <div className="divide-y divide-border-stone border-t border-b border-border-stone">
         {slots.map((s) => {
           const val = values[s.weekStart] ?? s.totalUnits;
           const free = Math.max(0, val - s.committedUnits);
+          const pct = Math.min(100, Math.round((s.committedUnits / Math.max(1, val)) * 100));
           return (
-            <div key={s.id} className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="font-medium text-ink">
+            <div key={s.id} className="py-5 space-y-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-medium text-ink text-base">
                   {locale === "hi" ? "सप्ताह:" : "Week of"} {formatShortDate(s.weekStart, locale)}
                 </p>
                 <p className="text-xs text-subdued tabular-nums">
                   {locale === "hi"
                     ? `पहले से बुक: ${s.committedUnits} · उपलब्ध: ${free}`
-                    : `Committed: ${s.committedUnits} · Open: ${free}`}
+                    : `Booked: ${s.committedUnits} · Open: ${free}`}
                 </p>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Input
-                  type="number"
-                  min={s.committedUnits}
-                  max={200}
-                  value={val}
-                  onChange={(e) => setValues((p) => ({ ...p, [s.weekStart]: Number(e.target.value) }))}
-                  className="h-12 w-24 text-right tabular-nums text-base"
-                  aria-label={`Weekly capacity for ${s.weekStart}`}
-                />
+              <div
+                className="h-2 w-full bg-brass-soft/45 flex overflow-hidden"
+                role="img"
+                aria-label={`${s.committedUnits} booked of ${val} pieces`}
+              >
+                <div className="h-full bg-forest transition-all" style={{ width: `${pct}%` }} />
+              </div>
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <div className="flex items-center border border-border-stone rounded-[2px]">
+                  <button
+                    type="button"
+                    aria-label={locale === "hi" ? "क्षमता घटाएं" : "Decrease capacity"}
+                    onClick={() =>
+                      setValues((p) => ({
+                        ...p,
+                        [s.weekStart]: Math.max(s.committedUnits, (p[s.weekStart] ?? s.totalUnits) - 1),
+                      }))
+                    }
+                    className="h-11 w-11 flex items-center justify-center text-lg font-medium text-ink hover:bg-linen disabled:opacity-35 cursor-pointer"
+                    disabled={val <= s.committedUnits}
+                  >
+                    −
+                  </button>
+                  <Input
+                    type="number"
+                    min={s.committedUnits}
+                    max={200}
+                    value={val}
+                    onChange={(e) => setValues((p) => ({ ...p, [s.weekStart]: Number(e.target.value) }))}
+                    className="h-11 w-14 border-0 text-center tabular-nums text-base font-medium focus-visible:outline-none"
+                    aria-label={`Weekly capacity for ${s.weekStart}`}
+                  />
+                  <button
+                    type="button"
+                    aria-label={locale === "hi" ? "क्षमता बढ़ाएं" : "Increase capacity"}
+                    onClick={() =>
+                      setValues((p) => ({
+                        ...p,
+                        [s.weekStart]: Math.min(200, (p[s.weekStart] ?? s.totalUnits) + 1),
+                      }))
+                    }
+                    className="h-11 w-11 flex items-center justify-center text-lg font-medium text-ink hover:bg-linen cursor-pointer"
+                  >
+                    +
+                  </button>
+                </div>
                 <Button
                   size="touch"
-                  variant="subtle"
+                  variant={val !== s.totalUnits ? "default" : "outline"}
                   disabled={savingWeek === s.weekStart}
                   onClick={() => saveWeek(s.weekStart, s.committedUnits)}
                 >

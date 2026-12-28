@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Sparkles, AlertCircle, CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
 
@@ -144,18 +144,18 @@ export function WholesaleRequestForm({
 
   if (created) {
     return (
-      <div className="rounded-[10px] border border-forest/30 bg-[#E6F1ED] p-7 space-y-4">
+      <div className="border-t-2 border-t-forest border-b border-b-border-stone py-6 space-y-5">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="h-6 w-6 text-forest shrink-0 mt-0.5" />
-          <div className="space-y-1">
+          <CheckCircle2 className="h-5 w-5 text-forest shrink-0 mt-1" strokeWidth={1.6} />
+          <div className="space-y-1.5">
             <h3 className="font-serif text-3xl text-ink">Wholesale request submitted</h3>
-            <p className="font-mono text-sm font-semibold text-forest">{created.requestCode}</p>
-            <p className="text-sm text-charcoal/85">
-              Your brief is now saved in PostgreSQL and visible to your buyer workspace and the cooperative allocation desk.
+            <p className="font-mono text-sm font-medium text-forest">{created.requestCode}</p>
+            <p className="text-sm text-charcoal/85 leading-relaxed max-w-lg">
+              Your brief is saved in PostgreSQL and visible in your buyer quotes ledger and the cooperative allocation desk.
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 pt-1">
           <Button asChild>
             <Link href="/buyer/quotes">View in buyer quotes</Link>
           </Button>
@@ -168,40 +168,44 @@ export function WholesaleRequestForm({
   }
 
   return (
-    <div className="space-y-6">
-      {/* Optional Gemini Brief Interpreter */}
-      <div className="rounded-[10px] border border-border-stone bg-linen/50 p-5 sm:p-6 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-medium text-ink inline-flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-brass" />
-            Optional brief helper (Gemini AI)
-          </p>
-          <span className="text-[11px] text-subdued">Never computes quantities or prices</span>
+    <div className="space-y-8">
+      {/* Optional Brief Interpreter — quiet hairline helper */}
+      <details className="border-b border-border-stone pb-5 group">
+        <summary className="cursor-pointer flex items-center justify-between gap-4 text-xs font-medium text-ink list-none">
+          <span>Optional: parse a plain-English brief (Gemini AI)</span>
+          <span className="text-subdued font-normal">Never computes quantities or prices</span>
+        </summary>
+        <div className="pt-4 space-y-3">
+          <Textarea
+            value={naturalText}
+            onChange={(e) => setNaturalText(e.target.value)}
+            placeholder='Example: "I need 40 white embroidered kurtas for my London boutique next month."'
+            className="min-h-[76px]"
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="button" variant="outline" size="sm" onClick={interpretWithAi} disabled={aiBusy || !naturalText.trim()}>
+              {aiBusy ? "Interpreting…" : "Parse brief into fields"}
+            </Button>
+            {aiStatus && (
+              <span className="text-xs text-charcoal inline-flex items-center gap-1.5">
+                <AlertCircle className="h-3.5 w-3.5 text-brass shrink-0" strokeWidth={1.5} />
+                {aiStatus}
+              </span>
+            )}
+          </div>
         </div>
-        <Textarea
-          value={naturalText}
-          onChange={(e) => setNaturalText(e.target.value)}
-          placeholder='Example: "I need 40 white embroidered kurtas for my London boutique next month."'
-          className="min-h-[76px] bg-white"
-        />
-        <div className="flex flex-wrap items-center gap-3">
-          <Button type="button" variant="subtle" size="sm" onClick={interpretWithAi} disabled={aiBusy || !naturalText.trim()}>
-            {aiBusy ? "Interpreting…" : "Parse brief into fields"}
-          </Button>
-          {aiStatus && (
-            <span className="text-xs text-charcoal inline-flex items-center gap-1.5">
-              <AlertCircle className="h-3.5 w-3.5 text-brass shrink-0" />
-              {aiStatus}
-            </span>
-          )}
-        </div>
-      </div>
+      </details>
 
       {/* Deterministic Structured Form */}
-      <form onSubmit={onSubmit} className="rounded-[10px] border border-border-stone bg-white p-6 sm:p-8 space-y-5">
-        <h2 className="font-serif text-3xl text-ink">Structured wholesale brief</h2>
+      <form onSubmit={onSubmit} className="space-y-6">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-serif text-3xl text-ink">Structured wholesale brief</h2>
+          <span className="text-[11px] text-subdued tabular-nums">
+            Est. max merchandise ₹{(Number(quantity || 0) * Number(maxUnitBudgetInr || 0)).toLocaleString("en-IN")}
+          </span>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
           <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="whl-title">Request title</Label>
             <Input id="whl-title" required value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -210,7 +214,7 @@ export function WholesaleRequestForm({
             <Label htmlFor="whl-org">Organisation / boutique</Label>
             <Input id="whl-org" required value={buyerOrganisation} onChange={(e) => setBuyerOrganisation(e.target.value)} />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="whl-city">Destination city</Label>
               <Input id="whl-city" required value={destinationCity} onChange={(e) => setDestinationCity(e.target.value)} />
@@ -227,7 +231,7 @@ export function WholesaleRequestForm({
               id="whl-district"
               value={districtId}
               onChange={(e) => setDistrictId(e.target.value)}
-              className="h-11 w-full rounded-[6px] border border-border-stone bg-white px-3 text-sm"
+              className="h-11 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 text-sm text-ink focus-visible:border-ink focus-visible:outline-none"
             >
               {districts.map((d) => (
                 <option key={d.id} value={d.id}>{d.nameEn}</option>
@@ -240,7 +244,7 @@ export function WholesaleRequestForm({
               id="whl-craft"
               value={craftId}
               onChange={(e) => setCraftId(e.target.value)}
-              className="h-11 w-full rounded-[6px] border border-border-stone bg-white px-3 text-sm"
+              className="h-11 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 text-sm text-ink focus-visible:border-ink focus-visible:outline-none"
             >
               {crafts.map((c) => (
                 <option key={c.id} value={c.id}>{c.nameEn}</option>
@@ -258,6 +262,7 @@ export function WholesaleRequestForm({
               required
               value={quantity}
               onChange={(e) => setQuantity(Number(e.target.value))}
+              className="tabular-nums"
             />
           </div>
           <div className="space-y-1.5">
@@ -270,6 +275,7 @@ export function WholesaleRequestForm({
               required
               value={deliveryWindowDays}
               onChange={(e) => setDeliveryWindowDays(Number(e.target.value))}
+              className="tabular-nums"
             />
           </div>
 
@@ -282,9 +288,10 @@ export function WholesaleRequestForm({
               required
               value={maxUnitBudgetInr}
               onChange={(e) => setMaxUnitBudgetInr(Number(e.target.value))}
+              className="tabular-nums"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="whl-mat">Material</Label>
               <Input
@@ -300,7 +307,7 @@ export function WholesaleRequestForm({
                 id="whl-tier"
                 value={requiredQualityTier}
                 onChange={(e) => setRequiredQualityTier(e.target.value as "Standard" | "Premium" | "Heirloom")}
-                className="h-11 w-full rounded-[6px] border border-border-stone bg-white px-3 text-sm"
+                className="h-11 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 text-sm text-ink focus-visible:border-ink focus-visible:outline-none"
               >
                 <option value="Standard">Standard</option>
                 <option value="Premium">Premium</option>
@@ -320,9 +327,13 @@ export function WholesaleRequestForm({
           </div>
         </div>
 
-        {error && <p className="text-xs text-terracotta" role="alert">{error}</p>}
+        {error && (
+          <p className="text-xs text-terracotta border-l-2 border-terracotta pl-3 py-0.5" role="alert">
+            {error}
+          </p>
+        )}
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-border-stone">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border-stone">
           <p className="text-xs text-subdued">
             {isSignedIn
               ? "Submitting records your brief for deterministic allocation."

@@ -138,189 +138,210 @@ export function QrVerifyClient() {
   }
 
   return (
-    <div className="space-y-8">
-      {/* Scanner & Manual Form */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-6 rounded-[10px] border border-border-stone bg-white p-6 sm:p-7 space-y-5">
-          <div className="space-y-1.5">
-            <h2 className="font-serif text-2xl sm:text-3xl text-ink">Manual ID entry</h2>
-            <p className="text-xs text-subdued">
-              Enter the identifier printed beneath a TAANA hangtag QR code.
-            </p>
+    <div className="space-y-7">
+      {/* Compact Horizontal Verification Strip — keeps result prominently above the fold */}
+      <div className="space-y-4">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            lookupCode(code, "MANUAL");
+          }}
+          className="flex flex-col sm:flex-row sm:items-end gap-4"
+        >
+          <div className="flex-1 space-y-1.5">
+            <Label htmlFor="passport-id-input">Craft Passport ID</Label>
+            <Input
+              id="passport-id-input"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              placeholder="e.g., LKO-CHK-2026-0042"
+              className="font-mono text-base h-11"
+            />
           </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              lookupCode(code, "MANUAL");
-            }}
-            className="space-y-3"
-          >
-            <div className="space-y-1.5">
-              <Label htmlFor="passport-id-input">Craft Passport ID</Label>
-              <Input
-                id="passport-id-input"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                placeholder="e.g., LKO-CHK-2026-0042"
-                className="font-mono"
-              />
-            </div>
-            <Button type="submit" disabled={loading || !code.trim()} className="w-full">
-              <Search className="h-4 w-4" />
-              {loading ? "Checking record…" : "Check Craft Passport"}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Button type="submit" disabled={loading || !code.trim()} size="lg">
+              <Search className="h-4 w-4" strokeWidth={1.6} />
+              {loading ? "Checking…" : "Check passport"}
             </Button>
-          </form>
-
-          <div className="border-t border-border-stone pt-4 space-y-2">
-            <p className="text-[11px] font-medium text-subdued uppercase tracking-[0.06em]">
-              Try sample identifiers
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {[
-                { id: "LKO-CHK-2026-0042", label: "Reviewed" },
-                { id: "LKO-CHK-2026-0043", label: "Verified" },
-                { id: "LKO-CHK-2026-0045", label: "Self-declared" },
-                { id: "LKO-CHK-2026-0099", label: "Revoked" },
-                { id: "UNKNOWN-TAG-999", label: "Unknown" },
-              ].map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => {
-                    setCode(s.id);
-                    lookupCode(s.id, "MANUAL");
-                  }}
-                  className="text-[11px] rounded-[6px] border border-border-stone bg-ivory hover:border-forest px-2.5 py-1.5 text-charcoal cursor-pointer"
-                >
-                  <span className="font-mono font-medium">{s.id}</span>{" "}
-                  <span className="text-subdued">({s.label})</span>
-                </button>
-              ))}
-            </div>
+            {cameraActive ? (
+              <Button type="button" variant="outline" size="lg" onClick={stopCamera}>
+                <CameraOff className="h-4 w-4" strokeWidth={1.5} />
+                <span className="hidden sm:inline">Stop</span>
+              </Button>
+            ) : (
+              <Button type="button" variant="outline" size="lg" onClick={startCamera} aria-label="Scan QR with camera">
+                <Camera className="h-4 w-4" strokeWidth={1.5} />
+                <span className="hidden sm:inline">Scan QR</span>
+              </Button>
+            )}
           </div>
+        </form>
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] pt-1">
+          <span className="text-subdued">Try sample IDs:</span>
+          {[
+            { id: "LKO-CHK-2026-0042", label: "Reviewed" },
+            { id: "LKO-CHK-2026-0043", label: "Verified" },
+            { id: "LKO-CHK-2026-0045", label: "Self-declared" },
+            { id: "LKO-CHK-2026-0099", label: "Revoked" },
+            { id: "UNKNOWN-TAG-999", label: "Unknown" },
+          ].map((s) => {
+            const isCurrent = code.trim().toUpperCase() === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => {
+                  setCode(s.id);
+                  lookupCode(s.id, "MANUAL");
+                }}
+                className={`inline-flex items-baseline gap-1 pb-0.5 border-b transition-colors cursor-pointer ${
+                  isCurrent
+                    ? "border-ink text-ink font-medium"
+                    : "border-border-stone text-charcoal hover:border-ink hover:text-ink"
+                }`}
+              >
+                <span className="font-mono">{s.id}</span>
+                <span className="text-subdued">({s.label})</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Camera Scanner */}
-        <div className="lg:col-span-6 rounded-[10px] border border-border-stone bg-white p-6 sm:p-7 space-y-5">
-          <div className="space-y-1.5">
-            <h2 className="font-serif text-2xl sm:text-3xl text-ink">Camera QR scan</h2>
-            <p className="text-xs text-subdued">
-              Scan directly from your mobile camera. Frames stay on your device; only the decoded ID is sent to verify.
-            </p>
+        {cameraActive && (
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center pt-2 border-t border-border-stone">
+            <div className="md:col-span-5 overflow-hidden bg-ink aspect-[4/3]">
+              <video ref={videoRef} playsInline muted className="h-full w-full object-cover" />
+            </div>
+            <div className="md:col-span-7 space-y-2 text-xs text-subdued">
+              <p className="text-ink font-medium">Camera scanner active</p>
+              <p className="leading-relaxed">Point at a TAANA woven QR hangtag. Frames stay on your device; only the decoded identifier is sent for verification.</p>
+            </div>
+            <canvas ref={canvasRef} className="hidden" />
           </div>
-          {cameraActive ? (
-            <div className="space-y-3">
-              <div className="overflow-hidden rounded-[8px] border border-forest bg-ink aspect-[4/3]">
-                <video ref={videoRef} playsInline muted className="h-full w-full object-cover" />
-              </div>
-              <canvas ref={canvasRef} className="hidden" />
-              <Button variant="outline" onClick={stopCamera} className="w-full">
-                <CameraOff className="h-4 w-4" /> Stop camera
-              </Button>
-            </div>
-          ) : (
-            <div className="rounded-[8px] border border-dashed border-border-stone bg-linen/45 p-8 text-center space-y-4">
-              <Camera className="h-8 w-8 text-forest mx-auto" strokeWidth={1.4} />
-              <p className="text-xs text-subdued max-w-xs mx-auto">
-                Requires camera permission. If unavailable on desktop, use manual ID entry or sample chips.
-              </p>
-              <Button type="button" variant="outline" onClick={startCamera}>
-                Start camera scanner
-              </Button>
-            </div>
-          )}
-          {cameraError && (
-            <p className="text-xs text-terracotta" role="alert">
-              {cameraError}
-            </p>
-          )}
-        </div>
+        )}
+
+        {cameraError && (
+          <p className="text-xs text-terracotta border-l-2 border-terracotta pl-3 py-0.5" role="alert">
+            {cameraError}
+          </p>
+        )}
       </div>
 
       {error && (
-        <p className="text-sm text-terracotta rounded-[8px] border border-terracotta/30 bg-terracotta/10 p-4" role="alert">
+        <p className="text-sm text-terracotta border-l-2 border-terracotta pl-4 py-1.5" role="alert">
           {error}
         </p>
       )}
 
-      {/* Result Card */}
+      {/* Specimen-Grade Result Panel — visible immediately above the fold */}
       {result && (
         <div
           role="region"
           aria-label="Verification result"
-          className={`rounded-[10px] border p-6 sm:p-8 space-y-5 ${
+          className={`border-t-2 pt-6 pb-8 border-b border-b-border-stone space-y-6 ${
             !result.found || result.passport?.isRevoked
-              ? "border-terracotta/40 bg-terracotta/5"
-              : "border-forest/30 bg-white"
+              ? "border-t-terracotta"
+              : "border-t-forest"
           }`}
         >
           {!result.found ? (
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <HelpCircle className="h-6 w-6 text-terracotta shrink-0 mt-0.5" />
-                <div className="space-y-1">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-7 space-y-3">
+                <div className="flex items-center gap-2">
+                  <HelpCircle className="h-4 w-4 text-terracotta shrink-0" strokeWidth={1.6} />
                   <TrustBadge status="UNKNOWN" />
-                  <h3 className="font-serif text-3xl text-ink pt-1">No matching Craft Passport</h3>
-                  <p className="font-mono text-xs text-subdued">{result.publicId}</p>
-                  <p className="text-sm text-charcoal/85 max-w-xl leading-relaxed pt-1">
-                    {result.message}
-                  </p>
                 </div>
+                <h2 className="font-serif text-3xl sm:text-4xl text-ink leading-tight">
+                  No matching Craft Passport
+                </h2>
+                <p className="font-mono text-xs text-subdued">{result.publicId}</p>
+                <p className="text-sm text-charcoal/85 max-w-xl leading-relaxed pt-1">
+                  {result.message}
+                </p>
               </div>
-              <SuspiciousReportForm publicId={result.publicId} />
+              <div className="lg:col-span-5 lg:border-l lg:border-border-stone lg:pl-8">
+                <SuspiciousReportForm publicId={result.publicId} />
+              </div>
             </div>
           ) : result.passport ? (
-            <div className="space-y-5">
+            <div className="space-y-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-2">
-                  <TrustBadge status={result.passport.trustStatus} />
-                  <h3 className="font-serif text-3xl sm:text-4xl text-ink">
+                  <div className="flex items-center gap-2.5">
+                    {result.passport.isRevoked ? (
+                      <AlertTriangle className="h-4 w-4 text-terracotta shrink-0" strokeWidth={1.6} />
+                    ) : (
+                      <ShieldCheck className="h-4 w-4 text-forest shrink-0" strokeWidth={1.6} />
+                    )}
+                    <TrustBadge status={result.passport.trustStatus} />
+                  </div>
+                  <h2 className="font-serif text-3xl sm:text-4xl text-ink leading-[1.06]">
                     {result.passport.productNameEn}
-                  </h3>
-                  <p className="font-mono text-xs font-semibold text-forest">{result.passport.publicId}</p>
+                  </h2>
+                  <p className="font-mono text-xs text-forest">{result.passport.publicId}</p>
                 </div>
-                {result.passport.isRevoked ? (
-                  <AlertTriangle className="h-7 w-7 text-terracotta shrink-0" />
-                ) : (
-                  <ShieldCheck className="h-7 w-7 text-forest shrink-0" />
-                )}
+                <Button asChild size="lg" variant={result.passport.isRevoked ? "outline" : "default"}>
+                  <Link href={`/passport/${encodeURIComponent(result.passport.publicId)}`}>
+                    Open full Craft Passport
+                  </Link>
+                </Button>
               </div>
 
               {result.passport.isRevoked && (
-                <p className="text-sm text-terracotta font-medium">
-                  Revoked: {result.passport.revokedReason || "This identifier is deactivated."}
+                <p className="text-sm text-terracotta border-l-2 border-terracotta pl-3.5 py-0.5 font-medium">
+                  Revoked: {result.passport.revokedReason || "This identifier has been deactivated."}
                 </p>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-b border-border-stone py-4 text-sm">
+              <dl className="grid grid-cols-1 sm:grid-cols-4 gap-5 border-t border-b border-border-stone py-5 text-sm">
                 <div>
-                  <span className="text-xs text-subdued block">Workshop</span>
-                  <span className="font-medium text-ink">{result.passport.workshopNameEn}</span>
+                  <dt className="text-xs text-subdued">Craft &amp; district</dt>
+                  <dd className="text-ink mt-1">{result.passport.craftNameSnapshot} · {result.passport.districtNameSnapshot}</dd>
                 </div>
                 <div>
-                  <span className="text-xs text-subdued block">Maker (consented)</span>
-                  <span className="font-medium text-ink">{result.passport.makerPublicNameSnapshot}</span>
+                  <dt className="text-xs text-subdued">Workshop</dt>
+                  <dd className="text-ink mt-1">{result.passport.workshopNameEn}</dd>
                 </div>
                 <div>
-                  <span className="text-xs text-subdued block">Hash-chain integrity</span>
-                  <span className={`font-medium ${result.integrity?.intact ? "text-forest" : "text-terracotta"}`}>
+                  <dt className="text-xs text-subdued">Maker (consented)</dt>
+                  <dd className="text-ink mt-1">{result.passport.makerPublicNameSnapshot}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-subdued">Hash-chain integrity</dt>
+                  <dd className={`mt-1 font-medium tabular-nums ${result.integrity?.intact ? "text-forest" : "text-terracotta"}`}>
                     {result.integrity?.intact
                       ? `Intact (${result.integrity.checkedCount} events)`
                       : "Warning — check log"}
-                  </span>
+                  </dd>
                 </div>
-              </div>
+              </dl>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <Button asChild>
-                  <Link href={`/passport/${encodeURIComponent(result.passport.publicId)}`}>
-                    Open full Craft Passport timeline
-                  </Link>
-                </Button>
+                <p className="text-[11px] text-subdued max-w-md leading-relaxed">
+                  Verification reflects recorded database state and SHA-256 event chaining—distinct from statutory GI certification.
+                </p>
                 <SuspiciousReportForm publicId={result.passport.publicId} />
               </div>
             </div>
           ) : null}
+        </div>
+      )}
+
+      {!result && !error && (
+        <div className="border-t border-border-stone pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-subdued">
+          <div className="space-y-1">
+            <p className="text-ink font-medium">1. Enter or scan tag ID</p>
+            <p className="leading-relaxed">Use the code printed under a TAANA hangtag QR or toggle the device camera.</p>
+          </div>
+          <div className="space-y-1">
+            <p className="text-ink font-medium">2. Inspect honest trust tier</p>
+            <p className="leading-relaxed">Self-declared, cooperative reviewed, independently verified, revoked, and unknown are separated.</p>
+          </div>
+          <div className="space-y-1">
+            <p className="text-ink font-medium">3. Report discrepancies</p>
+            <p className="leading-relaxed">Flag suspicious or duplicated codes straight to the cooperative review desk.</p>
+          </div>
         </div>
       )}
     </div>

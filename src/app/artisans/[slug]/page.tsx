@@ -22,46 +22,54 @@ export default async function ArtisanProfilePage({
   const { artisan, products } = data;
 
   return (
-    <section className="editorial-container py-10 sm:py-16 space-y-14">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div className="lg:col-span-5 overflow-hidden rounded-[10px] border border-border-stone bg-linen aspect-[4/3]">
+    <section className="editorial-container py-10 sm:py-16 space-y-16">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div className="lg:col-span-6 overflow-hidden bg-linen aspect-[4/3]">
           <img
             src={artisan.portraitImage || "/images/artisan-lucknow.jpg"}
             alt={artisan.publicName}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-top"
           />
         </div>
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-5 lg:col-start-8 space-y-5">
           <div className="flex flex-wrap items-center gap-2 text-xs text-subdued">
-            <span className="text-brass font-medium uppercase tracking-[0.1em]">Artisan Profile · Fictional Sample</span>
+            <span>Maker profile · Fictional sample</span>
             <span>·</span>
-            <Link href={`/districts/${artisan.districtSlug}`} className="hover:text-forest underline underline-offset-4">
+            <Link href={`/districts/${artisan.districtSlug}`} className="text-ink border-b border-border-stone hover:border-ink">
               {locale === "hi" ? artisan.districtNameHi : artisan.districtNameEn}
             </Link>
           </div>
-          <h1 className="font-serif text-4xl sm:text-6xl text-ink leading-tight">
+          <h1 className="font-serif text-4xl sm:text-6xl text-ink leading-[1.02]">
             {artisan.publicDisplayConsent
               ? locale === "hi"
                 ? artisan.publicNameHi
                 : artisan.publicName
               : "Consented Collective Maker"}
           </h1>
-          <p className="text-base font-medium text-forest">
+          <p className="text-sm text-forest">
             {locale === "hi" ? artisan.workshopNameHi : artisan.workshopNameEn} · {artisan.workshopLocality}
           </p>
-          <p className="text-sm sm:text-base text-charcoal/85 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-[15px] text-charcoal/85 leading-[1.7]">
             {locale === "hi" ? artisan.bioHi : artisan.bioEn}
           </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <TrustBadge status={artisan.workshopTrust} locale={locale} />
-            <span className="text-xs text-subdued">
-              Speciality: {locale === "hi" ? artisan.specialityHi : artisan.specialityEn}
-            </span>
-          </div>
-          <p className="text-xs text-subdued pt-2 border-t border-border-stone/80">
-            Privacy notice: Personal telephone numbers, street addresses, and identity documents are never displayed on public maker or Craft Passport pages.
+          <dl className="divide-y divide-border-stone border-t border-b border-border-stone text-xs">
+            <div className="py-3 flex items-center justify-between gap-4">
+              <dt className="text-subdued">Verification state</dt>
+              <dd><TrustBadge status={artisan.workshopTrust} locale={locale} /></dd>
+            </div>
+            <div className="py-3 flex items-center justify-between gap-4">
+              <dt className="text-subdued">Speciality</dt>
+              <dd className="text-ink text-right">{locale === "hi" ? artisan.specialityHi : artisan.specialityEn}</dd>
+            </div>
+            <div className="py-3 flex items-center justify-between gap-4">
+              <dt className="text-subdued">Weekly capacity (sample)</dt>
+              <dd className="text-ink tabular-nums">{artisan.weeklyCapacityUnits} pcs</dd>
+            </div>
+          </dl>
+          <p className="text-[11px] text-subdued leading-relaxed">
+            Personal telephone numbers, street addresses, and identity documents are never displayed on public maker or Craft Passport pages.
           </p>
-          <div className="pt-2">
+          <div className="pt-1">
             <Button asChild variant="outline">
               <Link href="/wholesale">Request workshop capacity</Link>
             </Button>
@@ -69,23 +77,26 @@ export default async function ArtisanProfilePage({
         </div>
       </div>
 
-      <div className="space-y-6 border-t border-border-stone pt-10">
-        <h2 className="font-serif text-3xl text-ink">Listed pieces</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div className="space-y-8 border-t border-border-stone pt-12">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-serif text-3xl text-ink">Listed pieces</h2>
+          <span className="text-xs text-subdued tabular-nums">{products.length} pieces</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
           {products.map((p) => (
-            <Link key={p.id} href={`/products/${p.slug}`} className="group block space-y-2.5">
-              <div className="aspect-[3/4] overflow-hidden rounded-[8px] border border-border-stone bg-linen">
+            <Link key={p.id} href={`/products/${p.slug}`} className="group block space-y-3">
+              <div className="aspect-[3/4] overflow-hidden bg-linen">
                 <img
                   src={p.primaryImage || "/images/noor-kurta.jpg"}
                   alt={p.nameEn}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                 />
               </div>
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-serif text-xl text-ink group-hover:text-forest truncate">
+                <h3 className="font-serif text-[21px] text-ink group-hover:text-forest truncate">
                   {locale === "hi" ? p.nameHi : p.nameEn}
                 </h3>
-                <span className="text-sm font-medium tabular-nums">
+                <span className="text-sm text-ink tabular-nums shrink-0">
                   {formatMoneyFromPaise(p.retailPricePaise, currency)}
                 </span>
               </div>

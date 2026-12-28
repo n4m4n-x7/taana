@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Layers, Sparkles, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { Layers, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatInrExact } from "@/lib/money";
@@ -132,39 +132,41 @@ export function AllocationDeskClient({ requests }: { requests: OpenRequest[] }) 
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       {/* Left: Hairline Request Queue */}
-      <div className="lg:col-span-4 border-t border-b border-border-stone divide-y divide-border-stone">
-        <div className="py-3 text-xs text-subdued">
+      <div className="lg:col-span-4 space-y-2">
+        <div className="py-2 text-xs text-subdued border-b border-border-stone">
           Wholesale requests ({requests.length})
         </div>
-        {requests.map((r) => {
-          const isActive = r.id === activeReq.id;
-          return (
-            <button
-              key={r.id}
-              type="button"
-              onClick={() => {
-                setSelectedId(r.id);
-                setPlan(null);
-                setFeedback(null);
-                setAiExplanation(null);
-              }}
-              className={`w-full text-left py-4 pl-3 pr-2 transition-colors cursor-pointer border-l-2 ${
-                isActive ? "border-l-forest bg-linen/45" : "border-l-transparent hover:bg-linen/25"
-              }`}
-            >
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-mono text-forest">{r.requestCode}</span>
-                <span className="text-subdued">{r.status.replace(/_/g, " ")}</span>
-              </div>
-              <p className="text-sm font-medium text-ink mt-1 leading-snug">{r.title}</p>
-              <p className="text-xs text-subdued mt-1 tabular-nums">
-                {r.quantity} pcs · {r.destinationCity} · ≤ {formatInrExact(r.maxUnitBudgetPaise)}
-              </p>
-            </button>
-          );
-        })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-6 lg:gap-x-0 divide-y divide-border-stone border-b border-border-stone">
+          {requests.map((r) => {
+            const isActive = r.id === activeReq.id;
+            return (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => {
+                  setSelectedId(r.id);
+                  setPlan(null);
+                  setFeedback(null);
+                  setAiExplanation(null);
+                }}
+                className={`w-full text-left py-3.5 pl-3 pr-2 transition-colors cursor-pointer border-l-2 ${
+                  isActive ? "border-l-forest bg-linen/55" : "border-l-transparent hover:bg-linen/30"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <span className="font-mono text-forest">{r.requestCode}</span>
+                  <span className="text-subdued truncate">{r.status.replace(/_/g, " ")}</span>
+                </div>
+                <p className="text-sm font-medium text-ink mt-1 leading-snug line-clamp-2">{r.title}</p>
+                <p className="text-xs text-subdued mt-1 tabular-nums">
+                  {r.quantity} pcs · {r.destinationCity} · ≤ {formatInrExact(r.maxUnitBudgetPaise)}
+                </p>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Right: Open Ledger Desk */}
@@ -285,23 +287,37 @@ export function AllocationDeskClient({ requests }: { requests: OpenRequest[] }) 
               </div>
             )}
 
-            {/* Quiet Linear Load Bars */}
+            {/* Operational Schedule Load Gauges */}
             {plan.allocations.length > 0 && (
-              <div className="pt-4 border-t border-border-stone space-y-4">
-                <p className="text-xs text-subdued">Production load utilization</p>
-                <div className="space-y-3">
+              <div className="pt-5 border-t border-border-stone space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <p className="font-medium text-ink">Production load utilization</p>
+                  <div className="flex items-center gap-4 text-[11px] text-subdued">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-2 w-2 bg-forest" aria-hidden="true" />
+                      Proposed share
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-2 w-2 bg-border-stone" aria-hidden="true" />
+                      Remaining headroom
+                    </span>
+                  </div>
+                </div>
+                <div className="space-y-3.5">
                   {plan.allocations.map((a) => {
-                    const pct = Math.min(100, Math.round(((overrides[a.workshopId] ?? a.allocatedUnits) / Math.max(1, a.availableCapacityInWindow)) * 100));
+                    const units = overrides[a.workshopId] ?? a.allocatedUnits;
+                    const pct = Math.min(100, Math.round((units / Math.max(1, a.availableCapacityInWindow)) * 100));
+                    const barColor = pct >= 95 ? "bg-forest" : pct >= 60 ? "bg-[#2C5C4E]" : "bg-brass";
                     return (
                       <div key={a.workshopId} className="space-y-1.5 text-xs">
-                        <div className="flex justify-between">
-                          <span className="text-ink">{a.workshopName}</span>
-                          <span className="tabular-nums text-subdued">
-                            {overrides[a.workshopId] ?? a.allocatedUnits} / {a.availableCapacityInWindow} ({pct}%)
+                        <div className="flex justify-between gap-4">
+                          <span className="text-ink font-medium truncate">{a.workshopName}</span>
+                          <span className="tabular-nums text-subdued shrink-0">
+                            <span className="text-ink font-medium">{units}</span> / {a.availableCapacityInWindow} pcs ({pct}%)
                           </span>
                         </div>
-                        <div className="h-[3px] w-full bg-border-stone overflow-hidden">
-                          <div className="h-full bg-forest transition-all" style={{ width: `${pct}%` }} />
+                        <div className="h-2.5 w-full bg-linen-deep/70 overflow-hidden flex">
+                          <div className={`h-full ${barColor} transition-all duration-300`} style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     );
@@ -326,23 +342,23 @@ export function AllocationDeskClient({ requests }: { requests: OpenRequest[] }) 
             )}
 
             <div className="pt-5 border-t border-border-stone flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-5">
                 <button
                   type="button"
                   onClick={() => explainWithGemini("en")}
-                  className="inline-flex items-center gap-1.5 text-xs text-subdued hover:text-ink border-b border-transparent hover:border-ink pb-0.5 cursor-pointer"
+                  className="text-xs text-subdued hover:text-ink border-b border-border-stone hover:border-ink pb-0.5 cursor-pointer transition-colors"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-brass" strokeWidth={1.5} /> Explain in English (AI)
+                  Explain in English (AI)
                 </button>
                 <button
                   type="button"
                   onClick={() => explainWithGemini("hi")}
-                  className="inline-flex items-center gap-1.5 text-xs text-subdued hover:text-ink border-b border-transparent hover:border-ink pb-0.5 cursor-pointer"
+                  className="text-xs text-subdued hover:text-ink border-b border-border-stone hover:border-ink pb-0.5 cursor-pointer transition-colors"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-brass" strokeWidth={1.5} /> हिंदी में समझाएं (AI)
+                  हिंदी में समझाएं (AI)
                 </button>
               </div>
-              <Button type="button" variant="accent" disabled={busy || plan.allocations.length === 0} onClick={publishProposals}>
+              <Button type="button" variant="accent" size="lg" disabled={busy || plan.allocations.length === 0} onClick={publishProposals}>
                 Send proposals to workshops
               </Button>
             </div>

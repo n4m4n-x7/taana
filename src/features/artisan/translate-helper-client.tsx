@@ -47,16 +47,16 @@ export function TranslateHelperClient({ locale }: { locale: "en" | "hi" }) {
         placeholder={locale === "hi" ? "अंग्रेज़ी या हिंदी संदेश यहां लिखें…" : "Paste a buyer or artisan note…"}
         className="min-h-[76px]"
       />
-      <div className="flex flex-wrap gap-3">
-        <Button type="button" size="sm" variant="subtle" disabled={busy || !text.trim()} onClick={() => translate("hi")}>
-          Translate to हिन्दी
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5">
+        <Button type="button" size="touch" variant="outline" disabled={busy || !text.trim()} onClick={() => translate("hi")}>
+          {locale === "hi" ? "हिंदी में अनुवाद" : "Translate to Hindi"}
         </Button>
-        <Button type="button" size="sm" variant="subtle" disabled={busy || !text.trim()} onClick={() => translate("en")}>
-          Translate to English
+        <Button type="button" size="touch" variant="subtle" disabled={busy || !text.trim()} onClick={() => translate("en")}>
+          {locale === "hi" ? "अंग्रेज़ी में अनुवाद" : "Translate to English"}
         </Button>
       </div>
       {output && <p className="text-sm text-ink border-l-2 border-forest pl-4 py-1">{output}</p>}
-      {note && <p className="text-xs text-subdued">{note}</p>}
+      {note && <p className="text-xs text-subdued leading-relaxed">{note}</p>}
     </div>
   );
 }

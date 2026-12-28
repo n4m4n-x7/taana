@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { formatMoneyFromPaise, type DisplayCurrency } from "@/lib/money";
 import type { Dictionary, Locale } from "@/i18n/dictionaries";
@@ -207,27 +206,51 @@ export function MarketplaceBrowser({
     </div>
   );
 
+  const activeFilterCount = [
+    sp.get("q"),
+    activeDistrict,
+    activeCraft,
+    activeMaterial,
+    activeMaxPrice,
+    activeLead,
+    activeWholesale ? "1" : "",
+  ].filter(Boolean).length;
+
   return (
     <div className="space-y-8">
       {/* Search + Sort + Currency Toolbar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-border-stone">
-        <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 flex-1 max-w-md">
-          <div className="relative flex-1">
-            <Search className="h-4 w-4 text-subdued absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <Input
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder={dict.marketplace.searchPlaceholder}
-              className="pl-9"
-              aria-label="Search crafts"
-            />
-          </div>
-          <Button type="submit" size="default" variant="subtle">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-border-stone">
+        <form onSubmit={handleSearchSubmit} className="flex items-center gap-3 flex-1 max-w-md border-b border-border-stone focus-within:border-ink transition-colors">
+          <Search className="h-4 w-4 text-subdued shrink-0" strokeWidth={1.5} />
+          <input
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder={dict.marketplace.searchPlaceholder}
+            aria-label="Search crafts"
+            className="h-10 w-full bg-transparent text-sm text-ink placeholder:text-subdued/65 focus-visible:outline-none"
+          />
+          {searchInput && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchInput("");
+                updateQuery({ q: null });
+              }}
+              aria-label="Clear search"
+              className="text-subdued hover:text-ink p-1 cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </button>
+          )}
+          <button
+            type="submit"
+            className="text-xs font-medium text-ink hover:text-forest whitespace-nowrap px-1 py-1 cursor-pointer"
+          >
             {locale === "hi" ? "खोजें" : "Search"}
-          </Button>
+          </button>
         </form>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <Button
             type="button"
             variant="subtle"
@@ -235,8 +258,11 @@ export function MarketplaceBrowser({
             className="lg:hidden"
             onClick={() => setDrawerOpen(true)}
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
             {dict.marketplace.filters}
+            {activeFilterCount > 0 && (
+              <span className="tabular-nums text-forest font-semibold">({activeFilterCount})</span>
+            )}
           </Button>
 
           <select

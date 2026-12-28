@@ -40,69 +40,89 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="editorial-container py-14 sm:py-20">
-      <div className="max-w-md mx-auto rounded-[10px] border border-border-stone bg-white p-7 sm:p-9 space-y-6">
-        <div className="space-y-1.5">
-          <h1 className="font-serif text-4xl text-ink">Create account</h1>
-          <p className="text-sm text-subdued">
-            Join as a domestic or international buyer, or register an artisan workspace.
+    <section className="editorial-container py-12 sm:py-16">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center max-w-5xl mx-auto">
+        <div className="hidden lg:block lg:col-span-6 space-y-3">
+          <div className="overflow-hidden bg-linen aspect-[4/5]">
+            <img
+              src="/images/meher-dupatta.jpg"
+              alt="Ivory Chikankari cotton dupatta"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <p className="text-[11px] text-subdued">
+            Handcrafted across eight Uttar Pradesh ODOP demonstration districts · Illustrative photograph
           </p>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-2">
-            {(["BUYER", "ARTISAN"] as const).map((r) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => setRole(r)}
-                className={`py-2.5 text-xs font-medium rounded-[6px] border cursor-pointer transition-colors ${
-                  role === r
-                    ? "bg-forest text-ivory border-forest"
-                    : "bg-white text-charcoal border-border-stone hover:border-forest"
-                }`}
-              >
-                {r === "BUYER" ? "Buyer / Boutique" : "Artisan / Workshop"}
-              </button>
-            ))}
+        <div className="lg:col-span-5 lg:col-start-8 space-y-7">
+          <div className="space-y-2">
+            <p className="text-xs text-subdued">New workspace</p>
+            <h1 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.04]">Create account</h1>
+            <p className="text-sm text-subdued leading-relaxed">
+              Join as a domestic or international buyer, or register an artisan workshop.
+            </p>
           </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="reg-name">Full name</Label>
-            <Input id="reg-name" required value={name} onChange={(e) => setName(e.target.value)} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="reg-email">Email</Label>
-            <Input id="reg-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="reg-password">Password (8+ characters)</Label>
-            <Input id="reg-password" type="password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
+          <form onSubmit={onSubmit} className="space-y-5">
+            <div className="grid grid-cols-2 border-b border-border-stone">
+              {(["BUYER", "ARTISAN"] as const).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setRole(r)}
+                  className={`py-2.5 text-xs font-medium cursor-pointer border-b-2 transition-colors ${
+                    role === r
+                      ? "text-ink border-ink"
+                      : "text-subdued border-transparent hover:text-ink"
+                  }`}
+                >
+                  {r === "BUYER" ? "Buyer / Boutique" : "Artisan / Workshop"}
+                </button>
+              ))}
+            </div>
+
             <div className="space-y-1.5">
-              <Label htmlFor="reg-country">Country</Label>
-              <Input id="reg-country" required value={country} onChange={(e) => setCountry(e.target.value)} />
+              <Label htmlFor="reg-name">Full name</Label>
+              <Input id="reg-name" required value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="reg-city">City</Label>
-              <Input id="reg-city" value={city} onChange={(e) => setCity(e.target.value)} />
+              <Label htmlFor="reg-email">Email</Label>
+              <Input id="reg-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
-          </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="reg-password">Password (8+ characters)</Label>
+              <Input id="reg-password" type="password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="reg-country">Country</Label>
+                <Input id="reg-country" required value={country} onChange={(e) => setCountry(e.target.value)} />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="reg-city">City</Label>
+                <Input id="reg-city" value={city} onChange={(e) => setCity(e.target.value)} />
+              </div>
+            </div>
 
-          {error && <p className="text-xs text-terracotta" role="alert">{error}</p>}
+            {error && (
+              <p className="text-xs text-terracotta border-l-2 border-terracotta pl-3 py-0.5" role="alert">
+                {error}
+              </p>
+            )}
 
-          <Button type="submit" className="w-full" disabled={submitting}>
-            {submitting ? "Creating account…" : "Create account"}
-          </Button>
-        </form>
+            <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+              {submitting ? "Creating account…" : "Create account"}
+            </Button>
+          </form>
 
-        <p className="text-xs text-subdued border-t border-border-stone pt-4">
-          Already registered?{" "}
-          <Link href="/login" className="text-forest font-medium underline underline-offset-4">
-            Sign in
-          </Link>
-        </p>
+          <p className="text-xs text-subdued border-t border-border-stone pt-4">
+            Already registered?{" "}
+            <Link href="/login" className="text-ink font-medium border-b border-border-stone hover:border-ink">
+              Sign in
+            </Link>
+          </p>
+        </div>
       </div>
     </section>
   );

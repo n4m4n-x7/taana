@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Sparkles, Upload, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Upload, AlertCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
 
@@ -185,14 +185,13 @@ export function ArtisanProductFormClient({
   }
 
   return (
-    <div className="space-y-6 max-w-3xl">
+    <div className="space-y-8 max-w-3xl">
       {/* Feature A: Optional Gemini Listing Assistant */}
       {mode === "create" && (
-        <div className="rounded-[10px] border border-border-stone bg-linen/50 p-5 sm:p-6 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-sans text-sm font-semibold text-ink inline-flex items-center gap-1.5">
-              <Sparkles className="h-4 w-4 text-brass" />
-              {locale === "hi" ? "AI उत्पाद विवरण सहायक (वैकल्पिक)" : "Gemini Listing Assistant (Optional)"}
+        <div className="border-t border-b border-border-stone py-5 space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-sans text-sm font-semibold text-ink">
+              {locale === "hi" ? "वैकल्पिक AI विवरण सहायक" : "Optional listing draft helper (Gemini AI)"}
             </h2>
             <span className="text-[11px] text-subdued">
               {locale === "hi" ? "बिना आपकी मंज़ूरी के प्रकाशित नहीं होगा" : "Review required before publishing"}
@@ -202,9 +201,9 @@ export function ArtisanProductFormClient({
             value={aiPrompt}
             onChange={(e) => setAiPrompt(e.target.value)}
             placeholder="सफेद सूती कुर्ता, हाथ की चिकनकारी, बनाने में 5 दिन लगते हैं"
-            className="min-h-[76px] bg-white text-base"
+            className="min-h-[84px] text-base"
           />
-          <Button type="button" variant="subtle" size="touch" onClick={runAiAssistant} disabled={aiLoading}>
+          <Button type="button" variant="outline" size="touch" className="w-full sm:w-auto" onClick={runAiAssistant} disabled={aiLoading}>
             {aiLoading
               ? locale === "hi" ? "ड्राफ़्ट तैयार हो रहा है…" : "Drafting…"
               : locale === "hi" ? "विवरण ड्राफ़्ट बनाएं" : "Generate structured draft"}
@@ -212,10 +211,10 @@ export function ArtisanProductFormClient({
           {aiBanner && (
             <div
               role="status"
-              className={`rounded-[6px] border p-3 text-xs flex items-start gap-2 ${
+              className={`border-l-2 pl-3 py-1 text-xs flex items-start gap-2 ${
                 aiBanner.tone === "ok"
-                  ? "border-forest/30 bg-[#E6F1ED] text-forest"
-                  : "border-brass/40 bg-[#FAF2E3] text-[#7A4E16]"
+                  ? "border-forest text-forest"
+                  : "border-brass text-[#7A4E16]"
               }`}
             >
               {aiBanner.tone === "ok" ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <AlertCircle className="h-4 w-4 shrink-0" />}
@@ -223,16 +222,16 @@ export function ArtisanProductFormClient({
             </div>
           )}
           {missingInfo.length > 0 && (
-            <div className="text-xs text-charcoal bg-white border border-border-stone rounded-[6px] p-3">
+            <p className="text-xs text-charcoal border-l-2 border-border-stone pl-3 py-0.5">
               <strong>Please confirm missing details:</strong> {missingInfo.join(" · ")}
-            </div>
+            </p>
           )}
         </div>
       )}
 
       {/* Manual Listing Form (always usable) */}
-      <form onSubmit={onSubmit} className="rounded-[10px] border border-border-stone bg-white p-6 sm:p-8 space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <form onSubmit={onSubmit} className="space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
           <div className="space-y-1.5">
             <Label htmlFor="prod-name-hi">{locale === "hi" ? "उत्पाद का नाम (हिंदी)" : "Product name (Hindi)"}</Label>
             <Input id="prod-name-hi" required value={nameHi} onChange={(e) => setNameHi(e.target.value)} className="h-12 text-base" />
@@ -243,16 +242,16 @@ export function ArtisanProductFormClient({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="prod-cat">Category</Label>
+            <Label htmlFor="prod-cat">{locale === "hi" ? "श्रेणी" : "Category"}</Label>
             <Input id="prod-cat" required value={category} onChange={(e) => setCategory(e.target.value)} className="h-12" />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="prod-mat-key">Primary material</Label>
+            <Label htmlFor="prod-mat-key">{locale === "hi" ? "मुख्य सामग्री" : "Primary material"}</Label>
             <select
               id="prod-mat-key"
               value={primaryMaterial}
               onChange={(e) => setPrimaryMaterial(e.target.value)}
-              className="h-12 w-full rounded-[6px] border border-border-stone bg-white px-3 text-sm"
+              className="h-12 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 text-sm text-ink focus-visible:border-ink focus-visible:outline-none"
             >
               {["Cotton", "Silk", "Georgette", "Brass", "Wool", "Glass", "Oil", "Wood", "Clay"].map((m) => (
                 <option key={m} value={m}>{m}</option>
@@ -284,11 +283,11 @@ export function ArtisanProductFormClient({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="prod-moq">MOQ (wholesale)</Label>
+            <Label htmlFor="prod-moq">{locale === "hi" ? "न्यूनतम थोक संख्या (MOQ)" : "MOQ (wholesale)"}</Label>
             <Input id="prod-moq" type="number" min={1} required value={moq} onChange={(e) => setMoq(Number(e.target.value))} className="h-12 tabular-nums" />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="prod-dims">Dimensions / sizing</Label>
+            <Label htmlFor="prod-dims">{locale === "hi" ? "माप / साइज़" : "Dimensions / sizing"}</Label>
             <Input id="prod-dims" value={dimensions} onChange={(e) => setDimensions(e.target.value)} className="h-12" />
           </div>
 
@@ -302,13 +301,13 @@ export function ArtisanProductFormClient({
           </div>
 
           {/* Image Upload */}
-          <div className="space-y-2 sm:col-span-2 border-t border-border-stone pt-4">
+          <div className="space-y-3 sm:col-span-2 border-t border-border-stone pt-5">
             <Label htmlFor="prod-upload">{locale === "hi" ? "उत्पाद की फ़ोटो अपलोड करें" : "Product photograph"}</Label>
             <div className="flex flex-wrap items-center gap-4">
-              <img src={imageUrl} alt="Preview" className="h-24 w-20 rounded-[6px] border border-border-stone object-cover bg-linen" />
-              <label className="inline-flex items-center gap-2 rounded-[8px] border border-border-stone bg-ivory px-4 py-3 text-sm font-medium text-ink cursor-pointer hover:border-forest">
-                <Upload className="h-4 w-4" />
-                {uploading ? "Uploading…" : "Choose image (JPG/PNG/WebP)"}
+              <img src={imageUrl} alt="Preview" className="h-24 w-20 object-cover bg-linen" />
+              <label className="inline-flex items-center gap-2 rounded-[2px] border border-border-stone bg-transparent px-4 py-3 text-sm font-medium text-ink cursor-pointer hover:border-ink transition-colors">
+                <Upload className="h-4 w-4" strokeWidth={1.5} />
+                {uploading ? (locale === "hi" ? "अपलोड हो रहा है…" : "Uploading…") : locale === "hi" ? "फ़ोटो चुनें (JPG/PNG/WebP)" : "Choose image (JPG/PNG/WebP)"}
                 <input id="prod-upload" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={handleFileUpload} />
               </label>
             </div>

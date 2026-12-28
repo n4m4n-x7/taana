@@ -57,51 +57,115 @@ export default async function BuyerOrderDetailPage({
       action={<OrderActionClient orderId={order.id} allowedNext={allowedNext} />}
     >
       <div className="space-y-12">
-        <Link href="/buyer/orders" className="no-print inline-block text-xs text-subdued border-b border-transparent hover:border-ink hover:text-ink transition-colors">
-          All orders
+        <Link href="/buyer/orders" className="no-print inline-flex items-center gap-1.5 text-xs text-subdued hover:text-ink transition-colors">
+          ← All orders
         </Link>
 
-        {/* Distributed Fulfilment Progress — pure ledger table */}
-        {distributed.allocations.length > 0 && (
-          <section className="space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-ink/25">
-              <h2 className="font-serif text-3xl text-ink">Distributed workshop progress</h2>
-              <span className="text-xs text-forest tabular-nums">
-                {distributed.summary.ordered} ordered · {distributed.summary.completed} completed ·{" "}
-                {distributed.summary.qualityReview} QA · {distributed.summary.inProduction} in work
-              </span>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="border-b border-border-stone text-left text-xs text-subdued">
-                  <tr>
-                    <th className="py-3 pr-4 font-normal">Workshop</th>
-                    <th className="py-3 px-3 font-normal text-right">Assigned</th>
-                    <th className="py-3 px-3 font-normal text-right">Completed</th>
-                    <th className="py-3 px-3 font-normal text-right">QA review</th>
-                    <th className="py-3 px-3 font-normal text-right">In work</th>
-                    <th className="py-3 pl-4 font-normal text-right">Stage</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border-stone">
-                  {distributed.allocations.map((a) => (
-                    <tr key={a.id}>
-                      <td className="py-4 pr-4">
-                        <span className="text-ink font-medium block">{a.workshopNameEn}</span>
-                        <span className="text-xs text-subdued">{a.workshopLocality}</span>
-                      </td>
-                      <td className="py-4 px-3 text-right tabular-nums">{a.allocatedUnits}</td>
-                      <td className="py-4 px-3 text-right tabular-nums text-forest">{a.completedUnits}</td>
-                      <td className="py-4 px-3 text-right tabular-nums text-brass">{a.qualityReviewUnits}</td>
-                      <td className="py-4 px-3 text-right tabular-nums">{a.inProductionUnits}</td>
-                      <td className="py-4 pl-4 text-right text-xs text-subdued">{a.status.replace(/_/g, " ")}</td>
+        {/* Distributed Fulfilment Progress — stacked bar + responsive ledger */}
+        {distributed.allocations.length > 0 && (() => {
+          const s = distributed.summary;
+          const total = Math.max(1, s.ordered);
+          return (
+            <section className="space-y-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-ink/25">
+                <h2 className="font-serif text-3xl text-ink">Distributed workshop progress</h2>
+                <span className="text-xs text-forest tabular-nums">
+                  {s.ordered} ordered · {s.completed} completed · {s.qualityReview} QA · {s.inProduction} in work
+                </span>
+              </div>
+
+              {/* Overall Progress Bar + Legend */}
+              <div className="space-y-2">
+                <div
+                  className="h-2.5 w-full bg-linen-deep/70 flex overflow-hidden"
+                  role="img"
+                  aria-label={`${s.completed} completed, ${s.qualityReview} in QA review, ${s.inProduction} in production out of ${s.ordered} pieces`}
+                >
+                  <div className="h-full bg-forest" style={{ width: `${(s.completed / total) * 100}%` }} />
+                  <div className="h-full bg-brass" style={{ width: `${(s.qualityReview / total) * 100}%` }} />
+                  <div className="h-full bg-terracotta/80" style={{ width: `${(s.inProduction / total) * 100}%` }} />
+                </div>
+                <div className="flex flex-wrap items-center gap-4 text-[11px] text-subdued">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 bg-forest" aria-hidden="true" /> Completed ({s.completed})
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 bg-brass" aria-hidden="true" /> QA review ({s.qualityReview})
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 bg-terracotta/80" aria-hidden="true" /> In work ({s.inProduction})
+                  </span>
+                </div>
+              </div>
+
+              {/* Mobile Stacked Ledger Rows (< md) — prevents column squishing on 360px/390px */}
+              <div className="md:hidden divide-y divide-border-stone border-t border-b border-border-stone">
+                {distributed.allocations.map((a) => (
+                  <div key={a.id} className="py-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-ink">{a.workshopNameEn}</p>
+                        <p className="text-xs text-subdued">{a.workshopLocality}</p>
+                      </div>
+                      <span className="text-[11px] text-subdued shrink-0 uppercase tracking-[0.04em]">
+                        {a.status.replace(/_/g, " ")}
+                      </span>
+                    </div>
+                    <dl className="grid grid-cols-4 gap-2 text-xs tabular-nums pt-1">
+                      <div>
+                        <dt className="text-subdued">Assigned</dt>
+                        <dd className="text-ink font-medium mt-0.5">{a.allocatedUnits}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-subdued">Done</dt>
+                        <dd className="text-forest font-medium mt-0.5">{a.completedUnits}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-subdued">QA</dt>
+                        <dd className="text-[#7A4E16] font-medium mt-0.5">{a.qualityReviewUnits}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-subdued">In work</dt>
+                        <dd className="text-ink font-medium mt-0.5">{a.inProductionUnits}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Ledger Table (md+) */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="border-b border-border-stone text-left text-xs text-subdued">
+                    <tr>
+                      <th className="py-3 pr-4 font-normal">Workshop</th>
+                      <th className="py-3 px-3 font-normal text-right">Assigned</th>
+                      <th className="py-3 px-3 font-normal text-right">Completed</th>
+                      <th className="py-3 px-3 font-normal text-right">QA review</th>
+                      <th className="py-3 px-3 font-normal text-right">In work</th>
+                      <th className="py-3 pl-4 font-normal text-right">Stage</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
+                  </thead>
+                  <tbody className="divide-y divide-border-stone">
+                    {distributed.allocations.map((a) => (
+                      <tr key={a.id}>
+                        <td className="py-4 pr-4">
+                          <span className="text-ink font-medium block">{a.workshopNameEn}</span>
+                          <span className="text-xs text-subdued">{a.workshopLocality}</span>
+                        </td>
+                        <td className="py-4 px-3 text-right tabular-nums">{a.allocatedUnits}</td>
+                        <td className="py-4 px-3 text-right tabular-nums text-forest">{a.completedUnits}</td>
+                        <td className="py-4 px-3 text-right tabular-nums text-[#7A4E16]">{a.qualityReviewUnits}</td>
+                        <td className="py-4 px-3 text-right tabular-nums">{a.inProductionUnits}</td>
+                        <td className="py-4 pl-4 text-right text-xs text-subdued">{a.status.replace(/_/g, " ")}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          );
+        })()}
 
         {/* Commercial Invoice Summary + Open Supply-Chain Timeline */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-4">

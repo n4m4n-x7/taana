@@ -35,32 +35,50 @@ export interface ProductFilterParams {
 
 export async function getPublicDistricts() {
   const db = await getDb();
-  const rows = await db
-    .select({
-      id: districts.id,
-      slug: districts.slug,
-      nameEn: districts.nameEn,
-      nameHi: districts.nameHi,
-      region: districts.region,
-      odopProductEn: districts.odopProductEn,
-      odopProductHi: districts.odopProductHi,
-      giReferenceNote: districts.giReferenceNote,
-      giRegistered: districts.giRegistered,
-      summaryEn: districts.summaryEn,
-      summaryHi: districts.summaryHi,
-      heritageContextEn: districts.heritageContextEn,
-      heroImage: districts.heroImage,
-      imageIsIllustrative: districts.imageIsIllustrative,
-      latitude: districts.latitude,
-      longitude: districts.longitude,
-      isPrimaryFocus: districts.isPrimaryFocus,
-      displayOrder: districts.displayOrder,
-      productCount: sql<number>`(SELECT count(*)::int FROM products p WHERE p.district_id = ${districts.id} AND p.is_published = true AND p.is_deleted = false)`,
-      workshopCount: sql<number>`(SELECT count(*)::int FROM workshops w WHERE w.district_id = ${districts.id})`,
-    })
-    .from(districts)
-    .orderBy(asc(districts.displayOrder));
-  return rows;
+  const [rows, prodCounts, wsCounts] = await Promise.all([
+    db.select().from(districts).orderBy(asc(districts.displayOrder)),
+    db
+      .select({
+        districtId: products.districtId,
+        cnt: sql<number>`count(*)::int`,
+      })
+      .from(products)
+      .where(and(eq(products.isPublished, true), eq(products.isDeleted, false)))
+      .groupBy(products.districtId),
+    db
+      .select({
+        districtId: workshops.districtId,
+        cnt: sql<number>`count(*)::int`,
+      })
+      .from(workshops)
+      .groupBy(workshops.districtId),
+  ]);
+
+  const prodMap = new Map(prodCounts.map((r) => [r.districtId, r.cnt]));
+  const wsMap = new Map(wsCounts.map((r) => [r.districtId, r.cnt]));
+
+  return rows.map((d) => ({
+    id: d.id,
+    slug: d.slug,
+    nameEn: d.nameEn,
+    nameHi: d.nameHi,
+    region: d.region,
+    odopProductEn: d.odopProductEn,
+    odopProductHi: d.odopProductHi,
+    giReferenceNote: d.giReferenceNote,
+    giRegistered: d.giRegistered,
+    summaryEn: d.summaryEn,
+    summaryHi: d.summaryHi,
+    heritageContextEn: d.heritageContextEn,
+    heroImage: d.heroImage,
+    imageIsIllustrative: d.imageIsIllustrative,
+    latitude: d.latitude,
+    longitude: d.longitude,
+    isPrimaryFocus: d.isPrimaryFocus,
+    displayOrder: d.displayOrder,
+    productCount: prodMap.get(d.id) ?? 0,
+    workshopCount: wsMap.get(d.id) ?? 0,
+  }));
 }
 
 export async function getPublicDistrictBySlug(slug: string) {
