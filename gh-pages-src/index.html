@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TAANA — Craft Commerce &amp; Provenance for Uttar Pradesh</title>
   <meta name="description" content="Static interactive preview of TAANA — Craft Passport, capacity-aware wholesale, and ODOP craft commerce for Uttar Pradesh (Hack Uttar Pradesh 2026 · Team QUAD)." />
+  <link rel="icon" type="image/svg+xml" href="brand/taana-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -58,6 +59,7 @@
     section.white { background: rgba(255,255,255,0.62); }
     section.forest { background: var(--forest); color: var(--ivory); border-top: none; }
     section.forest h2, section.forest h3 { color: var(--ivory); }
+    section.forest .card, section.forest .card h2, section.forest .card h3 { color: var(--ink); }
     .sec-head { max-width: 680px; margin-bottom: 36px; }
     .sec-head h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.06; margin-bottom: 10px; }
     .sec-head p { color: var(--subdued); margin: 0; font-size: 15px; }
@@ -125,7 +127,7 @@
         <a href="#districts" class="hide-sm" data-i18n="nav_districts">Districts</a>
         <a href="#verify" class="hide-sm" data-i18n="nav_verify">Craft Passport</a>
         <a href="#wholesale" class="hide-sm" data-i18n="nav_wholesale">Wholesale Engine</a>
-        <a href="#architecture" class="hide-sm">Architecture</a>
+        <a href="#architecture" class="hide-sm" data-i18n="nav_arch">Architecture</a>
         <button id="langBtn" class="btn-lang" type="button">हिन्दी</button>
       </nav>
     </div>
@@ -347,24 +349,29 @@
         </div>`;
     }
 
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+    }
+
     function renderVerify(raw) {
       const id = (raw || "").trim().toUpperCase();
+      const safeId = escapeHtml(id);
       document.getElementById("codeInput").value = id;
       const p = PASSPORTS[id];
       const box = document.getElementById("verifyResult");
       if (!p) {
         box.innerHTML = `<span class="badge badge-bad">Unknown identifier</span>
           <h3 style="font-size:30px;margin:10px 0 6px;">No matching Craft Passport</h3>
-          <p class="sub" style="font-family:ui-monospace,monospace;">${id}</p>
+          <p class="sub" style="font-family:ui-monospace,monospace;">${safeId}</p>
           <p style="font-size:14px;">This identifier is not present in the sample registry. TAANA never assumes authenticity from a failed lookup and exposes zero private artisan details.</p>`;
         return;
       }
       box.innerHTML = `<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;">
-        <img src="${p.qr}" alt="QR for ${id}" width="116" height="116" style="border:1px solid var(--border);border-radius:6px;background:#fff;padding:4px;" />
+        <img src="${p.qr}" alt="QR for ${safeId}" width="116" height="116" style="border:1px solid var(--border);border-radius:6px;background:#fff;padding:4px;" />
         <div style="flex:1;min-width:220px;">
           <span class="badge ${p.badge}">${p.label}</span>
           <h3 style="font-size:28px;margin:8px 0 4px;">${p.name}</h3>
-          <p style="font-family:ui-monospace,monospace;font-size:12px;color:var(--forest);margin:0;">${id}</p>
+          <p style="font-family:ui-monospace,monospace;font-size:12px;color:var(--forest);margin:0;">${safeId}</p>
           <p class="sub" style="margin:6px 0 0;">${p.workshop} · Maker: ${p.maker}</p>
           <p style="font-size:13px;background:var(--ivory);border:1px solid var(--border);padding:10px;border-radius:6px;margin-top:12px;">${p.note}</p>
           <ul class="timeline">${p.steps.map((s,i) => `<li><strong>${i+1}.</strong> ${s}</li>`).join("")}</ul>
@@ -410,6 +417,7 @@
       nav_districts: "जिले",
       nav_verify: "पासपोर्ट जांचें",
       nav_wholesale: "थोक इंजन",
+      nav_arch: "संरचना",
       hero_sub: "उत्तर प्रदेश के पारंपरिक शिल्प देखें, उन्हें बनाने वाले कारीगरों से मिलें और हर वस्तु की कार्यशाला तक पहचान जांचें।",
       cta_wholesale: "क्षमता इंजन चलाएं →",
       cta_verify: "उत्पाद जांचें",
@@ -419,7 +427,7 @@
       whl_title: "क्षमता के अनुसार थोक कैलकुलेटर"
     };
     const EN = {
-      brand: "TAANA", nav_explore: "Collection", nav_districts: "Districts", nav_verify: "Craft Passport", nav_wholesale: "Wholesale Engine",
+      brand: "TAANA", nav_explore: "Collection", nav_districts: "Districts", nav_verify: "Craft Passport", nav_wholesale: "Wholesale Engine", nav_arch: "Architecture",
       hero_sub: "Discover the crafts of Uttar Pradesh, meet the people behind them, and trace each piece back to its workshop.",
       cta_wholesale: "Try Capacity Engine →", cta_verify: "Verify a Product", feat_title: "Selected pieces from Lucknow and beyond",
       dist_title: "Eight craft districts of Uttar Pradesh", pass_title: "Verify a Craft Passport", whl_title: "Capacity-aware wholesale calculator"

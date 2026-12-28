@@ -6,6 +6,9 @@
 
 TAANA is a functional, full-stack craft commerce, product provenance, and capacity-aware wholesale platform built for **Hack Uttar Pradesh 2026 — Problem Statement 02 (ODOP & Cultural Heritage Tech)**. It centers on **Lucknow Chikankari** and demonstrates seven additional Uttar Pradesh One District One Product (ODOP) districts.
 
+> **Interactive Static Preview (GitHub Pages):** https://n4m4n-x7.github.io/taana/  
+> Note: GitHub Pages hosts a static interactive showcase (editorial design, 8-district explorer, sample Craft Passport + QR lookup, browser-side deterministic wholesale allocation calculator, Hindi/English toggle, diagrams, and screenshots). The full-stack Next.js 16 + PostgreSQL + Auth + Gemini runtime requires Node.js server hosting such as **Vercel + Neon** (see [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md)).
+
 ## Hackathon & Team
 
 - **Hackathon:** Hack Uttar Pradesh 2026 (Problem Statement 02 — ODOP & Cultural Heritage Tech)
