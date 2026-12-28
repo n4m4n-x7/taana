@@ -55,7 +55,7 @@ for (const id of SAMPLE_IDS) {
   fs.writeFileSync(path.join(OUT, "qr", `${id}.svg`), svg, "utf8");
 }
 
-const html = fs.readFileSync(path.join(ROOT, "pages", "index.html"), "utf8");
+const html = fs.readFileSync(path.join(ROOT, "gh-pages-src", "index.html"), "utf8");
 fs.writeFileSync(path.join(OUT, "index.html"), html, "utf8");
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "", "utf8");
 
