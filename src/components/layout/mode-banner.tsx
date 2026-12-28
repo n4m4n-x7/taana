@@ -6,19 +6,19 @@ export function ModeBanner({ locale = "en" }: { locale?: Locale }) {
 
   if (status.mode === "connected") {
     return (
-      <div className="no-print border-b border-forest/15 bg-forest text-ivory/90 text-[11px] sm:text-xs">
+      <div className="no-print border-b border-ink/10 bg-ink text-ivory/80 text-[11px] tracking-[0.01em]">
         <div className="editorial-container flex flex-wrap items-center justify-between gap-2 py-1.5">
           <span>
             {locale === "hi"
-              ? "कनेक्टेड मोड · PostgreSQL डेटाबेस सक्रिय"
-              : "Connected mode · PostgreSQL database active"}
+              ? "कनेक्टेड मोड — PostgreSQL डेटाबेस सक्रिय"
+              : "Connected mode — PostgreSQL active"}
           </span>
-          <span className="text-ivory/75">
+          <span className="text-ivory/60">
             {status.geminiConfigured
-              ? `Gemini ready (${status.geminiModel})`
+              ? `Gemini (${status.geminiModel})`
               : locale === "hi"
-                ? "AI असिस्टेंट उपलब्ध नहीं (मैन्युअल मोड)"
-                : "Gemini AI not configured (manual fallback active)"}
+                ? "AI उपलब्ध नहीं (मैन्युअल मोड)"
+                : "Manual mode (Gemini unconfigured)"}
           </span>
         </div>
       </div>
@@ -26,22 +26,19 @@ export function ModeBanner({ locale = "en" }: { locale?: Locale }) {
   }
 
   return (
-    <div className="no-print border-b border-border-stone bg-linen text-charcoal text-[11px] sm:text-xs">
-      <div className="editorial-container flex flex-wrap items-center justify-between gap-2 py-1.5">
-        <span className="flex items-center gap-2">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-brass" aria-hidden="true" />
-          <span>
-            {locale === "hi"
-              ? "डेमो मोड · स्थानीय PostgreSQL (PGlite) नमूना रिकॉर्ड — कोई वास्तविक भुगतान नहीं"
-              : "Demonstration mode · Local embedded PostgreSQL sample dataset — no real payments processed"}
-          </span>
+    <div className="no-print border-b border-border-stone bg-linen/70 text-subdued text-[11px] tracking-[0.01em]">
+      <div className="editorial-container flex items-center justify-between gap-4 py-1.5">
+        <span className="truncate">
+          {locale === "hi"
+            ? "डेमो मोड — स्थानीय नमूना डेटासेट (कोई वास्तविक भुगतान नहीं)"
+            : "Demo mode — local sample dataset, no real payments"}
         </span>
-        <span className="text-subdued">
+        <span className="hidden sm:inline shrink-0 text-subdued/80">
           {status.geminiConfigured
             ? `Gemini (${status.geminiModel})`
             : locale === "hi"
-              ? "AI वैकल्पिक (मैन्युअल फ़ॉलबैक सक्रिय)"
-              : "Gemini AI unconfigured (manual fallback active)"}
+              ? "मैन्युअल फ़ॉलबैक सक्रिय"
+              : "Gemini manual fallback"}
         </span>
       </div>
     </div>

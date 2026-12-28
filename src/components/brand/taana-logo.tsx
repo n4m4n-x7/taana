@@ -11,7 +11,7 @@ export function TaanaMark({ className }: { className?: string }) {
       className={cn("shrink-0", className)}
       aria-hidden="true"
     >
-      <rect x="6" y="6" width="36" height="36" rx="4" stroke="currentColor" strokeWidth="2" />
+      <rect x="6" y="6" width="36" height="36" stroke="currentColor" strokeWidth="1.75" />
       <line x1="16" y1="10" x2="16" y2="38" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
       <line x1="24" y1="10" x2="24" y2="38" stroke="#A17A48" strokeWidth="2.2" strokeLinecap="square" />
       <line x1="32" y1="10" x2="32" y2="38" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />

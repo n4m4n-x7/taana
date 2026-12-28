@@ -96,7 +96,7 @@ export function MarketplaceBrowser({
           id="filter-district"
           value={activeDistrict}
           onChange={(e) => updateQuery({ district: e.target.value || null })}
-          className="h-10 w-full rounded-[6px] border border-border-stone bg-white px-3 text-sm text-charcoal"
+          className="h-10 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 text-sm text-ink focus-visible:border-ink focus-visible:outline-none"
         >
           <option value="">{locale === "hi" ? "सभी जिले" : "All districts"}</option>
           {districts.map((d) => (
@@ -115,7 +115,7 @@ export function MarketplaceBrowser({
           id="filter-craft"
           value={activeCraft}
           onChange={(e) => updateQuery({ craft: e.target.value || null })}
-          className="h-10 w-full rounded-[6px] border border-border-stone bg-white px-3 text-sm text-charcoal"
+          className="h-10 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 text-sm text-ink focus-visible:border-ink focus-visible:outline-none"
         >
           <option value="">{locale === "hi" ? "सभी शिल्प" : "All crafts"}</option>
           {crafts.map((c) => (
@@ -134,7 +134,7 @@ export function MarketplaceBrowser({
           id="filter-material"
           value={activeMaterial}
           onChange={(e) => updateQuery({ material: e.target.value || null })}
-          className="h-10 w-full rounded-[6px] border border-border-stone bg-white px-3 text-sm text-charcoal"
+          className="h-10 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 text-sm text-ink focus-visible:border-ink focus-visible:outline-none"
         >
           <option value="">{locale === "hi" ? "सभी सामग्री" : "All materials"}</option>
           {materials.map((m) => (
@@ -153,7 +153,7 @@ export function MarketplaceBrowser({
           id="filter-price"
           value={activeMaxPrice}
           onChange={(e) => updateQuery({ maxPrice: e.target.value || null })}
-          className="h-10 w-full rounded-[6px] border border-border-stone bg-white px-3 text-sm text-charcoal"
+          className="h-10 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 text-sm text-ink focus-visible:border-ink focus-visible:outline-none"
         >
           <option value="">Any price</option>
           <option value="2500">Under ₹2,500</option>
@@ -171,7 +171,7 @@ export function MarketplaceBrowser({
           id="filter-lead"
           value={activeLead}
           onChange={(e) => updateQuery({ maxLeadTime: e.target.value || null })}
-          className="h-10 w-full rounded-[6px] border border-border-stone bg-white px-3 text-sm text-charcoal"
+          className="h-10 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 text-sm text-ink focus-visible:border-ink focus-visible:outline-none"
         >
           <option value="">Any lead time</option>
           <option value="6">Within 6 days</option>
@@ -243,7 +243,7 @@ export function MarketplaceBrowser({
             aria-label="Display currency"
             value={currency}
             onChange={(e) => switchCurrency(e.target.value as DisplayCurrency)}
-            className="h-9 rounded-[6px] border border-border-stone bg-white px-2.5 text-xs text-charcoal"
+            className="h-9 rounded-none border-0 border-b border-border-stone bg-transparent px-0 pr-2 text-xs text-ink focus-visible:border-ink focus-visible:outline-none"
           >
             <option value="INR">INR (₹)</option>
             <option value="GBP">GBP (£ est.)</option>
@@ -255,7 +255,7 @@ export function MarketplaceBrowser({
             aria-label={dict.marketplace.sortBy}
             value={activeSort}
             onChange={(e) => updateQuery({ sort: e.target.value === "featured" ? null : e.target.value })}
-            className="h-9 rounded-[6px] border border-border-stone bg-white px-2.5 text-xs text-charcoal"
+            className="h-9 rounded-none border-0 border-b border-border-stone bg-transparent px-0 pr-2 text-xs text-ink focus-visible:border-ink focus-visible:outline-none"
           >
             <option value="featured">Featured</option>
             <option value="price_asc">Price: Low to High</option>
@@ -271,7 +271,7 @@ export function MarketplaceBrowser({
       </div>
 
       {/* Main Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:block lg:col-span-3" aria-label="Catalogue filters">
           <div className="sticky top-24">{FilterControls}</div>
@@ -280,37 +280,37 @@ export function MarketplaceBrowser({
         {/* Product Grid */}
         <div className="lg:col-span-9">
           {items.length === 0 ? (
-            <div className="rounded-[8px] border border-border-stone bg-white p-12 text-center space-y-4">
-              <p className="font-serif text-2xl text-ink">{dict.marketplace.noResults}</p>
+            <div className="border-t border-b border-border-stone py-16 text-center space-y-4">
+              <p className="font-serif text-3xl text-ink">{dict.marketplace.noResults}</p>
               <Button variant="outline" onClick={() => router.push("/marketplace")}>
                 {dict.marketplace.clearFilters}
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-7 gap-y-12">
               {items.map((item) => (
                 <Link
                   key={item.id}
                   href={`/products/${item.slug}`}
-                  className="group block space-y-2.5"
+                  className="group block space-y-3"
                 >
-                  <div className="overflow-hidden rounded-[8px] border border-border-stone bg-linen aspect-[3/4]">
+                  <div className="overflow-hidden bg-linen aspect-[3/4]">
                     <img
                       src={item.primaryImage || "/images/noor-kurta.jpg"}
                       alt={locale === "hi" ? item.nameHi : item.nameEn}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     />
                   </div>
-                  <div className="flex items-baseline justify-between gap-3 pt-1">
+                  <div className="flex items-baseline justify-between gap-3 pt-0.5">
                     <div className="min-w-0">
-                      <h3 className="font-serif text-xl text-ink leading-snug truncate group-hover:text-forest transition-colors">
+                      <h3 className="font-serif text-[21px] text-ink leading-snug truncate group-hover:text-forest transition-colors">
                         {locale === "hi" ? item.nameHi : item.nameEn}
                       </h3>
                       <p className="text-xs text-subdued mt-0.5 truncate">
                         {locale === "hi" ? item.districtNameHi : item.districtNameEn} · {item.primaryMaterial}
                       </p>
                     </div>
-                    <span className="text-sm font-medium text-ink tabular-nums shrink-0">
+                    <span className="text-sm text-ink tabular-nums shrink-0">
                       {formatMoneyFromPaise(item.retailPricePaise, currency)}
                     </span>
                   </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { and, eq, inArray } from "drizzle-orm";
-import { ArrowRight, Plus, QrCode } from "lucide-react";
+import { Plus } from "lucide-react";
 import { getSessionUser, hasRole } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { getDb } from "@/db";
@@ -55,67 +55,86 @@ export default async function ArtisanHomePage() {
       action={
         <Button asChild size="touch">
           <Link href="/artisan/products/new">
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4" strokeWidth={1.5} />
             {dict.artisan.addProduct}
           </Link>
         </Button>
       }
     >
-      <div className="space-y-8 max-w-4xl">
-        {/* Four clear human questions — zero desktop chart clutter */}
-        <div className="space-y-3">
-          <h2 className="font-serif text-2xl sm:text-3xl text-ink">{dict.artisan.todayAttention}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="space-y-12 max-w-3xl">
+        {/* Hairline ledger rows — calm, fast, legible on lower-end Android phones */}
+        <section className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl text-ink">{dict.artisan.todayAttention}</h2>
+          <div className="border-t border-b border-ink/20 divide-y divide-border-stone">
             <Link
               href="/artisan/requests"
-              className="rounded-[10px] border border-border-stone bg-white p-5 sm:p-6 hover:border-forest transition-colors space-y-2"
+              className="flex items-center justify-between gap-6 py-6 group hover:bg-linen/40 -mx-3 px-3 transition-colors"
             >
-              <p className="text-sm text-subdued">{dict.artisan.arrivedOrders}</p>
-              <p className="font-serif text-5xl text-terracotta tabular-nums">{pendingAllocs.length}</p>
-              <p className="text-xs font-medium text-forest inline-flex items-center gap-1">
-                {locale === "hi" ? "प्रस्ताव देखें व स्वीकार करें" : "Review proposals"} <ArrowRight className="h-3.5 w-3.5" />
-              </p>
+              <div className="space-y-1 min-w-0">
+                <p className="text-sm sm:text-base font-medium text-ink group-hover:text-forest transition-colors">
+                  {dict.artisan.arrivedOrders}
+                </p>
+                <p className="text-xs text-subdued">
+                  {locale === "hi" ? "प्रस्ताव देखें व स्वीकार करें" : "Review and accept proposals"}
+                </p>
+              </div>
+              <span className="text-4xl sm:text-5xl text-terracotta tabular-nums shrink-0 leading-none">
+                {pendingAllocs.length}
+              </span>
             </Link>
 
             <Link
               href="/artisan/orders"
-              className="rounded-[10px] border border-border-stone bg-white p-5 sm:p-6 hover:border-forest transition-colors space-y-2"
+              className="flex items-center justify-between gap-6 py-6 group hover:bg-linen/40 -mx-3 px-3 transition-colors"
             >
-              <p className="text-sm text-subdued">{dict.artisan.upcomingDeadlines}</p>
-              <p className="font-serif text-3xl text-ink mt-2">
+              <div className="space-y-1 min-w-0">
+                <p className="text-sm sm:text-base font-medium text-ink group-hover:text-forest transition-colors">
+                  {dict.artisan.upcomingDeadlines}
+                </p>
+                <p className="text-xs text-subdued">
+                  {activeAllocs.length} {locale === "hi" ? "सक्रिय काम" : "active work orders"}
+                </p>
+              </div>
+              <span className="text-xl sm:text-2xl text-ink tabular-nums shrink-0 text-right">
                 {nextDeadline ? formatShortDate(nextDeadline, locale) : "—"}
-              </p>
-              <p className="text-xs text-subdued">
-                {activeAllocs.length} {locale === "hi" ? "सक्रिय काम" : "active work orders"}
-              </p>
+              </span>
             </Link>
 
             <Link
               href="/artisan/earnings"
-              className="rounded-[10px] border border-border-stone bg-white p-5 sm:p-6 hover:border-forest transition-colors space-y-2"
+              className="flex items-center justify-between gap-6 py-6 group hover:bg-linen/40 -mx-3 px-3 transition-colors"
             >
-              <p className="text-sm text-subdued">{dict.artisan.expectedPayments}</p>
-              <p className="font-serif text-4xl text-forest tabular-nums">{formatInrExact(expectedPayoutPaise)}</p>
-              <p className="text-xs text-subdued">
-                {locale === "hi" ? "डेमो लेज़र अनुमान" : "From active allocations (demo)"}
-              </p>
+              <div className="space-y-1 min-w-0">
+                <p className="text-sm sm:text-base font-medium text-ink group-hover:text-forest transition-colors">
+                  {dict.artisan.expectedPayments}
+                </p>
+                <p className="text-xs text-subdued">
+                  {locale === "hi" ? "डेमो लेज़र अनुमान" : "From active allocations (demo)"}
+                </p>
+              </div>
+              <span className="text-2xl sm:text-3xl text-forest tabular-nums shrink-0">
+                {formatInrExact(expectedPayoutPaise)}
+              </span>
             </Link>
 
             <Link
               href="/artisan/passports"
-              className="rounded-[10px] border border-border-stone bg-white p-5 sm:p-6 hover:border-forest transition-colors space-y-2"
+              className="flex items-center justify-between gap-6 py-6 group hover:bg-linen/40 -mx-3 px-3 transition-colors"
             >
-              <p className="text-sm text-subdued">{dict.artisan.passports}</p>
-              <p className="font-serif text-4xl text-ink tabular-nums">{prodRows.length}</p>
-              <p className="text-xs font-medium text-forest inline-flex items-center gap-1">
-                <QrCode className="h-3.5 w-3.5" /> {dict.artisan.downloadQr}
-              </p>
+              <div className="space-y-1 min-w-0">
+                <p className="text-sm sm:text-base font-medium text-ink group-hover:text-forest transition-colors">
+                  {dict.artisan.passports}
+                </p>
+                <p className="text-xs text-subdued">{dict.artisan.downloadQr}</p>
+              </div>
+              <span className="text-3xl sm:text-4xl text-ink tabular-nums shrink-0 leading-none">
+                {prodRows.length}
+              </span>
             </Link>
           </div>
-        </div>
+        </section>
 
-        {/* Large Mobile Quick Actions */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-4">
           <Button asChild size="touch" variant="outline">
             <Link href="/artisan/capacity">{dict.artisan.capacity}</Link>
           </Button>

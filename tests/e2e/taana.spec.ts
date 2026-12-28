@@ -75,7 +75,7 @@ test.describe("TAANA end-to-end hackathon workflows", () => {
     // Verify Gemini unavailable fallback keeps manual listing usable
     await page.goto("/artisan/products/new");
     await page.getByRole("button", { name: /विवरण ड्राफ़्ट बनाएं|Generate structured draft/i }).click();
-    await expect(page.getByText(/GEMINI_API_KEY|मैन्युअल|manual/i).first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator("main").getByText(/GEMINI_API_KEY|मैन्युअल|manual/i).first()).toBeVisible({ timeout: 10000 });
 
     // Verify artisan cannot edit another workshop's product (prod-noor belongs to Kaiserbagh, Rukhsana owns Nazaakat)
     const unauthPatch = await page.request.patch("/api/artisan/products/prod-noor", {

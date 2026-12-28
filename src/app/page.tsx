@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight, QrCode, ShieldCheck, Layers } from "lucide-react";
 import { getPublicDistricts, getPublicProducts, getPublicArtisanBySlug } from "@/server/queries";
 import { getCurrencyPreference, getDictionary, getLocale } from "@/i18n/server";
 import { formatMoneyFromPaise } from "@/lib/money";
@@ -20,99 +19,98 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* 1. Asymmetric Editorial Hero */}
-      <section className="editorial-container pt-8 pb-16 lg:pt-12 lg:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-7 max-w-xl">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-brass">
-              {locale === "hi" ? "उत्तर प्रदेश · एक जिला एक उत्पाद" : "Uttar Pradesh · One District One Product"}
-            </p>
-            <h1 className="font-serif text-[52px] sm:text-[68px] lg:text-[76px] leading-[0.98] tracking-[-0.025em] text-ink">
+      {/* Hero — Asymmetric Editorial Plate */}
+      <section className="editorial-container pt-10 pb-20 lg:pt-14 lg:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-end">
+          <div className="lg:col-span-5 space-y-8 pb-2 lg:pb-8">
+            <h1 className="font-serif text-[52px] sm:text-[68px] lg:text-[78px] leading-[0.96] tracking-[-0.03em] text-ink">
               {dict.hero.headlineLine1}
               <br />
-              <span className="italic text-forest">{dict.hero.headlineLine2}</span>
+              {dict.hero.headlineLine2}
             </h1>
-            <p className="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-md">
+            <p className="text-[15px] sm:text-base text-charcoal/80 leading-[1.65] max-w-sm">
               {dict.hero.subcopy}
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <Button asChild size="lg">
-                <Link href="/marketplace">
-                  {dict.hero.ctaPrimary}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <Link href="/marketplace">{dict.hero.ctaPrimary}</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link href="/verify">
-                  <QrCode className="h-4 w-4" />
-                  {dict.hero.ctaSecondary}
-                </Link>
+                <Link href="/verify">{dict.hero.ctaSecondary}</Link>
               </Button>
             </div>
-            <div className="pt-4 border-t border-border-stone/80 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-subdued">
-              <Link href="/demo" className="text-terracotta font-medium hover:underline underline-offset-4">
-                {locale === "hi" ? "150-सेकंड डेमो टूर शुरू करें →" : "Launch 150-second judge demo →"}
+            <div className="pt-6 border-t border-border-stone flex flex-wrap items-center gap-x-7 gap-y-2 text-[13px]">
+              <Link
+                href="/demo"
+                className="text-terracotta hover:underline underline-offset-4"
+              >
+                {locale === "hi" ? "150-सेकंड डेमो टूर" : "150-second judge demo"}
               </Link>
-              <Link href="/wholesale" className="hover:text-forest transition-colors">
-                {locale === "hi" ? "थोक क्षमता आवंटन देखें" : "Explore wholesale allocation"}
+              <Link
+                href="/wholesale"
+                className="text-subdued hover:text-ink transition-colors"
+              >
+                {locale === "hi" ? "थोक क्षमता आवंटन" : "Wholesale allocation"}
               </Link>
             </div>
           </div>
 
-          <figure className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[10px] border border-border-stone bg-linen aspect-[4/5] max-h-[680px] w-full">
+          <figure className="lg:col-span-7">
+            <div className="overflow-hidden bg-linen aspect-[4/4] sm:aspect-[5/4] lg:aspect-[6/5] w-full">
               <img
                 src="/images/hero-chikankari.jpg"
                 alt="Artisan hands embroidering white Lucknow Chikankari floral motifs over sage-green handloom cotton"
                 className="h-full w-full object-cover"
               />
             </div>
-            <figcaption className="mt-3 text-xs text-subdued flex items-center justify-between gap-4">
+            <figcaption className="mt-3 text-[11px] text-subdued flex flex-wrap items-center justify-between gap-4">
               <span>{dict.hero.caption}</span>
-              <span className="shrink-0 tabular-nums text-charcoal/70">26.84° N, 80.94° E</span>
+              <span className="tabular-nums">26.84° N, 80.94° E</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      {/* 2. Featured Collection — Photography-First Grid */}
-      <section className="border-t border-border-stone bg-white/55 py-16 lg:py-24">
+      {/* 01 — Featured Collection */}
+      <section className="border-t border-border-stone py-20 lg:py-28">
         <div className="editorial-container">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div className="space-y-2 max-w-xl">
-              <h2 className="font-serif text-3xl sm:text-5xl text-ink leading-tight">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
+            <div className="lg:col-span-1 text-[11px] tabular-nums text-subdued lg:pb-2">01</div>
+            <div className="lg:col-span-7 space-y-3">
+              <h2 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.04]">
                 {dict.home.featuredTitle}
               </h2>
-              <p className="text-sm sm:text-base text-subdued leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-subdued max-w-lg leading-relaxed">
                 {dict.home.featuredSubtitle}
               </p>
             </div>
-            <Link
-              href="/marketplace"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:text-terracotta transition-colors shrink-0"
-            >
-              {dict.home.viewAll}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="lg:col-span-4 lg:text-right">
+              <Link
+                href="/marketplace"
+                className="inline-block text-sm text-ink border-b border-ink pb-0.5 hover:text-forest hover:border-forest transition-colors"
+              >
+                {dict.home.viewAll}
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {featured.map((item) => (
               <Link
                 key={item.id}
                 href={`/products/${item.slug}`}
-                className="group block space-y-3"
+                className="group block space-y-3.5"
               >
-                <div className="overflow-hidden rounded-[8px] border border-border-stone bg-linen aspect-[3/4]">
+                <div className="overflow-hidden bg-linen aspect-[3/4]">
                   <img
                     src={item.primaryImage || "/images/noor-kurta.jpg"}
                     alt={locale === "hi" ? item.nameHi : item.nameEn}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
                 </div>
-                <div className="flex items-baseline justify-between gap-4 pt-1">
+                <div className="flex items-baseline justify-between gap-4 pt-0.5">
                   <div className="min-w-0">
-                    <h3 className="font-serif text-xl text-ink leading-snug group-hover:text-forest transition-colors truncate">
+                    <h3 className="font-serif text-[22px] text-ink leading-snug group-hover:text-forest transition-colors truncate">
                       {locale === "hi" ? item.nameHi : item.nameEn}
                     </h3>
                     <p className="text-xs text-subdued mt-0.5">
@@ -120,7 +118,7 @@ export default async function HomePage() {
                       {locale === "hi" ? item.artisanPublicNameHi : item.artisanPublicName}
                     </p>
                   </div>
-                  <span className="text-sm font-medium text-ink tabular-nums shrink-0">
+                  <span className="text-sm text-ink tabular-nums shrink-0">
                     {formatMoneyFromPaise(item.retailPricePaise, currency)}
                   </span>
                 </div>
@@ -130,233 +128,220 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. Interactive District Discovery */}
-      <section className="border-t border-border-stone py-16 lg:py-24">
-        <div className="editorial-container space-y-10">
-          <div className="space-y-2 max-w-2xl">
-            <h2 className="font-serif text-3xl sm:text-5xl text-ink leading-tight">
-              {dict.home.districtsTitle}
-            </h2>
-            <p className="text-sm sm:text-base text-subdued leading-relaxed">
-              {dict.home.districtsSubtitle}
-            </p>
+      {/* 02 — Eight Districts Index */}
+      <section className="border-t border-border-stone py-20 lg:py-28">
+        <div className="editorial-container space-y-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-1 text-[11px] tabular-nums text-subdued lg:pb-2">02</div>
+            <div className="lg:col-span-8 space-y-3">
+              <h2 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.04]">
+                {dict.home.districtsTitle}
+              </h2>
+              <p className="text-sm sm:text-[15px] text-subdued max-w-xl leading-relaxed">
+                {dict.home.districtsSubtitle}
+              </p>
+            </div>
           </div>
           <DistrictExplorer districts={districts} locale={locale} />
         </div>
       </section>
 
-      {/* 4. Craft Passport Editorial Feature Band */}
-      <section className="bg-forest text-ivory py-16 lg:py-24">
-        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-brass-soft">
-              {locale === "hi" ? "मुख्य नवाचार · क्राफ्ट पासपोर्ट" : "Core Capability · Craft Passport"}
-            </p>
-            <h2 className="font-serif text-3xl sm:text-5xl text-ivory leading-[1.05]">
+      {/* 03 — Craft Passport Archival Plate */}
+      <section className="bg-ink text-ivory py-24 lg:py-32">
+        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+          <div className="lg:col-span-7 space-y-8">
+            <span className="text-[11px] tabular-nums text-ivory/50 block">03 — Craft Passport</span>
+            <h2 className="font-serif text-4xl sm:text-[54px] text-ivory leading-[1.02] max-w-xl">
               {dict.home.passportTitle}
             </h2>
-            <p className="text-sm sm:text-base text-ivory/80 leading-relaxed max-w-xl">
+            <p className="text-[15px] text-ivory/75 leading-[1.65] max-w-lg">
               {dict.home.passportSubtitle}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-ivory/15">
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-brass-soft">01 · Self-declared</p>
-                <p className="text-xs text-ivory/75 leading-relaxed">
-                  Workshop logs raw material, embroidery, and wash dates directly.
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-6 border-t border-ivory/15">
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-ivory">Self-declared</p>
+                <p className="text-xs text-ivory/65 leading-relaxed">
+                  Workshop records raw material, stitch stages, and wash dates directly.
                 </p>
               </div>
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-brass-soft">02 · Cooperative reviewed</p>
-                <p className="text-xs text-ivory/75 leading-relaxed">
-                  Batch notes checked by a cooperative desk with audit history.
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-ivory">Cooperative reviewed</p>
+                <p className="text-xs text-ivory/65 leading-relaxed">
+                  Batch notes audited by a cooperative desk with preserved history.
                 </p>
               </div>
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-brass-soft">03 · Independently verified</p>
-                <p className="text-xs text-ivory/75 leading-relaxed">
-                  Evidence files checked via append-only hash-chained events.
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-ivory">Independently verified</p>
+                <p className="text-xs text-ivory/65 leading-relaxed">
+                  Supporting files chained via append-only SHA-256 and HMAC checks.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-6 pt-2">
               <Button asChild variant="accent" size="lg">
-                <Link href="/passport/LKO-CHK-2026-0042">
-                  {dict.home.passportCta}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <Link href="/passport/LKO-CHK-2026-0042">{dict.home.passportCta}</Link>
               </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="border-ivory/40 text-ivory hover:bg-ivory/10 hover:text-ivory"
+              <Link
+                href="/verify"
+                className="text-sm text-ivory/85 border-b border-ivory/40 pb-0.5 hover:border-ivory hover:text-white transition-colors"
               >
-                <Link href="/verify">{dict.nav.verify}</Link>
-              </Button>
+                {dict.nav.verify}
+              </Link>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-[10px] border border-ivory/20 bg-ivory text-charcoal p-6 sm:p-8 space-y-5 max-w-sm lg:ml-auto">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.1em] text-subdued">Craft Passport</p>
-                  <p className="font-mono text-sm font-semibold text-ink mt-1">LKO-CHK-2026-0042</p>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#E6F1ED] text-forest px-2 py-1 text-[11px] font-medium">
-                  <ShieldCheck className="h-3 w-3" />
+            <div className="bg-ivory text-ink p-8 sm:p-10 space-y-6 max-w-sm lg:ml-auto">
+              <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-border-stone">
+                <span className="font-mono text-xs tracking-[0.02em] text-ink">LKO-CHK-2026-0042</span>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-forest">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brass" aria-hidden="true" />
                   Reviewed
                 </span>
               </div>
-              <div className="flex items-center justify-center rounded-[8px] border border-border-stone bg-white p-4">
+              <div className="flex items-center justify-center py-4 bg-white">
                 <img
                   src="/api/passports/LKO-CHK-2026-0042/qr"
                   alt="Scannable QR code for sample Craft Passport LKO-CHK-2026-0042"
                   className="h-44 w-44"
                 />
               </div>
-              <div className="space-y-1 text-xs border-t border-border-stone pt-4">
-                <p className="font-serif text-lg text-ink">Gulnaar Hand-Embroidered Kurta</p>
-                <p className="text-subdued">Nazaakat Chikankari Collective · Chowk, Lucknow</p>
-                <p className="text-[11px] text-subdued pt-1">
-                  8 append-only provenance steps · HMAC hash-chain integrity check
+              <div className="space-y-1 pt-4 border-t border-border-stone">
+                <p className="font-serif text-[22px] text-ink leading-tight">
+                  Gulnaar Hand-Embroidered Kurta
                 </p>
+                <p className="text-xs text-subdued">Nazaakat Chikankari Collective · Chowk, Lucknow</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Authentic Workshop Story */}
+      {/* 04 — Maker Story */}
       {storyData && (
-        <section className="py-16 lg:py-24 border-b border-border-stone">
-          <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 overflow-hidden rounded-[10px] border border-border-stone bg-linen aspect-[4/3]">
+        <section className="py-20 lg:py-28 border-b border-border-stone">
+          <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-6 overflow-hidden bg-linen aspect-[4/3]">
               <img
                 src={storyData.artisan.portraitImage || "/images/artisan-lucknow.jpg"}
                 alt="Master artisan Rukhsana Bano in a Lucknow veranda (fictional demonstration portrait)"
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="lg:col-span-6 space-y-5 max-w-lg">
-              <p className="text-xs font-medium tracking-[0.12em] uppercase text-brass">
-                {dict.home.makerStoryLabel}
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-ink leading-tight">
+            <div className="lg:col-span-5 lg:col-start-8 space-y-6">
+              <span className="text-[11px] tabular-nums text-subdued block">04 — {dict.home.makerStoryLabel}</span>
+              <h2 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.04]">
                 {locale === "hi" ? storyData.artisan.publicNameHi : storyData.artisan.publicName}
               </h2>
-              <p className="text-sm font-medium text-forest">
+              <p className="text-sm text-forest">
                 {storyData.artisan.workshopNameEn} · {storyData.artisan.workshopLocality}
               </p>
-              <p className="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+              <p className="text-[15px] text-charcoal/85 leading-[1.7]">
                 {locale === "hi" ? storyData.artisan.bioHi : storyData.artisan.bioEn}
               </p>
-              <p className="text-xs text-subdued">
+              <p className="text-xs text-subdued pt-2 border-t border-border-stone">
                 {storyData.artisan.yearsOfPractice} years of practice (sample) · Weekly capacity{" "}
-                <span className="tabular-nums text-ink font-medium">
-                  {storyData.artisan.weeklyCapacityUnits} pieces
-                </span>
+                <span className="tabular-nums text-ink">{storyData.artisan.weeklyCapacityUnits} pcs</span>
               </p>
-              <div className="pt-2">
-                <Button asChild variant="outline">
-                  <Link href={`/artisans/${storyData.artisan.slug}`}>
-                    {dict.home.makerStoryCta}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
+              <div className="pt-1">
+                <Link
+                  href={`/artisans/${storyData.artisan.slug}`}
+                  className="inline-block text-sm font-medium text-ink border-b border-ink pb-0.5 hover:text-forest hover:border-forest transition-colors"
+                >
+                  {dict.home.makerStoryCta}
+                </Link>
               </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* 6. Capacity-Aware Wholesale Buying Experience */}
-      <section className="py-16 lg:py-24 bg-linen/45">
-        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 space-y-5">
-            <p className="text-xs font-medium tracking-[0.12em] uppercase text-terracotta inline-flex items-center gap-1.5">
-              <Layers className="h-3.5 w-3.5" />
-              {locale === "hi" ? "थोक नवाचार" : "Differentiating Engine"}
-            </p>
-            <h2 className="font-serif text-3xl sm:text-5xl text-ink leading-tight">
+      {/* 05 — Capacity-Aware Wholesale Ledger */}
+      <section className="py-20 lg:py-28">
+        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-4 space-y-6">
+            <span className="text-[11px] tabular-nums text-subdued block">05 — Wholesale Engine</span>
+            <h2 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.04]">
               {dict.home.wholesaleTitle}
             </h2>
-            <p className="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+            <p className="text-[15px] text-charcoal/80 leading-[1.65]">
               {dict.home.wholesaleSubtitle}
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-6 pt-2">
               <Button asChild size="lg">
-                <Link href="/wholesale">
-                  {dict.home.wholesaleCta}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <Link href="/wholesale">{dict.home.wholesaleCta}</Link>
               </Button>
-              <Button asChild variant="subtle" size="lg">
-                <Link href="/demo">Open cooperative view</Link>
-              </Button>
+              <Link
+                href="/demo"
+                className="text-sm text-subdued hover:text-ink transition-colors"
+              >
+                Cooperative view
+              </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-[10px] border border-border-stone bg-white overflow-hidden">
-            <div className="p-5 sm:p-6 border-b border-border-stone flex flex-wrap items-center justify-between gap-2">
+          <div className="lg:col-span-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 pb-4 border-b border-ink">
               <div>
-                <p className="text-xs text-subdued">Example distributed fulfilment · Sample record</p>
-                <p className="font-serif text-2xl text-ink mt-0.5">
-                  London boutique order — 60 Chikankari kurtas
+                <p className="font-serif text-[26px] text-ink leading-tight">
+                  London boutique order — 60 kurtas
+                </p>
+                <p className="text-xs text-subdued mt-1">
+                  Sample distributed fulfilment across four Lucknow workshops
                 </p>
               </div>
-              <span className="text-xs font-medium text-forest bg-[#E6F1ED] px-2.5 py-1 rounded-[6px] tabular-nums">
+              <span className="text-xs text-forest tabular-nums">
                 42 done · 12 QA · 6 in work
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-linen/60 text-left text-xs text-subdued">
+                <thead className="border-b border-border-stone text-left text-xs text-subdued">
                   <tr>
-                    <th className="py-3 px-5 font-medium">Workshop</th>
-                    <th className="py-3 px-4 font-medium">Area</th>
-                    <th className="py-3 px-4 font-medium text-right">Weekly Cap</th>
-                    <th className="py-3 px-4 font-medium text-right">Share</th>
-                    <th className="py-3 px-5 font-medium text-right">Unit Price</th>
+                    <th className="py-3.5 pr-4 font-normal">Workshop</th>
+                    <th className="py-3.5 px-4 font-normal">Area</th>
+                    <th className="py-3.5 px-4 font-normal text-right">Weekly cap</th>
+                    <th className="py-3.5 px-4 font-normal text-right">Share</th>
+                    <th className="py-3.5 pl-4 font-normal text-right">Unit rate</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border-stone/70 text-charcoal">
+                <tbody className="divide-y divide-border-stone text-charcoal">
                   <tr>
-                    <td className="py-3.5 px-5 font-medium text-ink">Nazaakat Chikankari Collective</td>
-                    <td className="py-3.5 px-4 text-subdued">Chowk</td>
-                    <td className="py-3.5 px-4 text-right tabular-nums">8 / wk</td>
-                    <td className="py-3.5 px-4 text-right tabular-nums font-medium">20 pcs</td>
-                    <td className="py-3.5 px-5 text-right tabular-nums">₹2,150</td>
+                    <td className="py-4 pr-4 text-ink">Nazaakat Chikankari Collective</td>
+                    <td className="py-4 px-4 text-subdued">Chowk</td>
+                    <td className="py-4 px-4 text-right tabular-nums">8 / wk</td>
+                    <td className="py-4 px-4 text-right tabular-nums text-ink font-medium">20 pcs</td>
+                    <td className="py-4 pl-4 text-right tabular-nums">₹2,150</td>
                   </tr>
                   <tr>
-                    <td className="py-3.5 px-5 font-medium text-ink">Kaiserbagh Taanka Guild</td>
-                    <td className="py-3.5 px-4 text-subdued">Kaiserbagh</td>
-                    <td className="py-3.5 px-4 text-right tabular-nums">6 / wk</td>
-                    <td className="py-3.5 px-4 text-right tabular-nums font-medium">14 pcs</td>
-                    <td className="py-3.5 px-5 text-right tabular-nums">₹2,250</td>
+                    <td className="py-4 pr-4 text-ink">Kaiserbagh Taanka Guild</td>
+                    <td className="py-4 px-4 text-subdued">Kaiserbagh</td>
+                    <td className="py-4 px-4 text-right tabular-nums">6 / wk</td>
+                    <td className="py-4 px-4 text-right tabular-nums text-ink font-medium">14 pcs</td>
+                    <td className="py-4 pl-4 text-right tabular-nums">₹2,250</td>
                   </tr>
                   <tr>
-                    <td className="py-3.5 px-5 font-medium text-ink">Aminabad Bakhiya House</td>
-                    <td className="py-3.5 px-4 text-subdued">Aminabad</td>
-                    <td className="py-3.5 px-4 text-right tabular-nums">5 / wk</td>
-                    <td className="py-3.5 px-4 text-right tabular-nums font-medium">12 pcs</td>
-                    <td className="py-3.5 px-5 text-right tabular-nums">₹2,320</td>
+                    <td className="py-4 pr-4 text-ink">Aminabad Bakhiya House</td>
+                    <td className="py-4 px-4 text-subdued">Aminabad</td>
+                    <td className="py-4 px-4 text-right tabular-nums">5 / wk</td>
+                    <td className="py-4 px-4 text-right tabular-nums text-ink font-medium">12 pcs</td>
+                    <td className="py-4 pl-4 text-right tabular-nums">₹2,320</td>
                   </tr>
                   <tr>
-                    <td className="py-3.5 px-5 font-medium text-ink">Gomti Shadow-Work Studio</td>
-                    <td className="py-3.5 px-4 text-subdued">Husainabad</td>
-                    <td className="py-3.5 px-4 text-right tabular-nums">9 / wk</td>
-                    <td className="py-3.5 px-4 text-right tabular-nums font-medium">14 pcs</td>
-                    <td className="py-3.5 px-5 text-right tabular-nums">₹2,420</td>
+                    <td className="py-4 pr-4 text-ink">Gomti Shadow-Work Studio</td>
+                    <td className="py-4 px-4 text-subdued">Husainabad</td>
+                    <td className="py-4 px-4 text-right tabular-nums">9 / wk</td>
+                    <td className="py-4 px-4 text-right tabular-nums text-ink font-medium">14 pcs</td>
+                    <td className="py-4 pl-4 text-right tabular-nums">₹2,420</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <div className="px-5 py-3.5 bg-ivory/70 border-t border-border-stone text-xs text-subdued">
-              Calculated deterministically in code from weekly production capacity, committed units, and finishing buffers—never by an LLM.
-            </div>
+            <p className="pt-4 text-xs text-subdued">
+              Computed deterministically from weekly capacity, committed units, and finishing buffers — never by an LLM.
+            </p>
           </div>
         </div>
       </section>

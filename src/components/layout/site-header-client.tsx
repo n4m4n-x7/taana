@@ -78,24 +78,27 @@ export function SiteHeaderClient({
   }
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-border-stone bg-ivory/95 backdrop-blur-sm">
-      <div className="editorial-container flex h-[68px] items-center justify-between gap-4">
-        {/* Left: Brand Wordmark */}
+    <header className="no-print sticky top-0 z-40 border-b border-border-stone bg-ivory">
+      <div className="editorial-container flex h-16 items-center justify-between gap-6">
+        {/* Left: Wordmark */}
         <Link href="/" className="shrink-0 focus-visible:outline-offset-4" aria-label="TAANA Home">
           <TaanaLogo locale={locale} />
         </Link>
 
-        {/* Centre: Editorial Nav */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+        {/* Centre: Quiet text-only navigation */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8">
           {navLinks.map((item) => {
-            const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href.split("/").slice(0, 2).join("/")));
+            const rootSeg = `/${item.href.split("/")[1]}`;
+            const active = pathname === item.href || (rootSeg !== "/" && pathname.startsWith(rootSeg));
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "text-sm transition-colors hover:text-forest",
-                  active ? "text-forest font-medium underline underline-offset-[6px] decoration-brass" : "text-charcoal"
+                  "text-[13px] tracking-[0.01em] transition-colors py-1",
+                  active
+                    ? "text-ink font-medium border-b border-ink"
+                    : "text-subdued hover:text-ink"
                 )}
               >
                 {item.label}
@@ -104,40 +107,43 @@ export function SiteHeaderClient({
           })}
         </nav>
 
-        {/* Right: Locale / Auth / Bag */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        {/* Right: Borderless editorial utilities */}
+        <div className="hidden md:flex items-center gap-5 shrink-0">
           <button
             type="button"
             onClick={toggleLocale}
             disabled={switchingLang}
-            className="text-xs font-medium text-charcoal hover:text-forest border border-border-stone bg-white px-2.5 py-1.5 rounded-[6px] transition-colors cursor-pointer"
+            className="text-[13px] text-subdued hover:text-ink transition-colors cursor-pointer"
             aria-label="Switch language between English and Hindi"
             data-testid="locale-toggle"
           >
             {locale === "en" ? "हिन्दी" : "English"}
           </button>
 
+          <span className="h-3.5 w-px bg-border-stone" aria-hidden="true" />
+
           {user ? (
-            <div className="flex items-center gap-2">
-              <Button variant="subtle" size="sm" asChild>
-                <Link href={getWorkspaceHref(user.role)}>
-                  {dict.nav.workspace}
-                </Link>
-              </Button>
+            <div className="flex items-center gap-4">
+              <Link
+                href={getWorkspaceHref(user.role)}
+                className="text-[13px] font-medium text-ink hover:text-forest transition-colors"
+              >
+                {dict.nav.workspace}
+              </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="p-2 text-subdued hover:text-terracotta rounded-[6px] transition-colors cursor-pointer"
+                className="text-subdued hover:text-terracotta transition-colors cursor-pointer"
                 aria-label={dict.nav.signOut}
                 title={dict.nav.signOut}
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
           ) : (
             <Link
               href="/login"
-              className="text-sm text-charcoal hover:text-forest px-2 py-1.5 transition-colors"
+              className="text-[13px] text-charcoal hover:text-ink transition-colors"
             >
               {dict.nav.signIn}
             </Link>
@@ -145,21 +151,21 @@ export function SiteHeaderClient({
 
           <Link
             href={user ? "/buyer/saved?tab=bag" : "/login?next=/buyer/saved?tab=bag"}
-            className="relative inline-flex items-center gap-1.5 text-sm text-ink border border-border-stone bg-white hover:border-forest px-3 py-1.5 rounded-[6px] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[13px] text-ink hover:text-forest transition-colors"
             aria-label={dict.nav.bag}
           >
-            <ShoppingBag className="h-4 w-4" strokeWidth={1.6} />
-            <span className="tabular-nums text-xs font-medium">{cartCount}</span>
+            <ShoppingBag className="h-4 w-4" strokeWidth={1.4} />
+            <span className="tabular-nums">{cartCount}</span>
           </Link>
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex lg:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-4">
           <button
             type="button"
             onClick={toggleLocale}
             disabled={switchingLang}
-            className="md:hidden text-xs font-medium border border-border-stone bg-white px-2.5 py-1.5 rounded-[6px] cursor-pointer"
+            className="md:hidden text-xs font-medium text-charcoal cursor-pointer"
             data-testid="locale-toggle-mobile"
           >
             {locale === "en" ? "हि" : "EN"}
@@ -167,25 +173,25 @@ export function SiteHeaderClient({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="p-2 text-ink border border-border-stone bg-white rounded-[6px] cursor-pointer"
+            className="p-1 text-ink cursor-pointer"
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border-stone bg-ivory px-4 py-5 space-y-3">
-          <nav className="flex flex-col space-y-2.5" aria-label="Mobile navigation">
+        <div className="lg:hidden border-t border-border-stone bg-ivory px-5 py-6 space-y-5">
+          <nav className="flex flex-col divide-y divide-border-stone/70" aria-label="Mobile navigation">
             {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-base text-ink py-1.5 border-b border-border-stone/60 hover:text-forest"
+                className="text-base text-ink py-3 hover:text-forest"
               >
                 {item.label}
               </Link>
@@ -193,12 +199,12 @@ export function SiteHeaderClient({
             <Link
               href="/demo"
               onClick={() => setMobileOpen(false)}
-              className="text-base text-terracotta py-1.5 border-b border-border-stone/60"
+              className="text-base text-terracotta py-3"
             >
               {dict.nav.demo}
             </Link>
           </nav>
-          <div className="pt-2 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3 pt-1">
             {user ? (
               <>
                 <Button asChild size="default" className="flex-1">
@@ -206,7 +212,7 @@ export function SiteHeaderClient({
                     {dict.nav.workspace}
                   </Link>
                 </Button>
-                <Button variant="subtle" onClick={handleLogout}>
+                <Button variant="outline" onClick={handleLogout}>
                   {dict.nav.signOut}
                 </Button>
               </>

@@ -2,9 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
 export interface DistrictItem {
   id: string;
@@ -35,10 +33,10 @@ export function DistrictExplorer({
   if (!active) return null;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      {/* Left: Restrained interactive district list */}
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      {/* Left: Pure hairline district index */}
       <div className="lg:col-span-5 divide-y divide-border-stone border-t border-b border-border-stone">
-        {districts.map((d) => {
+        {districts.map((d, idx) => {
           const isActive = d.slug === active.slug;
           return (
             <button
@@ -46,27 +44,30 @@ export function DistrictExplorer({
               type="button"
               onClick={() => setSelectedSlug(d.slug)}
               className={cn(
-                "w-full py-4 px-2 flex items-baseline justify-between gap-4 text-left transition-colors cursor-pointer group",
-                isActive ? "bg-linen/70 text-ink" : "hover:bg-linen/40 text-charcoal"
+                "w-full py-4 flex items-baseline justify-between gap-4 text-left transition-colors cursor-pointer group",
+                isActive ? "text-ink" : "text-subdued hover:text-ink"
               )}
               aria-pressed={isActive}
             >
-              <div className="flex items-baseline gap-3">
+              <div className="flex items-baseline gap-4 min-w-0">
+                <span className="text-[11px] tabular-nums text-subdued/70 w-5 shrink-0">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
                 <span
                   className={cn(
-                    "font-serif text-2xl transition-colors",
-                    isActive ? "text-forest" : "text-ink group-hover:text-forest"
+                    "font-serif text-[26px] leading-none transition-colors",
+                    isActive ? "text-ink" : "text-ink/55 group-hover:text-ink"
                   )}
                 >
                   {locale === "hi" ? d.nameHi : d.nameEn}
                 </span>
-                {d.isPrimaryFocus && (
-                  <span className="text-[11px] font-medium text-terracotta">
-                    {locale === "hi" ? "मुख्य केंद्र" : "Primary focus"}
-                  </span>
-                )}
               </div>
-              <span className="text-xs text-subdued text-right">
+              <span
+                className={cn(
+                  "text-xs text-right shrink-0 transition-colors",
+                  isActive ? "text-forest font-medium" : "text-subdued/80"
+                )}
+              >
                 {locale === "hi" ? d.odopProductHi : d.odopProductEn}
               </span>
             </button>
@@ -74,58 +75,61 @@ export function DistrictExplorer({
         })}
       </div>
 
-      {/* Right: Selected district editorial plate */}
-      <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 bg-linen/50 border border-border-stone p-5 sm:p-7 rounded-[10px]">
-        <div className="sm:col-span-6 overflow-hidden rounded-[6px] bg-linen aspect-[3/4]">
+      {/* Right: Frameless editorial plate directly on ivory */}
+      <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-8 items-start">
+        <div className="sm:col-span-6 overflow-hidden bg-linen aspect-[3/4]">
           <img
             src={active.heroImage}
             alt={`${active.nameEn} — ${active.odopProductEn}`}
-            className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+            className="h-full w-full object-cover"
           />
         </div>
-        <div className="sm:col-span-6 flex flex-col justify-between gap-6">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between text-xs text-subdued border-b border-border-stone pb-3">
-              <span>{active.region} · Uttar Pradesh</span>
-              <span>{active.productCount} {locale === "hi" ? "उत्पाद" : "pieces"}</span>
+        <div className="sm:col-span-6 flex flex-col justify-between gap-8 sm:pt-1">
+          <div className="space-y-5">
+            <div className="flex items-center justify-between text-xs text-subdued pb-3 border-b border-border-stone">
+              <span>{active.region}, Uttar Pradesh</span>
+              <span className="tabular-nums">
+                {active.productCount} {locale === "hi" ? "उत्पाद" : "pieces"}
+              </span>
             </div>
-            <div>
-              <h3 className="font-serif text-3xl sm:text-4xl text-ink leading-tight">
+            <div className="space-y-1.5">
+              <h3 className="font-serif text-4xl sm:text-[42px] text-ink leading-[1.02]">
                 {locale === "hi" ? active.nameHi : active.nameEn}
               </h3>
-              <p className="text-sm font-medium text-forest mt-1">
+              <p className="text-sm text-forest">
                 {locale === "hi" ? active.odopProductHi : active.odopProductEn}
               </p>
             </div>
-            <p className="text-sm text-charcoal/85 leading-relaxed">
+            <p className="text-sm text-charcoal/85 leading-[1.65]">
               {locale === "hi" ? active.summaryHi : active.summaryEn}
             </p>
-            <dl className="grid grid-cols-2 gap-4 pt-2 border-t border-border-stone/70 text-xs">
+            <dl className="grid grid-cols-2 gap-6 pt-4 border-t border-border-stone text-xs">
               <div>
                 <dt className="text-subdued">{locale === "hi" ? "कार्यशालाएं" : "Workshops"}</dt>
-                <dd className="text-base font-medium text-ink tabular-nums mt-0.5">{active.workshopCount}</dd>
+                <dd className="text-base font-medium text-ink tabular-nums mt-1">{active.workshopCount}</dd>
               </div>
               <div>
-                <dt className="text-subdued">{locale === "hi" ? "GI संदर्भ" : "GI Context"}</dt>
-                <dd className="text-sm font-medium text-ink mt-0.5">
+                <dt className="text-subdued">{locale === "hi" ? "GI संदर्भ" : "GI reference"}</dt>
+                <dd className="text-sm text-ink mt-1">
                   {active.giRegistered ? (locale === "hi" ? "पंजीकृत शिल्प" : "Registry-listed") : "—"}
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Button asChild size="sm">
-              <Link href={`/districts/${active.slug}`}>
-                {locale === "hi" ? "जिले की प्रोफ़ाइल" : "Explore district"}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link href={`/marketplace?district=${active.slug}`}>
-                {locale === "hi" ? "शिल्प देखें" : "Shop pieces"}
-              </Link>
-            </Button>
+          <div className="flex flex-wrap items-center gap-6 pt-2">
+            <Link
+              href={`/districts/${active.slug}`}
+              className="text-sm font-medium text-ink border-b border-ink pb-0.5 hover:text-forest hover:border-forest transition-colors"
+            >
+              {locale === "hi" ? "जिले की प्रोफ़ाइल" : "Read district notes"}
+            </Link>
+            <Link
+              href={`/marketplace?district=${active.slug}`}
+              className="text-sm text-subdued hover:text-ink transition-colors"
+            >
+              {locale === "hi" ? "शिल्प देखें" : "View pieces"}
+            </Link>
           </div>
         </div>
       </div>

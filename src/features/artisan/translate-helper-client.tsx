@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 
@@ -38,18 +37,17 @@ export function TranslateHelperClient({ locale }: { locale: "en" | "hi" }) {
   }
 
   return (
-    <div className="rounded-[10px] border border-border-stone bg-linen/45 p-5 space-y-3">
-      <p className="text-xs font-medium text-ink inline-flex items-center gap-1.5">
-        <Languages className="h-4 w-4 text-forest" />
+    <div className="pt-8 border-t border-border-stone space-y-4">
+      <p className="text-xs text-subdued">
         {locale === "hi" ? "खरीदार संदेश अनुवाद (वैकल्पिक AI)" : "Buyer message translator (optional Gemini)"}
       </p>
       <Textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={locale === "hi" ? "अंग्रेज़ी या हिंदी संदेश यहां लिखें…" : "Paste a buyer or artisan note…"}
-        className="min-h-[68px] bg-white"
+        className="min-h-[76px]"
       />
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3">
         <Button type="button" size="sm" variant="subtle" disabled={busy || !text.trim()} onClick={() => translate("hi")}>
           Translate to हिन्दी
         </Button>
@@ -57,7 +55,7 @@ export function TranslateHelperClient({ locale }: { locale: "en" | "hi" }) {
           Translate to English
         </Button>
       </div>
-      {output && <p className="text-sm text-ink bg-white border border-border-stone rounded-[6px] p-3">{output}</p>}
+      {output && <p className="text-sm text-ink border-l-2 border-forest pl-4 py-1">{output}</p>}
       {note && <p className="text-xs text-subdued">{note}</p>}
     </div>
   );

@@ -7,7 +7,7 @@ const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLI
       <input
         type={type}
         className={cn(
-          "flex h-11 w-full rounded-[6px] border border-border-stone bg-white px-3.5 py-2 text-sm text-charcoal placeholder:text-subdued/70 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-11 w-full rounded-none border-0 border-b border-border-stone bg-transparent px-0 py-2 text-sm text-ink placeholder:text-subdued/65 focus-visible:border-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 transition-colors",
           className
         )}
         ref={ref}
@@ -25,7 +25,7 @@ const Textarea = React.forwardRef<
   return (
     <textarea
       className={cn(
-        "flex min-h-[104px] w-full rounded-[6px] border border-border-stone bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-subdued/70 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50",
+        "flex min-h-[104px] w-full rounded-[2px] border border-border-stone bg-transparent px-3.5 py-2.5 text-sm text-ink placeholder:text-subdued/65 focus-visible:border-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 transition-colors",
         className
       )}
       ref={ref}
@@ -39,7 +39,7 @@ const Label = React.forwardRef<HTMLLabelElement, React.LabelHTMLAttributes<HTMLL
   ({ className, ...props }, ref) => (
     <label
       ref={ref}
-      className={cn("text-sm font-medium text-ink leading-none", className)}
+      className={cn("text-xs font-medium text-subdued tracking-[0.02em] leading-none", className)}
       {...props}
     />
   )

@@ -3,48 +3,43 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ShoppingBag, Sparkles, Layers, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const DEMO_ROLES = [
   {
     key: "buyer" as const,
-    title: "Buyer (London Boutique)",
-    identity: "Maya Sen · Portobello Loom (Fictional)",
+    num: "01",
+    title: "Buyer — London Boutique",
+    identity: "Maya Sen · Portobello Loom (fictional)",
     description:
-      "Inspect GBP-indicative catalogue prices, view the 60-kurta distributed order timeline, and submit wholesale briefs.",
-    target: "/buyer",
-    icon: ShoppingBag,
+      "Browse indicative GBP catalogue prices, inspect the 60-kurta distributed order ledger, and submit wholesale briefs.",
     switchLocale: true,
   },
   {
     key: "artisan" as const,
-    title: "Artisan (Hindi / English)",
-    identity: "Rukhsana Bano · Nazaakat Collective (Chowk)",
+    num: "02",
+    title: "Artisan — Hindi / English",
+    identity: "Rukhsana Bano · Nazaakat Collective, Chowk",
     description:
-      "Open the mobile-friendly Hindi workspace, accept a wholesale proposal, update production stages, and print QR hangtags.",
-    target: "/artisan",
-    icon: Sparkles,
+      "Open the mobile-first Hindi workspace, accept wholesale proposals, record production progress, and print QR labels.",
     switchLocale: true,
   },
   {
     key: "cooperative" as const,
+    num: "03",
     title: "Cooperative Manager",
-    identity: "Farhan Siddiqui · Awadh Cooperative (Demo)",
+    identity: "Farhan Siddiqui · Awadh Cooperative (demo)",
     description:
-      "Run the deterministic capacity allocation engine on the 60-piece London kurta request across four Lucknow workshops.",
-    target: "/cooperative/allocation",
-    icon: Layers,
+      "Run the deterministic capacity engine on the 60-piece London kurta brief across four Lucknow workshops.",
     switchLocale: true,
   },
   {
     key: "reviewer" as const,
+    num: "04",
     title: "Verification Reviewer",
-    identity: "Dr. Kavita Tiwari · Review Desk (Demo)",
+    identity: "Dr. Kavita Tiwari · Review Desk (demo)",
     description:
-      "Examine submitted evidence, upgrade Craft Passport trust status, or test revocation without exposing private maker data.",
-    target: "/admin/verifications",
-    icon: ShieldCheck,
+      "Review evidence files, update Craft Passport trust states, or test revocation without exposing private maker data.",
     switchLocale: true,
   },
 ];
@@ -76,72 +71,75 @@ export default function DemoPage() {
   }
 
   return (
-    <section className="editorial-container py-12 sm:py-16 space-y-12 max-w-5xl">
-      <div className="space-y-3 max-w-2xl">
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-terracotta">
-          Hackathon Evaluation · Isolated Demo Sandbox
-        </p>
-        <h1 className="font-serif text-4xl sm:text-6xl text-ink leading-tight">
-          150-second demo tour
+    <section className="editorial-container py-14 sm:py-20 space-y-16 max-w-5xl">
+      <div className="space-y-4 max-w-2xl pb-10 border-b border-ink/20">
+        <h1 className="font-serif text-5xl sm:text-6xl text-ink leading-[1.0]">
+          150-second walkthrough
         </h1>
-        <p className="text-sm sm:text-base text-subdued leading-relaxed">
-          Explore four isolated demonstration roles backed by fictional sample data in PostgreSQL. Public demo switching never grants administrative privileges or touches real user data.
+        <p className="text-[15px] text-charcoal/80 leading-[1.65]">
+          Explore four isolated demonstration roles backed by fictional sample data in PostgreSQL. Public demo switching never grants real administrative access.
         </p>
       </div>
 
       {error && (
-        <p className="text-sm text-terracotta border border-terracotta/30 bg-terracotta/10 rounded-[8px] p-4" role="alert">
+        <p className="text-sm text-terracotta border-l-2 border-terracotta pl-4 py-1" role="alert">
           {error}
         </p>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {DEMO_ROLES.map((r) => {
-          const Icon = r.icon;
-          return (
-            <div
-              key={r.key}
-              className="rounded-[10px] border border-border-stone bg-white p-6 sm:p-7 flex flex-col justify-between gap-6"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-linen text-forest">
-                    <Icon className="h-5 w-5" strokeWidth={1.6} />
-                  </span>
-                  <span className="text-[11px] font-medium text-subdued bg-ivory border border-border-stone px-2 py-0.5 rounded-[4px]">
-                    Sample role
-                  </span>
-                </div>
-                <div>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-ink">{r.title}</h2>
-                  <p className="text-xs font-medium text-forest mt-0.5">{r.identity}</p>
-                </div>
-                <p className="text-sm text-charcoal/85 leading-relaxed">{r.description}</p>
-              </div>
+      <div className="divide-y divide-border-stone border-b border-border-stone">
+        {DEMO_ROLES.map((r) => (
+          <div
+            key={r.key}
+            className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline"
+          >
+            <div className="md:col-span-1 text-[11px] tabular-nums text-subdued">{r.num}</div>
+            <div className="md:col-span-8 space-y-2">
+              <h2 className="font-serif text-3xl text-ink leading-tight">{r.title}</h2>
+              <p className="text-xs text-forest">{r.identity}</p>
+              <p className="text-sm text-charcoal/80 leading-relaxed max-w-xl pt-1">{r.description}</p>
+            </div>
+            <div className="md:col-span-3 md:text-right">
               <Button
                 type="button"
+                variant="outline"
                 disabled={loadingRole !== null}
                 onClick={() => enterRole(r.key, r.switchLocale)}
-                className="w-full"
               >
-                {loadingRole === r.key ? "Entering workspace…" : `Enter as ${r.title.split(" ")[0]}`}
-                <ArrowRight className="h-4 w-4" />
+                {loadingRole === r.key ? "Entering…" : `Enter as ${r.title.split(" ")[0]}`}
               </Button>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
 
-      {/* Quick Guided 150s Story Sequence */}
-      <div className="rounded-[10px] border border-border-stone bg-linen/50 p-6 sm:p-8 space-y-5">
-        <h2 className="font-serif text-2xl sm:text-3xl text-ink">Recommended walkthrough sequence</h2>
-        <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-sm text-charcoal/90 list-decimal pl-5">
-          <li>Open <Link href="/products/gulnaar-hand-embroidered-kurta" className="text-forest underline underline-offset-4">Gulnaar Kurta</Link> as the London boutique.</li>
-          <li>Inspect Craft Passport <Link href="/passport/LKO-CHK-2026-0042" className="font-mono text-xs text-forest underline underline-offset-4">LKO-CHK-2026-0042</Link> and verify hash-chain integrity.</li>
-          <li>Test <Link href="/verify?code=LKO-CHK-2026-0099" className="text-terracotta underline underline-offset-4">revoked ID</Link> and <Link href="/verify?code=UNKNOWN-000" className="text-terracotta underline underline-offset-4">unknown ID</Link> handling.</li>
-          <li>Enter <strong>Cooperative Manager</strong> and run allocation on the 60-kurta request (<span className="font-mono text-xs">WHL-2026-0101</span>).</li>
-          <li>Enter <strong>Artisan (Hindi)</strong> to accept the pending proposal &amp; record progress.</li>
-          <li>Return to <strong>Buyer</strong> to inspect the updated distributed order timeline.</li>
+      <div className="space-y-5 max-w-3xl">
+        <h2 className="font-serif text-3xl text-ink">Suggested sequence</h2>
+        <ol className="divide-y divide-border-stone text-sm text-charcoal/85">
+          <li className="py-3 flex gap-4">
+            <span className="text-[11px] tabular-nums text-subdued w-5 shrink-0 pt-0.5">01</span>
+            <span>Open <Link href="/products/gulnaar-hand-embroidered-kurta" className="text-ink underline underline-offset-4">Gulnaar Kurta</Link> as the London boutique.</span>
+          </li>
+          <li className="py-3 flex gap-4">
+            <span className="text-[11px] tabular-nums text-subdued w-5 shrink-0 pt-0.5">02</span>
+            <span>Inspect Craft Passport <Link href="/passport/LKO-CHK-2026-0042" className="font-mono text-xs text-forest underline underline-offset-4">LKO-CHK-2026-0042</Link> and check hash-chain verification.</span>
+          </li>
+          <li className="py-3 flex gap-4">
+            <span className="text-[11px] tabular-nums text-subdued w-5 shrink-0 pt-0.5">03</span>
+            <span>Test <Link href="/verify?code=LKO-CHK-2026-0099" className="text-terracotta underline underline-offset-4">revoked ID</Link> and <Link href="/verify?code=UNKNOWN-000" className="text-terracotta underline underline-offset-4">unknown ID</Link> responses.</span>
+          </li>
+          <li className="py-3 flex gap-4">
+            <span className="text-[11px] tabular-nums text-subdued w-5 shrink-0 pt-0.5">04</span>
+            <span>Enter Cooperative Manager and run allocation on <span className="font-mono text-xs">WHL-2026-0101</span>.</span>
+          </li>
+          <li className="py-3 flex gap-4">
+            <span className="text-[11px] tabular-nums text-subdued w-5 shrink-0 pt-0.5">05</span>
+            <span>Enter Artisan (Hindi) to accept the pending proposal and log production progress.</span>
+          </li>
+          <li className="py-3 flex gap-4">
+            <span className="text-[11px] tabular-nums text-subdued w-5 shrink-0 pt-0.5">06</span>
+            <span>Return to Buyer to inspect the updated distributed order timeline.</span>
+          </li>
         </ol>
       </div>
     </section>

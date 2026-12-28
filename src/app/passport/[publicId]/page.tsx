@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Download, ShieldCheck, ShieldAlert, Ban, Printer, FileText } from "lucide-react";
+import { Download, ShieldCheck, ShieldAlert, Ban, Printer } from "lucide-react";
 import { getPublicPassport } from "@/server/queries";
 import { buildPassportUrl } from "@/lib/qr";
 import { getLocale } from "@/i18n/server";
@@ -24,16 +24,15 @@ export default async function CraftPassportPage({
   const verifyUrl = buildPassportUrl(passport.publicId);
 
   return (
-    <section className="editorial-container py-8 sm:py-14 max-w-5xl space-y-10">
-      {/* Revoked Alert Banner */}
+    <section className="editorial-container py-10 sm:py-16 max-w-5xl space-y-16">
       {passport.isRevoked && (
         <div
           role="alert"
-          className="rounded-[10px] border border-terracotta/40 bg-terracotta/10 p-5 flex items-start gap-3 text-terracotta"
+          className="border-t border-b border-terracotta/50 py-4 flex items-start gap-3 text-terracotta"
         >
-          <Ban className="h-5 w-5 shrink-0 mt-0.5" />
+          <Ban className="h-4 w-4 shrink-0 mt-0.5" strokeWidth={1.6} />
           <div className="space-y-1 text-sm">
-            <p className="font-semibold">This Craft Passport has been revoked.</p>
+            <p className="font-medium">This Craft Passport has been revoked.</p>
             <p className="text-xs text-charcoal">
               {passport.revokedReason || "This identifier was deactivated. Do not treat it as valid proof of origin."}
             </p>
@@ -41,36 +40,38 @@ export default async function CraftPassportPage({
         </div>
       )}
 
-      {/* Header Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 rounded-[10px] border border-border-stone bg-white p-6 sm:p-9 items-start">
-        <div className="lg:col-span-4 space-y-4">
-          <div className="overflow-hidden rounded-[8px] border border-border-stone bg-linen aspect-[3/4]">
+      {/* Unboxed Specimen Sheet */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-14 border-b border-border-stone">
+        <div className="lg:col-span-4 space-y-8">
+          <div className="overflow-hidden bg-linen aspect-[3/4]">
             <img
               src={passport.productImage || "/images/noor-kurta.jpg"}
               alt={passport.productNameEn}
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="rounded-[8px] border border-border-stone bg-ivory p-4 text-center space-y-3">
-            <img
-              src={`/api/passports/${encodeURIComponent(passport.publicId)}/qr`}
-              alt={`QR Code for ${passport.publicId}`}
-              className="mx-auto h-36 w-36 bg-white p-2 rounded-[6px] border border-border-stone"
-            />
-            <div className="flex flex-wrap justify-center gap-2 no-print">
+          <div className="space-y-4 pt-2 border-t border-border-stone">
+            <div className="bg-white p-4 flex items-center justify-center border border-border-stone/70">
+              <img
+                src={`/api/passports/${encodeURIComponent(passport.publicId)}/qr`}
+                alt={`QR Code for ${passport.publicId}`}
+                className="h-36 w-36"
+              />
+            </div>
+            <div className="flex flex-wrap gap-2 no-print">
               <Button asChild size="sm" variant="subtle">
                 <a href={`/api/passports/${encodeURIComponent(passport.publicId)}/qr?format=svg&download=true`}>
-                  <Download className="h-3.5 w-3.5" /> SVG
+                  <Download className="h-3.5 w-3.5" strokeWidth={1.5} /> SVG
                 </a>
               </Button>
               <Button asChild size="sm" variant="subtle">
                 <a href={`/api/passports/${encodeURIComponent(passport.publicId)}/qr?format=png&download=true`}>
-                  <Download className="h-3.5 w-3.5" /> PNG
+                  <Download className="h-3.5 w-3.5" strokeWidth={1.5} /> PNG
                 </a>
               </Button>
               <Button asChild size="sm" variant="subtle">
                 <Link href={`/verify?code=${encodeURIComponent(passport.publicId)}`}>
-                  <Printer className="h-3.5 w-3.5" /> Verify
+                  <Printer className="h-3.5 w-3.5" strokeWidth={1.5} /> Verify
                 </Link>
               </Button>
             </div>
@@ -78,71 +79,66 @@ export default async function CraftPassportPage({
           </div>
         </div>
 
-        <div className="lg:col-span-8 space-y-6">
-          <div className="space-y-2 pb-5 border-b border-border-stone">
+        <div className="lg:col-span-8 space-y-8">
+          <div className="space-y-3 pb-6 border-b border-ink/20">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-brass">
-                Craft Passport · Public Record
-              </p>
+              <span className="font-mono text-xs text-forest">{passport.publicId}</span>
               <TrustBadge status={passport.trustStatus} locale={locale} />
             </div>
-            <h1 className="font-serif text-3xl sm:text-5xl text-ink leading-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.04]">
               {locale === "hi" ? passport.productNameHi : passport.productNameEn}
             </h1>
-            <p className="font-mono text-sm text-forest font-semibold">{passport.publicId}</p>
+            <p className="text-sm text-charcoal/80 max-w-2xl leading-relaxed pt-1">
+              {trustMeta.descriptionEn} A database lookup alone does not guarantee physical authenticity.
+            </p>
           </div>
 
-          <p className="text-sm text-charcoal/85 bg-linen/50 border border-border-stone rounded-[8px] p-4 leading-relaxed">
-            <strong className="text-ink">What this status means: </strong>
-            {trustMeta.descriptionEn} A database lookup alone does not guarantee physical authenticity.
-          </p>
-
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-sm">
-            <div>
-              <dt className="text-xs text-subdued">Craft & District</dt>
-              <dd className="font-medium text-ink mt-0.5">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5 text-sm">
+            <div className="pb-4 border-b border-border-stone/70">
+              <dt className="text-xs text-subdued">Craft &amp; district</dt>
+              <dd className="text-ink mt-1">
                 {passport.craftNameSnapshot} ·{" "}
                 <Link href={`/districts/${passport.districtSlug}`} className="underline underline-offset-4 hover:text-forest">
                   {passport.districtNameSnapshot}
                 </Link>
               </dd>
             </div>
-            <div>
+            <div className="pb-4 border-b border-border-stone/70">
               <dt className="text-xs text-subdued">Maker (consented public name)</dt>
-              <dd className="font-medium text-ink mt-0.5">
+              <dd className="text-ink mt-1">
                 <Link href={`/artisans/${passport.artisanSlug}`} className="underline underline-offset-4 hover:text-forest">
                   {passport.makerPublicNameSnapshot}
                 </Link>
               </dd>
             </div>
-            <div>
-              <dt className="text-xs text-subdued">Workshop & public locality</dt>
-              <dd className="font-medium text-ink mt-0.5">
+            <div className="pb-4 border-b border-border-stone/70">
+              <dt className="text-xs text-subdued">Workshop &amp; locality</dt>
+              <dd className="text-ink mt-1">
                 {passport.workshopNameEn} · {passport.workshopLocality}
               </dd>
             </div>
-            <div>
+            <div className="pb-4 border-b border-border-stone/70">
               <dt className="text-xs text-subdued">Material</dt>
-              <dd className="text-charcoal mt-0.5">{passport.materialSnapshot}</dd>
+              <dd className="text-charcoal mt-1">{passport.materialSnapshot}</dd>
             </div>
-            <div>
+            <div className="pb-4 border-b border-border-stone/70">
               <dt className="text-xs text-subdued">Production date</dt>
-              <dd className="text-charcoal mt-0.5">{formatShortDate(passport.productionDate, locale)}</dd>
+              <dd className="text-charcoal mt-1">{formatShortDate(passport.productionDate, locale)}</dd>
             </div>
-            <div>
+            <div className="pb-4 border-b border-border-stone/70">
               <dt className="text-xs text-subdued">Issuer</dt>
-              <dd className="text-charcoal mt-0.5">
+              <dd className="text-charcoal mt-1">
                 {passport.issuerName} ({passport.issuerType.replace(/_/g, " ").toLowerCase()})
               </dd>
             </div>
           </dl>
 
-          {/* Integrity Check */}
-          <div className="rounded-[8px] border border-border-stone bg-ivory p-4 flex items-start gap-3">
+          {/* Integrity note — flat hairline callout */}
+          <div className="flex items-start gap-3 py-4 border-t border-b border-border-stone">
             {integrity.intact ? (
-              <ShieldCheck className="h-5 w-5 text-forest shrink-0 mt-0.5" />
+              <ShieldCheck className="h-4 w-4 text-forest shrink-0 mt-0.5" strokeWidth={1.6} />
             ) : (
-              <ShieldAlert className="h-5 w-5 text-terracotta shrink-0 mt-0.5" />
+              <ShieldAlert className="h-4 w-4 text-terracotta shrink-0 mt-0.5" strokeWidth={1.6} />
             )}
             <div className="text-xs space-y-1 min-w-0">
               <p className="font-medium text-ink">
@@ -150,8 +146,8 @@ export default async function CraftPassportPage({
                   ? `Append-only hash chain verified (${integrity.checkedCount} events intact)`
                   : `Integrity warning: ${integrity.reason}`}
               </p>
-              <p className="text-subdued">
-                Verified using SHA-256 chaining and HMAC-SHA256 via Node.js crypto. This is a tamper-evident database ledger, not a public blockchain.
+              <p className="text-subdued leading-relaxed">
+                Verified via SHA-256 chaining and HMAC-SHA256 using Node.js crypto. This is a tamper-evident database ledger, not a public blockchain.
               </p>
               <p className="font-mono text-[11px] text-subdued truncate">
                 Head hash: {integrity.headHash}
@@ -159,79 +155,76 @@ export default async function CraftPassportPage({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-border-stone">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
             <Link
               href={`/products/${passport.productSlug}`}
-              className="text-xs font-medium text-forest hover:underline underline-offset-4"
+              className="text-xs font-medium text-ink border-b border-ink/50 pb-0.5 hover:border-forest hover:text-forest transition-colors"
             >
-              View product listing →
+              View product listing
             </Link>
             <SuspiciousReportForm publicId={passport.publicId} />
           </div>
         </div>
       </div>
 
-      {/* Vertical Provenance Timeline */}
-      <div className="space-y-6">
+      {/* Open Hairline Provenance Timeline — zero boxes */}
+      <div className="space-y-8">
         <div className="space-y-1">
-          <h2 className="font-serif text-3xl text-ink">Production & provenance timeline</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-ink">Production &amp; provenance ledger</h2>
           <p className="text-xs text-subdued">
             Original entries are preserved append-only; corrections link to superseded records.
           </p>
         </div>
 
-        <ol className="relative border-l border-border-stone ml-3 space-y-6 pl-7">
+        <ol className="divide-y divide-border-stone border-t border-b border-border-stone">
           {events.map((ev) => (
-            <li key={ev.id} className="relative">
-              <span
-                aria-hidden="true"
-                className={`absolute -left-[34px] top-1.5 h-3 w-3 rounded-full border-2 border-ivory ${
-                  ev.eventType === "REVOKED" ? "bg-terracotta" : "bg-forest"
-                }`}
-              />
-              <div className="rounded-[8px] border border-border-stone bg-white p-4 sm:p-5 space-y-2">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-sans text-sm font-semibold text-ink">
-                    {ev.seq}. {locale === "hi" ? ev.titleHi : ev.titleEn}
-                  </h3>
-                  <span className="text-xs text-subdued tabular-nums">
-                    {formatDateTime(ev.occurredAt, locale)}
-                  </span>
-                </div>
-                <p className="text-sm text-charcoal/85">{ev.notes}</p>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-subdued pt-1 border-t border-border-stone/60">
-                  <span>Location: {ev.locationPublic}</span>
-                  <span>Issuer: {ev.issuerLabel}</span>
-                  {ev.evidenceReference && (
-                    <span className="font-mono text-forest">Ref: {ev.evidenceReference}</span>
-                  )}
-                  <span className="font-mono truncate max-w-[200px]">SHA-256: {ev.eventHash.slice(0, 12)}…</span>
-                </div>
+            <li key={ev.id} className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+              <div className="sm:col-span-3 flex items-baseline gap-3">
+                <span className="text-[11px] tabular-nums text-subdued w-5 shrink-0">
+                  {String(ev.seq).padStart(2, "0")}
+                </span>
+                <span className="text-xs text-subdued tabular-nums">
+                  {formatDateTime(ev.occurredAt, locale)}
+                </span>
+              </div>
+              <div className="sm:col-span-9 space-y-1.5 min-w-0">
+                <h3
+                  className={`font-sans text-sm font-medium ${
+                    ev.eventType === "REVOKED" ? "text-terracotta" : "text-ink"
+                  }`}
+                >
+                  {locale === "hi" ? ev.titleHi : ev.titleEn}
+                </h3>
+                <p className="text-sm text-charcoal/80 leading-relaxed">{ev.notes}</p>
+                <p className="text-[11px] text-subdued flex flex-wrap gap-x-5 gap-y-1 pt-1">
+                  <span>{ev.locationPublic}</span>
+                  <span>{ev.issuerLabel}</span>
+                  {ev.evidenceReference && <span className="font-mono text-forest">{ev.evidenceReference}</span>}
+                  <span className="font-mono">{ev.eventHash.slice(0, 12)}…</span>
+                </p>
               </div>
             </li>
           ))}
         </ol>
       </div>
 
-      {/* Evidence Files */}
       {evidenceFiles.length > 0 && (
         <div className="space-y-4">
           <h2 className="font-serif text-3xl text-ink">Linked evidence records</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <ul className="divide-y divide-border-stone border-t border-b border-border-stone">
             {evidenceFiles.map((f) => (
-              <div key={f.id} className="rounded-[8px] border border-border-stone bg-white p-4 flex items-center gap-4">
-                <FileText className="h-5 w-5 text-brass shrink-0" />
-                <div className="min-w-0 text-xs space-y-1">
-                  <p className="font-medium text-ink">{f.caption}</p>
-                  <p className="font-mono text-[11px] text-subdued truncate">Digest: {f.sha256Digest}</p>
-                </div>
-              </div>
+              <li key={f.id} className="py-3.5 flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                <span className="font-medium text-ink">{f.caption}</span>
+                <span className="font-mono text-[11px] text-subdued truncate max-w-sm">
+                  {f.sha256Digest}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
-      <p className="text-xs text-subdued border-t border-border-stone pt-6">
+      <p className="text-xs text-subdued">
         Privacy assurance: Private artisan contact details, home addresses, and KYC files are strictly excluded from public Craft Passports.
       </p>
     </section>

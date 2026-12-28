@@ -28,32 +28,30 @@ export function WorkspaceShell({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="editorial-container py-8 sm:py-10">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-border-stone">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-subdued">
-            <span className="font-medium text-forest">{roleLabel}</span>
-            <span>·</span>
+    <div className="editorial-container py-10 sm:py-12">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8">
+        <div className="space-y-2">
+          <p className="text-xs text-subdued">
+            <span className="text-forest font-medium">{roleLabel}</span>
+            <span className="mx-2 text-border-stone">/</span>
             <span>{user.name}</span>
             {user.isDemoAccount && (
               <>
-                <span>·</span>
-                <span className="rounded-[4px] bg-linen border border-border-stone px-2 py-0.5 text-[11px] text-charcoal">
-                  Demo identity
-                </span>
+                <span className="mx-2 text-border-stone">/</span>
+                <span>Demo</span>
               </>
             )}
-          </div>
-          <h1 className="font-serif text-3xl sm:text-4xl text-ink leading-tight">{title}</h1>
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.05]">{title}</h1>
           <p className="text-sm text-subdued max-w-2xl">{subtitle}</p>
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>
 
-      {/* Responsive sub-navigation */}
+      {/* Minimal hairline underline tabs — wraps cleanly without floating border clash on mobile */}
       <nav
         aria-label="Workspace navigation"
-        className="flex items-center gap-1 overflow-x-auto py-3 mb-8 border-b border-border-stone/70 -mx-1 px-1"
+        className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border-stone pb-3 mb-10"
       >
         {navItems.map((item) => {
           const isActive = item.active ?? currentPath === item.href;
@@ -62,10 +60,10 @@ export function WorkspaceShell({
               key={item.href}
               href={item.href}
               className={cn(
-                "shrink-0 rounded-[6px] px-3.5 py-2 text-sm transition-colors",
+                "whitespace-nowrap pb-1 text-[13px] sm:text-sm transition-colors border-b-[1.5px]",
                 isActive
-                  ? "bg-forest text-ivory font-medium"
-                  : "text-charcoal hover:bg-linen hover:text-ink"
+                  ? "border-ink text-ink font-medium"
+                  : "border-transparent text-subdued hover:text-ink"
               )}
             >
               {item.label}
