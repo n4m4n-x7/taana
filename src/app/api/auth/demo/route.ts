@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     demo: true,
   });
 
-  if (parsed.data.switchLocale && target.defaultLocale) {
+  if (parsed.data.switchLocale !== false) {
     const store = await cookies();
     store.set(LOCALE_COOKIE_NAME, target.defaultLocale, {
       path: "/",

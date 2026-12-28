@@ -1,31 +1,18 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Manrope, Noto_Sans_Devanagari } from "next/font/google";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/noto-sans-devanagari/400.css";
+import "@fontsource/noto-sans-devanagari/500.css";
+import "@fontsource/noto-sans-devanagari/600.css";
+import "@fontsource/noto-sans-devanagari/700.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { getLocale } from "@/i18n/server";
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-devanagari",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -45,10 +32,7 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   return (
-    <html
-      lang={locale}
-      className={`${instrumentSerif.variable} ${manrope.variable} ${notoDevanagari.variable}`}
-    >
+    <html lang={locale}>
       <body className="flex min-h-screen flex-col bg-ivory text-charcoal antialiased">
         <a
           href="#main-content"

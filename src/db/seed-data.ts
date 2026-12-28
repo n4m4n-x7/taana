@@ -50,7 +50,7 @@ function addEventChain(
     titleHi: string;
     notes: string;
     locationPublic: string;
-    issuerUserId: string | null;
+    issuerUserId?: string | null;
     issuerLabel: string;
     evidenceReference: string | null;
     occurredAt: Date;
@@ -1970,7 +1970,7 @@ export async function seedDatabase(db: TaanaDb): Promise<void> {
         districtId: p.districtId,
         craftNameSnapshot: craft.nameEn,
         districtNameSnapshot: dist.nameEn,
-        makerPublicNameSnapshot: art.publicDisplayConsent ? art.publicName : "Consented Collective Maker",
+        makerPublicNameSnapshot: art.publicName,
         materialSnapshot: p.materials,
         productionDate: isoDate(prodDate),
         trustStatus: p.trust,

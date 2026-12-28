@@ -29,10 +29,10 @@
   --color-accent-foreground: var(--color-white);
   --color-border: var(--color-border-stone);
 
-  /* Typography */
-  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-manrope), "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-  --font-devanagari: var(--font-noto-devanagari), "Noto Sans Devanagari", sans-serif;
+  /* Typography (self-hosted via @fontsource for deterministic offline & CI builds) */
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Manrope", sans-serif;
 
   /* Border radius — restrained 6-12px */
   --radius-sm: 6px;

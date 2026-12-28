@@ -63,10 +63,22 @@ export function QrVerifyClient() {
   }, []);
 
   React.useEffect(() => {
-    if (initialCode) {
-      lookupCode(initialCode, "MANUAL");
-    }
-  }, [initialCode, lookupCode]);
+    if (!initialCode.trim()) return;
+    let cancelled = false;
+    fetch(`/api/verify?code=${encodeURIComponent(initialCode.trim())}&method=MANUAL`)
+      .then(async (res) => {
+        const data = (await res.json()) as VerifyResponse & { error?: string };
+        if (cancelled) return;
+        if (!res.ok) setError(data.error || "Verification request failed.");
+        else setResult(data);
+      })
+      .catch(() => {
+        if (!cancelled) setError("Could not reach verification endpoint.");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialCode]);
 
   const stopCamera = React.useCallback(() => {
     streamRef.current?.getTracks().forEach((t) => t.stop());

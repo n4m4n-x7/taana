@@ -93,7 +93,7 @@ async function initDb(): Promise<TaanaDb> {
   const useMemory = process.env.TAANA_DEMO_IN_MEMORY === "true";
   const dataDir = useMemory
     ? undefined
-    : path.resolve(process.env.TAANA_DEMO_DATA_DIR || path.join(process.cwd(), ".taana-data", "pgdata"));
+    : path.resolve(/*turbopackIgnore: true*/ process.env.TAANA_DEMO_DATA_DIR || path.join(process.cwd(), ".taana-data", "pgdata"));
 
   if (dataDir) {
     fs.mkdirSync(path.dirname(dataDir), { recursive: true });
