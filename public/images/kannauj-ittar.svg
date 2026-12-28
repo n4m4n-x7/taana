@@ -1,0 +1,79 @@
+<svg width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Editorial illustration of Kannauj botanical ittar flacons">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="900" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2EEE4"/>
+      <stop offset="65%" stop-color="#E7E1D3"/>
+      <stop offset="100%" stop-color="#DAD2C1"/>
+    </linearGradient>
+    <linearGradient id="lightBeam" x1="0" y1="0" x2="720" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="amberGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6B4423"/>
+      <stop offset="28%" stop-color="#B07A3D"/>
+      <stop offset="55%" stop-color="#8A572A"/>
+      <stop offset="85%" stop-color="#5A3618"/>
+      <stop offset="100%" stop-color="#3E240E"/>
+    </linearGradient>
+    <linearGradient id="darkAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4A2E14"/>
+      <stop offset="40%" stop-color="#9A6830"/>
+      <stop offset="75%" stop-color="#6D451F"/>
+      <stop offset="100%" stop-color="#351E0B"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#785A32"/>
+      <stop offset="35%" stop-color="#C9A86C"/>
+      <stop offset="70%" stop-color="#A17A48"/>
+      <stop offset="100%" stop-color="#6A4D28"/>
+    </linearGradient>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feBlend in="SourceGraphic" in2="gray" mode="multiply" opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#wall)"/>
+  <polygon points="0,0 520,0 900,660 900,1200 180,1200 0,880" fill="url(#lightBeam)"/>
+  <!-- Plinth shadows -->
+  <rect x="0" y="880" width="900" height="320" fill="#DCD5C6"/>
+  <line x1="0" y1="880" x2="900" y2="880" stroke="#C9C0AD" stroke-width="2"/>
+  <rect x="118" y="832" width="664" height="58" fill="#E8E2D4"/>
+  <polygon points="118,890 782,890 830,938 166,938" fill="#B8B09F" opacity="0.45"/>
+  <!-- Cast shadow from bottles -->
+  <ellipse cx="420" cy="836" rx="190" ry="18" fill="#6D6658" opacity="0.22"/>
+  <ellipse cx="628" cy="838" rx="90" ry="12" fill="#6D6658" opacity="0.2"/>
+  <!-- Tall primary attar flacon -->
+  <rect x="292" y="458" width="168" height="374" rx="22" fill="url(#amberGlass)"/>
+  <rect x="304" y="486" width="22" height="316" rx="11" fill="#F6DFB5" opacity="0.22"/>
+  <rect x="342" y="408" width="68" height="56" rx="4" fill="url(#amberGlass)"/>
+  <!-- Turned brass stopper -->
+  <rect x="334" y="346" width="84" height="66" rx="4" fill="url(#brass)"/>
+  <line x1="334" y1="362" x2="418" y2="362" stroke="#5A3E1F" stroke-opacity="0.4" stroke-width="1.5"/>
+  <line x1="334" y1="398" x2="418" y2="398" stroke="#5A3E1F" stroke-opacity="0.4" stroke-width="1.5"/>
+  <rect x="358" y="328" width="36" height="18" rx="2" fill="url(#brass)"/>
+  <!-- Minimal ivory label on bottle (no brand logos) -->
+  <rect x="314" y="592" width="124" height="128" fill="#F8F6EF" opacity="0.93"/>
+  <rect x="322" y="600" width="108" height="112" stroke="#173F35" stroke-opacity="0.25" stroke-width="1"/>
+  <line x1="340" y1="640" x2="412" y2="640" stroke="#173F35" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="348" y1="658" x2="404" y2="658" stroke="#A17A48" stroke-opacity="0.7" stroke-width="1"/>
+  <line x1="354" y1="674" x2="398" y2="674" stroke="#626D64" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Second smaller spherical bottle -->
+  <circle cx="578" cy="726" r="106" fill="url(#darkAmber)"/>
+  <path d="M518 680 C536 644, 578 634, 608 648" stroke="#F6DFB5" stroke-opacity="0.28" stroke-width="14" stroke-linecap="round"/>
+  <rect x="552" y="582" width="52" height="52" rx="4" fill="url(#darkAmber)"/>
+  <ellipse cx="578" cy="570" rx="30" ry="20" fill="url(#brass)"/>
+  <circle cx="578" cy="542" r="16" fill="url(#brass)"/>
+  <!-- Dried vetiver / khus stems -->
+  <path d="M210 834 Q276 740 240 590" stroke="#6A5A42" stroke-width="3" stroke-linecap="round"/>
+  <path d="M226 834 Q292 752 276 648" stroke="#857358" stroke-width="2" stroke-linecap="round"/>
+  <path d="M258 686 Q216 664 198 622" stroke="#7A684E" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M248 648 Q286 620 292 574" stroke="#857358" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Small brass dipping wand on plinth -->
+  <line x1="482" y1="848" x2="684" y2="858" stroke="url(#brass)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="688" cy="858" r="6" fill="#A17A48"/>
+  <!-- Subtle caption -->
+  <text x="450" y="1096" text-anchor="middle" fill="#626D64" font-family="Georgia, serif" font-size="18" letter-spacing="4">KANNAUJ · ILLUSTRATIVE PLATE</text>
+  <rect width="900" height="1200" fill="#000" opacity="0.015"/>
+</svg>

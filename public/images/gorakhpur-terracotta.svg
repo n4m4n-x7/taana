@@ -1,0 +1,55 @@
+<svg width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Editorial illustration of Gorakhpur unglazed terracotta vessel and horse motif">
+  <defs>
+    <linearGradient id="bgClay" x1="0" y1="0" x2="900" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F6EF"/>
+      <stop offset="100%" stop-color="#E5DDD0"/>
+    </linearGradient>
+    <linearGradient id="terraBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#873824"/>
+      <stop offset="35%" stop-color="#B8563C"/>
+      <stop offset="68%" stop-color="#9E452F"/>
+      <stop offset="100%" stop-color="#6A2919"/>
+    </linearGradient>
+    <linearGradient id="terraSoft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#96422C"/>
+      <stop offset="40%" stop-color="#C6664B"/>
+      <stop offset="100%" stop-color="#76311F"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bgClay)"/>
+  <!-- Warm architectural sunlight slash -->
+  <polygon points="180,0 740,0 900,380 900,820 0,320" fill="#FFFDF8" opacity="0.38"/>
+  <!-- Travertine plinth -->
+  <rect x="0" y="886" width="900" height="314" fill="#DCD4C5"/>
+  <rect x="132" y="760" width="636" height="160" fill="#EAE3D5"/>
+  <polygon points="132,760 768,760 806,728 170,728" fill="#F2ECE0"/>
+  <line x1="132" y1="760" x2="768" y2="760" stroke="#C6BDA9" stroke-width="1.5"/>
+  <!-- Cast shadows -->
+  <ellipse cx="378" cy="744" rx="140" ry="16" fill="#5D4D42" opacity="0.22"/>
+  <ellipse cx="614" cy="746" rx="92" ry="12" fill="#5D4D42" opacity="0.2"/>
+  <!-- Sculpted ceremonial earthen urn -->
+  <path d="M294 374 C294 352, 462 352, 462 374 L446 436 C512 480, 536 594, 488 698 C464 736, 418 746, 378 746 C338 746, 292 736, 268 698 C220 594, 244 480, 310 436 Z" fill="url(#terraBody)"/>
+  <ellipse cx="378" cy="374" rx="84" ry="16" fill="#702D1C"/>
+  <ellipse cx="378" cy="374" rx="68" ry="10" fill="#3F170D"/>
+  <!-- Incised hand-carved collar bands -->
+  <path d="M286 488 Q378 514 470 488" stroke="#E8B9A8" stroke-opacity="0.52" stroke-width="3" fill="none"/>
+  <path d="M270 518 Q378 544 486 518" stroke="#5A2113" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+  <path d="M266 544 Q378 570 490 544" stroke="#E8B9A8" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 8" fill="none"/>
+  <!-- Companion folk silhouette clay horse vessel -->
+  <g transform="translate(534, 498)">
+    <!-- Legs -->
+    <rect x="26" y="138" width="18" height="106" rx="6" fill="url(#terraSoft)"/>
+    <rect x="108" y="138" width="18" height="106" rx="6" fill="url(#terraSoft)"/>
+    <!-- Rounded belly -->
+    <rect x="16" y="96" width="122" height="60" rx="28" fill="url(#terraSoft)"/>
+    <!-- Neck & head -->
+    <path d="M114 114 L128 24 C132 10, 152 10, 156 26 L160 44 L182 54 C188 58, 184 72, 174 72 L150 66 L140 120 Z" fill="url(#terraSoft)"/>
+    <!-- Stylized ridge mane -->
+    <path d="M126 30 L114 38 L122 50 L110 62 L120 74 L108 86" stroke="#6E2C1B" stroke-width="3" stroke-linecap="round"/>
+    <!-- Saddle applique band -->
+    <path d="M56 96 L56 156 M92 96 L92 156" stroke="#E8B9A8" stroke-opacity="0.55" stroke-width="2.5"/>
+    <circle cx="74" cy="126" r="10" stroke="#E8B9A8" stroke-opacity="0.5" stroke-width="2" fill="none"/>
+  </g>
+  <!-- Subtle caption -->
+  <text x="450" y="1096" text-anchor="middle" fill="#626D64" font-family="Georgia, serif" font-size="18" letter-spacing="4">GORAKHPUR · ILLUSTRATIVE PLATE</text>
+</svg>

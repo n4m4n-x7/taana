@@ -1,0 +1,60 @@
+<svg width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Editorial illustration of Saharanpur carved sheesham wood box">
+  <defs>
+    <linearGradient id="bgWood" x1="0" y1="0" x2="900" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F2EA"/>
+      <stop offset="100%" stop-color="#DFD8CA"/>
+    </linearGradient>
+    <linearGradient id="sheeshamTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6B4A33"/>
+      <stop offset="50%" stop-color="#4E3321"/>
+      <stop offset="100%" stop-color="#3B2517"/>
+    </linearGradient>
+    <linearGradient id="sheeshamFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#482E1D"/>
+      <stop offset="100%" stop-color="#2E1C11"/>
+    </linearGradient>
+    <linearGradient id="sheeshamSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#362215"/>
+      <stop offset="100%" stop-color="#5B3D28"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bgWood)"/>
+  <!-- Soft linen surface -->
+  <rect x="0" y="790" width="900" height="410" fill="#EAE4D7"/>
+  <path d="M0 842 C240 820, 560 864, 900 830 L900 1200 L0 1200 Z" fill="#E1DACA"/>
+  <!-- Architectural shadow -->
+  <polygon points="154,844 646,844 790,746 310,746" fill="#5A5246" opacity="0.18"/>
+  <!-- Keepsake box perspective -->
+  <!-- Top lid -->
+  <polygon points="190,564 560,564 704,474 334,474" fill="url(#sheeshamTop)"/>
+  <!-- Front face -->
+  <rect x="190" y="564" width="370" height="248" fill="url(#sheeshamFront)"/>
+  <!-- Side face -->
+  <polygon points="560,564 704,474 704,712 560,812" fill="url(#sheeshamSide)"/>
+  <!-- Pierced brass-and-wood geometric jali panel on front -->
+  <rect x="228" y="614" width="294" height="148" fill="#25160D" stroke="#A17A48" stroke-opacity="0.45" stroke-width="2"/>
+  <g stroke="#7A5638" stroke-width="3" fill="none">
+    <!-- Botanical diamond lattice -->
+    <polygon points="301,614 375,688 301,762 228,688"/>
+    <polygon points="448,614 522,688 448,762 375,688"/>
+    <circle cx="301" cy="688" r="24" stroke="#A17A48" stroke-width="2"/>
+    <circle cx="375" cy="688" r="18" stroke="#8C6542" stroke-width="2"/>
+    <circle cx="448" cy="688" r="24" stroke="#A17A48" stroke-width="2"/>
+    <circle cx="301" cy="688" r="6" fill="#A17A48"/>
+    <circle cx="448" cy="688" r="6" fill="#A17A48"/>
+  </g>
+  <!-- Carved floral relief on top lid -->
+  <g stroke="#A17A48" stroke-opacity="0.52" stroke-width="1.5" fill="none">
+    <polygon points="246,550 546,550 648,488 348,488"/>
+    <ellipse cx="447" cy="519" rx="74" ry="18"/>
+    <ellipse cx="447" cy="519" rx="34" ry="9"/>
+  </g>
+  <!-- Subtle brass latch -->
+  <rect x="362" y="576" width="26" height="22" rx="2" fill="#A17A48"/>
+  <circle cx="375" cy="587" r="3" fill="#2E1C11"/>
+  <!-- Lid seam -->
+  <line x1="190" y1="590" x2="560" y2="590" stroke="#1E120A" stroke-width="2"/>
+  <line x1="560" y1="590" x2="704" y2="498" stroke="#1E120A" stroke-width="2"/>
+  <!-- Subtle caption -->
+  <text x="450" y="1096" text-anchor="middle" fill="#626D64" font-family="Georgia, serif" font-size="18" letter-spacing="4">SAHARANPUR · ILLUSTRATIVE PLATE</text>
+</svg>

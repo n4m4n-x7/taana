@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* TAANA Palette */
+  --color-forest: #173F35;
+  --color-forest-hover: #12332B;
+  --color-ink: #172D27;
+  --color-ivory: #F8F6EF;
+  --color-linen: #EEE9DE;
+  --color-linen-deep: #E5DEC9;
+  --color-terracotta: #A44832;
+  --color-terracotta-hover: #8D3C29;
+  --color-brass: #A17A48;
+  --color-brass-soft: #C5A87E;
+  --color-charcoal: #202924;
+  --color-subdued: #626D64;
+  --color-border-stone: #DCDDD3;
+  --color-white: #FFFFFF;
+
+  /* Semantic Aliases */
+  --color-background: var(--color-ivory);
+  --color-foreground: var(--color-charcoal);
+  --color-surface: var(--color-white);
+  --color-muted: var(--color-linen);
+  --color-muted-foreground: var(--color-subdued);
+  --color-primary: var(--color-forest);
+  --color-primary-foreground: var(--color-ivory);
+  --color-accent: var(--color-terracotta);
+  --color-accent-foreground: var(--color-white);
+  --color-border: var(--color-border-stone);
+
+  /* Typography */
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-devanagari: var(--font-noto-devanagari), "Noto Sans Devanagari", sans-serif;
+
+  /* Border radius — restrained 6-12px */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: #F8F6EF;
+    color: #202924;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F8F6EF;
+    color: #202924;
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+    color: #172D27;
+  }
+
+  /* Subtle visible focus rings */
+  :focus-visible {
+    outline: 2px solid #173F35;
+    outline-offset: 2px;
+  }
+
+  /* Devanagari line height polish */
+  [lang="hi"] {
+    font-family: var(--font-devanagari), var(--font-sans);
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-container {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .editorial-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .editorial-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
 }
