@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor Buyer
+  participant UI as Verify UI (/verify)
+  participant API as GET /api/verify
+  participant DB as PostgreSQL
+  participant Crypto as provenance.ts (SHA-256 + HMAC)
+
+  Buyer->>UI: 1. Scan QR or enter ID
+  UI->>UI: jsQR decode frame
+  UI->>API: 2. GET /api/verify?code=...&method=...
+  API->>API: extractPublicId()
+  API->>DB: 3. SELECT public projection + events
+  DB-->>API: passport row or null
+  alt Not found
+    API->>DB: 4. INSERT qr_scan_events (UNKNOWN)
+    API-->>UI: found=false, outcome=UNKNOWN
+  else Found
+    API->>Crypto: 5. verifyEventChain(publicId, events)
+    Crypto-->>API: intact, checkedCount, headHash
+    API->>DB: 6. INSERT qr_scan_events (outcome)
+    API-->>UI: 7. found=true, passport, integrity
+  end
+  UI->>Buyer: 8. Render trust badge & provenance ledger

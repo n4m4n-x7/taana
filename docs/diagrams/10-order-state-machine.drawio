@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA Diagram Generator" version="24.0.0" type="device">
+  <diagram id="10-order-state-machine" name="10 - Order Lifecycle Finite State Machine (12 States)">
+    <mxGraphModel dx="1680" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="920" background="#FAF8F2" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c2" value="TAANA · 10 — Order Lifecycle Finite State Machine (12 States)" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Helvetica;fontColor=#1C2924;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="36" y="18" width="1608" height="42" as="geometry"/></mxCell>
+        <mxCell id="c3" value="Phase 1 — Pre-Production Negotiation &amp; Acceptance" style="swimlane;horizontal=1;startSize=28;fillColor=#F3F1EA;swimlaneFillColor=#F3F1EA;strokeColor=#C7CFC8;fontColor=#1C2924;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="36" y="108" width="1608" height="176" as="geometry"/></mxCell>
+        <mxCell id="c4" value="Phase 2 — Fulfilment, QA &amp; Logistics" style="swimlane;horizontal=1;startSize=28;fillColor=#EDF3EE;swimlaneFillColor=#EDF3EE;strokeColor=#AEC0B3;fontColor=#173F35;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="36" y="310" width="1608" height="176" as="geometry"/></mxCell>
+        <mxCell id="c5" value="Phase 3 — Exception, Dispute &amp; Terminal States" style="swimlane;horizontal=1;startSize=28;fillColor=#FBF4F1;swimlaneFillColor=#FBF4F1;strokeColor=#A44832;fontColor=#A44832;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="36" y="512" width="1608" height="294" as="geometry"/></mxCell>
+        <mxCell id="c6" value="DRAFT
+stepIndex 0 · initial" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="164" width="204" height="72" as="geometry"/></mxCell>
+        <mxCell id="c7" value="REQUESTED
+BUYER / checkout" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="366" y="164" width="214" height="72" as="geometry"/></mxCell>
+        <mxCell id="c8" value="UNDER_REVIEW
+COOP / REVIEWER" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="678" y="164" width="224" height="72" as="geometry"/></mxCell>
+        <mxCell id="c9" value="QUOTED
+COOP / ADMIN" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1000" y="164" width="214" height="72" as="geometry"/></mxCell>
+        <mxCell id="c10" value="ACCEPTED
+BUYER / COOP / ADMIN" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1312" y="164" width="274" height="72" as="geometry"/></mxCell>
+        <mxCell id="c11" value="IN_PRODUCTION
+ARTISAN / COOP / ADMIN" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="366" width="244" height="72" as="geometry"/></mxCell>
+        <mxCell id="c12" value="QUALITY_CHECK
+ARTISAN / COOP / REV" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="382" y="366" width="244" height="72" as="geometry"/></mxCell>
+        <mxCell id="c13" value="PACKED
+ARTISAN / COOP / ADMIN" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="700" y="366" width="230" height="72" as="geometry"/></mxCell>
+        <mxCell id="c14" value="DISPATCHED
+Updates shipments IN_TRANSIT" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1004" y="366" width="256" height="72" as="geometry"/></mxCell>
+        <mxCell id="c15" value="DELIVERED
+BUYER / COOP / ADMIN" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1334" y="366" width="252" height="72" as="geometry"/></mxCell>
+        <mxCell id="c16" value="DISPUTED
+Allowed from ACCEPTED..DELIVERED
+Resolves → UNDER_REVIEW, QUALITY_CHECK,
+CANCELLED, or DELIVERED" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="120" y="574" width="320" height="92" as="geometry"/></mxCell>
+        <mxCell id="c17" value="CANCELLED (Terminal)
+No outgoing transitions allowed.
+Releases ACTIVE capacity_reservations
+and decrements committed_units atomically." style="rounded=0;whiteSpace=wrap;html=0;fillColor=#A44832;strokeColor=#A44832;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="620" y="574" width="356" height="92" as="geometry"/></mxCell>
+        <mxCell id="c18" value="Role Authorization Matrix (ROLE_CAN_MOVE_TO)
+BUYER: REQUESTED, ACCEPTED, DELIVERED, CANCELLED*, DISPUTED
+ARTISAN: IN_PRODUCTION, QUALITY_CHECK, PACKED, DISPATCHED
+COOPERATIVE: UNDER_REVIEW..DELIVERED, CANCELLED, DISPUTED
+REVIEWER: UNDER_REVIEW, QUALITY_CHECK, DISPUTED
+ADMIN: All 12 states · *Buyer cancel blocked after ACCEPTED" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1060" y="568" width="526" height="108" as="geometry"/></mxCell>
+        <mxCell id="c19" value="Audit &amp; Timeline Side Effects
+Every accepted transition executes inside db.transaction(), appends a production_updates row (previousStage → newStage, notes), updates shipments on DISPATCHED/DELIVERED, and writes audit_logs." style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="120" y="706" width="1466" height="66" as="geometry"/></mxCell>
+        <mxCell id="c20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="268" y="200" as="sourcePoint"/><mxPoint x="366" y="200" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="580" y="200" as="sourcePoint"/><mxPoint x="678" y="200" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="902" y="200" as="sourcePoint"/><mxPoint x="1000" y="200" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1214" y="200" as="sourcePoint"/><mxPoint x="1312" y="200" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c24" value="direct quote/accept" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64756B;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="473" y="164" as="sourcePoint"/><mxPoint x="1107" y="164" as="targetPoint"/><Array as="points"><mxPoint x="473" y="144"/><mxPoint x="1107" y="144"/></Array></mxGeometry></mxCell>
+        <mxCell id="c25" value="revise" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64756B;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1107" y="236" as="sourcePoint"/><mxPoint x="790" y="236" as="targetPoint"/><Array as="points"><mxPoint x="1107" y="256"/><mxPoint x="790" y="256"/></Array></mxGeometry></mxCell>
+        <mxCell id="c26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1449" y="236" as="sourcePoint"/><mxPoint x="186" y="366" as="targetPoint"/><Array as="points"><mxPoint x="1449" y="294"/><mxPoint x="186" y="294"/></Array></mxGeometry></mxCell>
+        <mxCell id="c27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="308" y="402" as="sourcePoint"/><mxPoint x="382" y="402" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="626" y="402" as="sourcePoint"/><mxPoint x="700" y="402" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="930" y="402" as="sourcePoint"/><mxPoint x="1004" y="402" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1260" y="402" as="sourcePoint"/><mxPoint x="1334" y="402" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c31" value="rework" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="504" y="366" as="sourcePoint"/><mxPoint x="186" y="366" as="targetPoint"/><Array as="points"><mxPoint x="504" y="344"/><mxPoint x="186" y="344"/></Array></mxGeometry></mxCell>
+        <mxCell id="c32" value="cancel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="790" y="236" as="sourcePoint"/><mxPoint x="662" y="574" as="targetPoint"/><Array as="points"><mxPoint x="790" y="256"/><mxPoint x="662" y="256"/></Array></mxGeometry></mxCell>
+        <mxCell id="c33" value="dispute" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="280" y="438" as="sourcePoint"/><mxPoint x="280" y="574" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c34" value="resolve cancel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="440" y="620" as="sourcePoint"/><mxPoint x="620" y="620" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

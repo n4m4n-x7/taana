@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph Artisan["Artisan (Mobile Hindi / EN)"]
+    S1["1. Register or /demo (Hindi)"]
+    S2["2. Set weekly capacity"]
+    S3["3. Enter Hindi note + photo"]
+    S6["6. Review & approve fields"]
+    S9["9. Download printable QR"]
+  end
+  subgraph UI["UI / Optional Gemini"]
+    S4["4. POST /api/ai/listing-assistant"]
+    D{"Gemini configured?"}
+    S5["5. Manual form fallback"]
+  end
+  subgraph API["API & Storage"]
+    CapAPI["POST /api/artisan/capacity"]
+    UpAPI["POST /api/artisan/upload"]
+    ProdAPI["7. POST /api/artisan/products"]
+  end
+  subgraph DB["PostgreSQL & QR"]
+    CapDB[("workshop_capacity")]
+    Obj["Blob / ./public/uploads"]
+    ProdDB[("8. Tx: products, instances, craft_passports")]
+    QR["GET .../qr (SVG/PNG)"]
+  end
+  S1 --> S2 --> S3
+  S2 --> CapAPI --> CapDB
+  S3 --> UpAPI --> Obj
+  S3 --> S4 --> D
+  D -- Yes --> S6
+  D -- No --> S5 --> S6
+  S6 --> ProdAPI --> ProdDB --> QR --> S9

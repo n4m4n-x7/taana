@@ -1,35 +1,47 @@
 flowchart TB
-  subgraph Clients["Users & Browsers"]
+  subgraph Clients["Actors & Browsers"]
     B["Buyer (Domestic / Export)"]
     A["Artisan Mobile (Hindi / EN)"]
     C["Cooperative Manager"]
-    R["Verification Reviewer"]
+    R["Reviewer / Administrator"]
+    P["Public QR Verifier (/verify)"]
   end
 
-  subgraph NextApp["Next.js 16 App Router (Node Runtime)"]
-    UI["42 Server & Client Pages"]
-    API["33 REST API Route Handlers"]
-    Auth["JWT Cookie + bcrypt + RBAC"]
-    Engine["Deterministic Capacity Engine"]
-    Prov["SHA-256 + HMAC Integrity"]
-    QR["QR Code Generator (SVG / PNG)"]
+  subgraph App["Next.js 16 App Router (Node Runtime)"]
+    UI["42 Pages & 33 API Route Handlers"]
+    Auth["Auth & RBAC (jose JWT + bcryptjs)"]
+    Svc["Application Services (queries, money, lifecycle)"]
+    QR["QR & i18n (qrcode, jsqr, EN/HI)"]
+    Cap["Capacity Allocation Engine (deterministic)"]
+    Pass["Craft Passport Service (SHA-256 + HMAC)"]
+    Gem["Gemini AI Service (server-only)"]
+    Store["Storage & Simulated Checkout Adapters"]
   end
 
-  subgraph Storage["Data & Optional External Services"]
-    DB[("PostgreSQL (Neon Connected / PGlite Demo)")]
-    Obj["Object Storage (Local Demo / Vercel Blob)"]
-    AI["Google Gemini (@google/genai · Optional)"]
+  subgraph Data["Implemented Data & Optional Services"]
+    Neon[("Neon PostgreSQL (pg Pool TLS)")]
+    PGlite[("Local PGlite Demo DB")]
+    Blob["Vercel Blob / Local ./public/uploads"]
+    AI["Google Gemini API (@google/genai)"]
+    Pages["GitHub Pages Static Showcase"]
   end
 
-  B --> UI
-  A --> UI
-  C --> UI
-  R --> UI
-  UI --> API
-  API --> Auth
-  API --> Engine
-  API --> Prov
-  API --> QR
-  API --> DB
-  API --> Obj
-  API -. "Optional (Server-Only)" .-> AI
+  subgraph Future["Future / Unwired Integrations"]
+    Pay["Stripe / Razorpay"]
+    S3["S3-Compatible Storage"]
+    FX["Live FX & Export Couriers"]
+    Msg["SMS / WhatsApp / Voice"]
+  end
+
+  B & A & C & R & P --> UI
+  UI --> Auth & Svc & QR
+  Svc --> Cap & Pass & Store
+  UI -. optional .-> Gem
+  Svc --> Neon
+  Svc -. demo mode .-> PGlite
+  Store --> Blob
+  Gem -. HTTPS .-> AI
+  Store -. future .-> Pay
+  Store -. future .-> S3
+  Svc -. future .-> FX
+  UI -. future .-> Msg

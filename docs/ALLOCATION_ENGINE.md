@@ -1,6 +1,6 @@
 # Capacity-Aware Wholesale Allocation Engine
 
-![Allocation Algorithm](./diagrams/06-wholesale-allocation-algorithm.png)
+![Capacity Allocation Algorithm](./diagrams/07-capacity-allocation-algorithm.png)
 
 ## Implementation
 

@@ -1,9 +1,0 @@
-flowchart LR
-  Home["Editorial Homepage (/)"] --> Market["Filterable Marketplace (/marketplace)"]
-  Market --> Detail["Product Detail (/products/slug)"]
-  Detail --> Pass["Inspect Craft Passport"]
-  Detail --> Branch{"Order Size"}
-  Branch -- Retail --> Bag["Persistent Bag (/buyer/saved)"]
-  Bag --> Checkout["Simulated Checkout (Separated Tax/Shipping)"]
-  Checkout --> Order["Order Timeline & Invoice (/buyer/orders/id)"]
-  Branch -- Wholesale --> Brief["Submit Brief (/wholesale)"]

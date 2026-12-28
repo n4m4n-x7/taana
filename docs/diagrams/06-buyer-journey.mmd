@@ -1,0 +1,11 @@
+flowchart LR
+  S1["1. Homepage / Districts"] --> S2["2. Filter Marketplace"]
+  S2 --> S3["3. Product Detail"]
+  S3 --> S4["4. Craft Passport Check"]
+  S4 --> D{"Retail or Wholesale?"}
+  D -- Retail --> Bag["5. Bag -> /api/checkout"]
+  Bag --> Ord[("7. Order + DEMO_LEDGER + DAP")]
+  D -- Wholesale --> Whl["6. Wholesale Brief (/wholesale)"]
+  Whl --> Coop["Cooperative Capacity Split"]
+  Coop --> Prog[("production_updates")]
+  Ord & Prog --> Track["8. /buyer/orders/[id]"]

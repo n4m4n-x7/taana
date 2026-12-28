@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 940" width="1640" height="940" font-family="Manrope, DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<defs>
+  <marker id="arr-norm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#64756B"/>
+  </marker>
+  <marker id="arr-pri" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#173F35"/>
+  </marker>
+  <marker id="arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#A44832"/>
+  </marker>
+  <marker id="arr-fut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#7B8980"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1640" height="940" fill="#FAF8F2"/>
+<rect x="1" y="1" width="1638" height="938" fill="none" stroke="#CFD5CE" stroke-width="1"/>
+<rect x="1" y="1" width="1638" height="81" fill="#FAF8F2"/>
+<line x1="36" y1="82" x2="1604" y2="82" stroke="#173F35" stroke-width="1.5"/>
+<g transform="translate(36,24)" stroke="#173F35" fill="none" stroke-width="1.4">
+    <rect x="0" y="0" width="22" height="22"/>
+    <line x1="7" y1="3" x2="7" y2="19"/>
+    <line x1="15" y1="3" x2="15" y2="19" stroke="#A44832"/>
+    <line x1="3" y1="8" x2="19" y2="8"/>
+    <line x1="3" y1="14" x2="19" y2="14"/>
+  </g>
+<text x="70" y="34" font-size="11" font-weight="700" letter-spacing="1.8" fill="#173F35">TAANA · DIAGRAM 08</text>
+<text x="70" y="59" font-size="23" font-weight="700" letter-spacing="-0.4" fill="#1C2924">Distributed Order Fulfilment &amp; Capacity Locking</text>
+<text x="1604" y="35" font-size="11.5" font-weight="500" text-anchor="end" fill="#52635B">Preventing double-booking with conditional SQL updates and aggregating multi-workshop progress</text>
+<text x="1604" y="55" font-size="10.5" text-anchor="end" fill="#64756B">Hack Uttar Pradesh 2026 · Team QUAD · Source-verified architecture</text>
+<rect x="326" y="382" width="840" height="174" fill="#FBF4F1" stroke="#A44832" stroke-width="1.15" stroke-dasharray=""/>
+<rect x="326" y="580" width="840" height="120" fill="#EDF3EE" stroke="#173F35" stroke-width="1.15" stroke-dasharray="5 4"/>
+<line x1="146" y1="172" x2="146" y2="816" stroke="#64756B" stroke-width="1.1" stroke-dasharray="4 4"/>
+<line x1="430" y1="172" x2="430" y2="816" stroke="#64756B" stroke-width="1.1" stroke-dasharray="4 4"/>
+<line x1="742" y1="172" x2="742" y2="816" stroke="#64756B" stroke-width="1.1" stroke-dasharray="4 4"/>
+<line x1="1054" y1="172" x2="1054" y2="816" stroke="#64756B" stroke-width="1.1" stroke-dasharray="4 4"/>
+<line x1="1370" y1="172" x2="1370" y2="816" stroke="#64756B" stroke-width="1.1" stroke-dasharray="4 4"/>
+<rect x="425" y="210" width="10" height="476" fill="#DDE8DF" stroke="#173F35" stroke-width="1"/>
+<rect x="1049" y="396" width="10" height="140" fill="#DDE8DF" stroke="#173F35" stroke-width="1"/>
+<rect x="326" y="382" width="434.87" height="22" fill="#A44832"/>
+<text x="335" y="396.5" font-size="10" font-weight="700" letter-spacing="0.4" fill="#FAF8F2">TX · Atomic Reservation (db.transaction preventing double-booking)</text>
+<rect x="326" y="580" width="348.14" height="22" fill="#173F35"/>
+<text x="335" y="594.5" font-size="10" font-weight="700" letter-spacing="0.4" fill="#FAF8F2">LOOP · Per-workshop production updates &amp; QA progress</text>
+<rect x="63" y="118" width="166" height="54" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="146" y="141" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Cooperative</text>
+<text x="146" y="158" font-size="10" font-weight="500" text-anchor="middle" fill="#52635B">/cooperative/allocation</text>
+<rect x="63" y="816" width="166" height="54" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="146" y="839" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Cooperative</text>
+<text x="146" y="856" font-size="10" font-weight="500" text-anchor="middle" fill="#52635B">/cooperative/allocation</text>
+<rect x="332" y="118" width="196" height="54" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="430" y="141" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">Allocate API</text>
+<text x="430" y="158" font-size="10" font-weight="500" text-anchor="middle" fill="#D8E5DC">.../allocate · .../respond</text>
+<rect x="332" y="816" width="196" height="54" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="430" y="839" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">Allocate API</text>
+<text x="430" y="856" font-size="10" font-weight="500" text-anchor="middle" fill="#D8E5DC">.../allocate · .../respond</text>
+<rect x="649" y="118" width="186" height="54" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="742" y="141" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Artisan Workshops</text>
+<text x="742" y="158" font-size="10" font-weight="500" text-anchor="middle" fill="#3B4E46">A, B, C, D (Hindi UI)</text>
+<rect x="649" y="816" width="186" height="54" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="742" y="839" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Artisan Workshops</text>
+<text x="742" y="856" font-size="10" font-weight="500" text-anchor="middle" fill="#3B4E46">A, B, C, D (Hindi UI)</text>
+<rect x="959" y="118" width="190" height="54" rx="3" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="1054" y="141" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">PostgreSQL (Tx)</text>
+<text x="1054" y="158" font-size="10" font-weight="500" text-anchor="middle" fill="#7A3525">capacity_reservations</text>
+<rect x="959" y="816" width="190" height="54" rx="3" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="1054" y="839" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">PostgreSQL (Tx)</text>
+<text x="1054" y="856" font-size="10" font-weight="500" text-anchor="middle" fill="#7A3525">capacity_reservations</text>
+<rect x="1278" y="118" width="184" height="54" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="1370" y="141" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Buyer Order View</text>
+<text x="1370" y="158" font-size="10" font-weight="500" text-anchor="middle" fill="#52635B">/buyer/orders/[id]</text>
+<rect x="1278" y="816" width="184" height="54" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="1370" y="839" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Buyer Order View</text>
+<text x="1370" y="856" font-size="10" font-weight="500" text-anchor="middle" fill="#52635B">/buyer/orders/[id]</text>
+<line x1="151" y1="216" x2="424" y2="216" stroke="#173F35" stroke-width="1.5" marker-end="url(#arr-pri)"/>
+<rect x="107.63750000000002" y="195" width="360.72499999999997" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="288" y="207.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#173F35" font-weight="700">1.</tspan> POST .../allocate (persist:true, optional overrides)</text>
+<line x1="435" y1="256" x2="1048" y2="256" stroke="#64756B" stroke-width="1.5" marker-end="url(#arr-norm)"/>
+<rect x="583.32" y="235" width="317.35999999999996" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="742" y="247.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#173F35" font-weight="700">2.</tspan> INSERT order_allocations (PENDING_ACCEPTANCE)</text>
+<line x1="435" y1="298" x2="736" y2="298" stroke="#64756B" stroke-width="1.5" stroke-dasharray="5 3.5" marker-end="url(#arr-norm)"/>
+<rect x="436.6125" y="277" width="298.775" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="586" y="289.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#173F35" font-weight="700">3.</tspan> Proposal queued per workshop (no lock yet)</text>
+<line x1="737" y1="344" x2="436" y2="344" stroke="#173F35" stroke-width="1.5" marker-end="url(#arr-pri)"/>
+<rect x="427.32000000000005" y="323" width="317.35999999999996" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="586" y="335.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#173F35" font-weight="700">4.</tspan> POST .../respond (ACCEPT | COUNTER | DECLINE)</text>
+<line x1="435" y1="422" x2="1048" y2="422" stroke="#A44832" stroke-width="1.5" marker-end="url(#arr-acc)"/>
+<rect x="546.15" y="401" width="391.7" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="742" y="413.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#A44832" font-weight="700">5.</tspan> UPDATE workshop_capacity SET committed = committed + take</text>
+<polyline points="1059,438 1090,438 1090,460 1060,460" fill="none" stroke="#64756B" stroke-width="1.45" marker-end="url(#arr-norm)"/>
+<rect x="1096" y="439" width="243.21499999999997" height="19" rx="2" fill="#FAF8F2"/>
+<text x="1102" y="452.5" font-size="10.5" font-weight="600" fill="#1C2924">WHERE committed + take &lt;= total_units</text>
+<line x1="1049" y1="480" x2="436" y2="480" stroke="#A44832" stroke-width="1.5" stroke-dasharray="5 3.5" marker-end="url(#arr-acc)"/>
+<rect x="601.8075" y="459" width="280.385" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="742" y="471.5" font-size="10.5" font-weight="500" text-anchor="middle" fill="#1C2924">0 rows → 409 CAPACITY_CONFLICT · 1 row → OK</text>
+<line x1="435" y1="516" x2="1048" y2="516" stroke="#173F35" stroke-width="1.5" marker-end="url(#arr-pri)"/>
+<rect x="533.76" y="495" width="416.47999999999996" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="742" y="507.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#173F35" font-weight="700">6.</tspan> INSERT capacity_reservations (ACTIVE) + ACCEPTED + audit_logs</text>
+<line x1="737" y1="634" x2="436" y2="634" stroke="#173F35" stroke-width="1.5" marker-end="url(#arr-pri)"/>
+<rect x="387.0525" y="613" width="397.895" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="586" y="625.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#173F35" font-weight="700">7.</tspan> POST /api/orders/[id]/transition (completedDelta, qaUnits)</text>
+<line x1="435" y1="672" x2="1048" y2="672" stroke="#64756B" stroke-width="1.5" marker-end="url(#arr-norm)"/>
+<rect x="561.6375" y="651" width="360.72499999999997" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="742" y="663.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#173F35" font-weight="700">8.</tspan> UPDATE order_allocations + INSERT production_updates</text>
+<line x1="1365" y1="736" x2="1060" y2="736" stroke="#173F35" stroke-width="1.5" marker-end="url(#arr-pri)"/>
+<rect x="994.4675" y="715" width="435.065" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="1212" y="727.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#173F35" font-weight="700">9.</tspan> getDistributedOrderProgress(): 60 ord · 42 done · 12 QA · 6 work</text>
+<line x1="1365" y1="780" x2="436" y2="780" stroke="#A44832" stroke-width="1.5" stroke-dasharray="5 3.5" marker-end="url(#arr-acc)"/>
+<rect x="688.6625" y="759" width="422.67499999999995" height="17" rx="2" fill="#FAF8F2" fill-opacity="0.96"/>
+<text x="900" y="771.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1C2924"><tspan fill="#A44832" font-weight="700">10.</tspan> If CANCELLED → RELEASE reservations &amp; restore committed_units</text>
+<line x1="36" y1="870" x2="1604" y2="870" stroke="#CFD5CE" stroke-width="1"/>
+<text x="36" y="895.5" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#64756B">LEGEND</text>
+<line x1="100" y1="892" x2="124" y2="892" stroke="#A44832" stroke-width="1.6"/>
+<text x="130" y="895.5" font-size="10.2" fill="#1C2924">Atomic conditional lock / conflict guard</text>
+<line x1="388" y1="892" x2="412" y2="892" stroke="#173F35" stroke-width="1.6"/>
+<text x="418" y="895.5" font-size="10.2" fill="#1C2924">Fulfilment progression</text>
+<line x1="571.6" y1="892" x2="595.6" y2="892" stroke="#64756B" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="601.6" y="895.5" font-size="10.2" fill="#1C2924">Queued / cancellation release path</text>
+<text x="36" y="928" font-size="9.8" fill="#64756B">Tested against real PGlite in tests/integration/capacity-concurrency.test.ts (concurrent accept rejects 2nd booking; cancel restores committedUnits).</text>
+</svg>

@@ -1,0 +1,13 @@
+flowchart LR
+  R["4 Server Routes (/api/ai/*)"] --> Gate{"GEMINI_API_KEY &
+GEMINI_MODEL set?"}
+  Gate -- No --> Unav["status: unavailable
+(manual workflow)"]
+  Gate -- Yes --> Call["@google/genai
+temp=0.2 · 15s timeout"]
+  Call --> Ext["Google Gemini API"]
+  Ext --> Parse["extractJsonText() +
+Zod safeParse()"]
+  Parse -- Pass --> Ok["status: ok -> Human Review"]
+  Parse -- Fail/Timeout --> Err["status: error
+(manual fallback)"]

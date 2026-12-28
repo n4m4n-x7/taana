@@ -1,6 +1,8 @@
 # Database Architecture
 
-![Database ERD](./diagrams/02-database-erd.png)
+![Entity Relationship Diagram — Core Domain](./diagrams/02-entity-relationship-diagram.png)
+
+See also the [Full 34-Table Schema ERD (02B)](./diagrams/02b-entity-relationship-full.png) and editable [`.drawio`](./diagrams/02b-entity-relationship-full.drawio) / [`.mmd`](./diagrams/02b-entity-relationship-full.mmd) sources.
 
 ## Overview
 

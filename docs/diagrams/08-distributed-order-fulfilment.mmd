@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant Coop as Cooperative
+  participant API as Allocate / Respond API
+  participant Art as Artisans (A-D)
+  participant DB as PostgreSQL (Tx)
+  participant Buyer as Buyer (/buyer/orders/[id])
+
+  Coop->>API: 1. POST .../allocate (persist:true)
+  API->>DB: 2. INSERT order_allocations (PENDING_ACCEPTANCE)
+  API-->>Art: 3. Show proposals (not locked yet)
+  Art->>API: 4. POST .../respond (ACCEPT)
+  rect rgb(251, 244, 241)
+    API->>DB: 5. Atomic UPDATE committed + take WHERE <= total
+    DB-->>API: 0 rows = 409 conflict / 1 row = OK
+    API->>DB: 6. INSERT capacity_reservations (ACTIVE) + ACCEPTED
+  end
+  Art->>API: 7. POST /api/orders/[id]/transition
+  API->>DB: 8. Update allocation counts + production_updates
+  Buyer->>DB: 9. Read aggregated progress (60=42+12+6)
+  Buyer-->>API: 10. On CANCELLED -> release reservations

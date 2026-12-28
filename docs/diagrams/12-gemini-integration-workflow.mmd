@@ -1,8 +1,0 @@
-flowchart LR
-  Req["Artisan / Buyer / Coop Request"] --> Check{"GEMINI_API_KEY & GEMINI_MODEL Set?"}
-  Check -- No --> Unavail["HTTP 503: Explicit Unavailable State"]
-  Unavail --> Fallback["UI Shows Full Manual Workflow"]
-  Check -- Yes --> Call["@google/genai (15s Timeout, JSON Mode)"]
-  Call --> Parse{"Zod Schema Validation"}
-  Parse -- Fail --> Err["HTTP 502: Safe Error + Manual Fallback"]
-  Parse -- Pass --> Human["Structured Draft Returned for Human Review"]

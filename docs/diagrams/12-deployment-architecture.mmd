@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph Prod["A. Connected Target (Vercel bom1)"]
+    V["Vercel Next.js 16 (Node)"] --> N[("Neon PostgreSQL (pooled TLS)")]
+    V --> B["Vercel Blob (optional)"]
+    V -. optional .-> G["Gemini API"]
+  end
+  subgraph Demo["B. Local Explicit Demo"]
+    L["Node Server (TAANA_MODE=demo)"] --> P[("PGlite ./.taana-data/pgdata")]
+    L --> U["./public/uploads/"]
+  end
+  subgraph Static["C. GitHub Pages"]
+    S["gh-pages-src -> pages-dist"] --> GH["n4m4n-x7.github.io/taana/"]
+  end
+  subgraph CI["D. GitHub Actions"]
+    C1["ci.yml: lint, tsc, vitest, build"]
+    C2["pages.yml: build-pages + deploy"]
+  end
+  C2 -. deploys .-> GH

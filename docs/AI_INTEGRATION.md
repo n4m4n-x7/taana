@@ -1,6 +1,6 @@
 # Gemini AI Integration
 
-![Gemini Integration Workflow](./diagrams/12-gemini-integration-workflow.png)
+![Gemini AI Integration & Guardrail Architecture](./diagrams/11-gemini-ai-integration.png)
 
 ## SDK & Configuration
 

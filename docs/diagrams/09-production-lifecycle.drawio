@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA Diagram Generator" version="24.0.0" type="device">
+  <diagram id="09-production-lifecycle" name="09 - Physical Production &amp; Append-Only Provenance Lifecycle">
+    <mxGraphModel dx="1640" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="760" background="#FAF8F2" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c2" value="TAANA · 09 — Physical Production &amp; Append-Only Provenance Lifecycle" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Helvetica;fontColor=#1C2924;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="36" y="18" width="1568" height="42" as="geometry"/></mxCell>
+        <mxCell id="c3" value="Physical Workshop Journey → Append-Only provenance_events Chain" style="swimlane;horizontal=1;startSize=28;fillColor=#EDF3EE;swimlaneFillColor=#EDF3EE;strokeColor=#AEC0B3;fontColor=#173F35;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="36" y="112" width="1568" height="256" as="geometry"/></mxCell>
+        <mxCell id="c4" value="Cryptographic Integrity Link &amp; Non-Destructive Amendment Rules" style="swimlane;horizontal=1;startSize=28;fillColor=#F3F1EA;swimlaneFillColor=#F3F1EA;strokeColor=#C7CFC8;fontColor=#1C2924;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="36" y="394" width="1568" height="256" as="geometry"/></mxCell>
+        <mxCell id="c5" value="[1] Cotton Fabric Received
+Batch cloth logged · Workshop clerk" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="158" width="342" height="72" as="geometry"/></mxCell>
+        <mxCell id="c6" value="[2] Traditional Block Printing
+Washable chhapayi floral layout" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="454" y="158" width="342" height="72" as="geometry"/></mxCell>
+        <mxCell id="c7" value="[3] Hand Embroidery Completed
+Bakhiya, tepchhi &amp; jaali stitching" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="844" y="158" width="342" height="72" as="geometry"/></mxCell>
+        <mxCell id="c8" value="[4] Washing &amp; Finishing
+Natural wash, starch &amp; iron" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1234" y="158" width="342" height="72" as="geometry"/></mxCell>
+        <mxCell id="c9" value="[5] Quality Inspection Completed
+Stitch density &amp; symmetry check" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="266" width="342" height="72" as="geometry"/></mxCell>
+        <mxCell id="c10" value="[6] Workshop / Co-op Verification
+Optional evidence digest linked" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="454" y="266" width="342" height="72" as="geometry"/></mxCell>
+        <mxCell id="c11" value="[7] Product Packed + QR Tag
+Printable SVG/PNG hangtag attached" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="844" y="266" width="342" height="72" as="geometry"/></mxCell>
+        <mxCell id="c12" value="[8] Product Dispatched
+In-transit DAP / Domestic parcel" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1234" y="266" width="342" height="72" as="geometry"/></mxCell>
+        <mxCell id="c13" value="GENESIS_EVENT_HASH
+64 zeros (&#39;0&#39;.repeat(64))
+prev_event_hash for seq=1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="446" width="260" height="92" as="geometry"/></mxCell>
+        <mxCell id="c14" value="Canonical JSON → SHA-256
+passportPublicId, seq, eventType,
+titleEn, notes, location, issuer,
+evidenceRef, supersedesId, ISO, prevHash" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="374" y="446" width="360" height="92" as="geometry"/></mxCell>
+        <mxCell id="c15" value="HMAC-SHA256 Signature
+key: PROVENANCE_HMAC_SECRET
+msg: eventHash (hex digest)
+verified via timingSafeEqual()" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="784" y="446" width="320" height="92" as="geometry"/></mxCell>
+        <mxCell id="c16" value="Correction / Revocation Append Rule
+Original rows NEVER deleted or overwritten.
+CORRECTION links supersedes_event_id;
+REVOKED appends new tail event &amp; flips flag." style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1154" y="446" width="422" height="92" as="geometry"/></mxCell>
+        <mxCell id="c17" value="Honest Provenance Disclosure (No False Blockchain Claim)
+This is a server-attested, tamper-evident hash chain persisted inside PostgreSQL — NOT a decentralized public blockchain or statutory GI certificate." style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="562" width="1512" height="64" as="geometry"/></mxCell>
+        <mxCell id="c18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="406" y="194" as="sourcePoint"/><mxPoint x="454" y="194" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="796" y="194" as="sourcePoint"/><mxPoint x="844" y="194" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1186" y="194" as="sourcePoint"/><mxPoint x="1234" y="194" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1405" y="230" as="sourcePoint"/><mxPoint x="235" y="266" as="targetPoint"/><Array as="points"><mxPoint x="1405" y="248"/><mxPoint x="235" y="248"/></Array></mxGeometry></mxCell>
+        <mxCell id="c22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="406" y="302" as="sourcePoint"/><mxPoint x="454" y="302" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="796" y="302" as="sourcePoint"/><mxPoint x="844" y="302" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1186" y="302" as="sourcePoint"/><mxPoint x="1234" y="302" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c25" value="seq 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="324" y="492" as="sourcePoint"/><mxPoint x="374" y="492" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c26" value="hash" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="734" y="492" as="sourcePoint"/><mxPoint x="784" y="492" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c27" value="append" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1104" y="492" as="sourcePoint"/><mxPoint x="1154" y="492" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,17 @@
+erDiagram
+  USERS ||--o{ WHOLESALE_REQUESTS : submits
+  USERS ||--o{ ORDERS : places
+  DISTRICTS ||--o{ CRAFTS : specializes
+  DISTRICTS ||--o{ WORKSHOPS : hosts
+  WORKSHOPS ||--o{ ARTISANS : includes
+  WORKSHOPS ||--o{ WORKSHOP_CAPACITY : schedules
+  WORKSHOPS ||--o{ PRODUCTS : produces
+  PRODUCTS ||--o{ PRODUCT_INSTANCES : serializes
+  PRODUCT_INSTANCES ||--|| CRAFT_PASSPORTS : identifies
+  CRAFT_PASSPORTS ||--o{ PROVENANCE_EVENTS : appends
+  CRAFT_PASSPORTS ||--o{ VERIFICATION_REQUESTS : reviews
+  CRAFT_PASSPORTS ||--o{ QR_SCAN_EVENTS : logs
+  WHOLESALE_REQUESTS ||--o{ ORDER_ALLOCATIONS : splits
+  ORDERS ||--o{ ORDER_ALLOCATIONS : tracks
+  WORKSHOPS ||--o{ ORDER_ALLOCATIONS : assigned
+  ORDER_ALLOCATIONS ||--o{ CAPACITY_RESERVATIONS : reserves

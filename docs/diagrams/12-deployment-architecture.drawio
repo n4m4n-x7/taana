@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA Diagram Generator" version="24.0.0" type="device">
+  <diagram id="12-deployment-architecture" name="12 - Deployment Architecture — Connected, Demo &amp; Static Preview">
+    <mxGraphModel dx="1680" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="920" background="#FAF8F2" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c2" value="TAANA · 12 — Deployment Architecture — Connected, Demo &amp; Static Preview" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Helvetica;fontColor=#1C2924;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="36" y="18" width="1608" height="42" as="geometry"/></mxCell>
+        <mxCell id="c3" value="A. Connected Production Target (vercel.json · bom1)" style="swimlane;horizontal=1;startSize=28;fillColor=#EDF3EE;swimlaneFillColor=#EDF3EE;strokeColor=#AEC0B3;fontColor=#173F35;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="36" y="108" width="690" height="420" as="geometry"/></mxCell>
+        <mxCell id="c4" value="B. Local Explicit Demo Mode" style="swimlane;horizontal=1;startSize=28;fillColor=#F3F1EA;swimlaneFillColor=#F3F1EA;strokeColor=#C7CFC8;fontColor=#1C2924;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="758" y="108" width="430" height="420" as="geometry"/></mxCell>
+        <mxCell id="c5" value="C. Static Companion (GitHub Pages)" style="swimlane;horizontal=1;startSize=28;fillColor=#F3F1EA;swimlaneFillColor=#F3F1EA;strokeColor=#C7CFC8;fontColor=#1C2924;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="1220" y="108" width="424" height="420" as="geometry"/></mxCell>
+        <mxCell id="c6" value="D. GitHub Actions CI/CD Pipelines (.github/workflows/)" style="swimlane;horizontal=1;startSize=28;fillColor=#E9F0EB;swimlaneFillColor=#E9F0EB;strokeColor=#173F35;fontColor=#FAF8F2;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="36" y="556" width="1020" height="240" as="geometry"/></mxCell>
+        <mxCell id="c7" value="E. Future Production Additions" style="swimlane;horizontal=1;startSize=28;fillColor=#F5F3EC;swimlaneFillColor=#F5F3EC;strokeColor=#7B8980;fontColor=#4A5952;fontStyle=1;fontSize=10;dashed=1;dashPattern=6 4;rounded=0;" vertex="1" parent="1"><mxGeometry x="1088" y="556" width="556" height="240" as="geometry"/></mxCell>
+        <mxCell id="c8" value="Vercel Serverless (bom1)
+Next.js 16 Node.js runtime
+npm ci --legacy-peer-deps
+Env: TAANA_MODE=connected" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="162" width="280" height="98" as="geometry"/></mxCell>
+        <mxCell id="c9" value="Neon PostgreSQL
+DATABASE_URL (pooled TLS)
+DIRECT_DATABASE_URL (migrate)
+34 tables · pg Pool max 10" style="shape=cylinder3;whiteSpace=wrap;html=0;boundedLbl=1;size=10;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="400" y="162" width="294" height="98" as="geometry"/></mxCell>
+        <mxCell id="c10" value="Vercel Blob Storage
+Optional BLOB_READ_WRITE_TOKEN
+Public craft images ≤ 5 MB" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="300" width="280" height="86" as="geometry"/></mxCell>
+        <mxCell id="c11" value="Google Gemini API
+Optional server-only HTTPS
+GEMINI_API_KEY + GEMINI_MODEL" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="400" y="300" width="294" height="86" as="geometry"/></mxCell>
+        <mxCell id="c12" value="Fail-Fast Production Guard
+Throws on startup if TAANA_MODE=connected lacks DATABASE_URL,
+AUTH_SECRET (min 16 chars), or PROVENANCE_HMAC_SECRET." style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="416" width="630" height="82" as="geometry"/></mxCell>
+        <mxCell id="c13" value="Local Node.js Server
+npm run dev / npm run start
+DATABASE_URL unset → demo mode
+Persistent Demo Mode header banner" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="786" y="162" width="374" height="96" as="geometry"/></mxCell>
+        <mxCell id="c14" value="Embedded PGlite
+./.taana-data/pgdata
+Auto-applies drizzle/0000_*.sql
+Seeds 8 districts &amp; 24 products" style="shape=cylinder3;whiteSpace=wrap;html=0;boundedLbl=1;size=10;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="786" y="292" width="374" height="98" as="geometry"/></mxCell>
+        <mxCell id="c15" value="Local Uploads Folder
+./public/uploads/ (demo only)
+Simulated DEMO_LEDGER checkout" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="786" y="418" width="374" height="78" as="geometry"/></mxCell>
+        <mxCell id="c16" value="gh-pages-src/index.html
+build-pages.mjs → ./pages-dist/
+Static assets, QR SVGs, diagrams" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1248" y="162" width="368" height="96" as="geometry"/></mxCell>
+        <mxCell id="c17" value="n4m4n-x7.github.io/taana/
+GitHub Pages (actions/deploy-pages)
+HTTPS enforced · static only" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1248" y="292" width="368" height="98" as="geometry"/></mxCell>
+        <mxCell id="c18" value="Scope Boundary
+NO SSR, API routes, DB, or auth run here." style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1248" y="418" width="368" height="78" as="geometry"/></mxCell>
+        <mxCell id="c19" value="ci.yml — TAANA CI (push / PR on main)
+1. Node 22 + npm ci --legacy-peer-deps
+2. eslint (npm run lint)
+3. tsc --noEmit (strict typecheck)
+4. vitest run (unit + PGlite tx test)
+5. next build (TAANA_MODE=demo)" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="64" y="616" width="460" height="146" as="geometry"/></mxCell>
+        <mxCell id="c20" value="pages.yml — Deploy Showcase (push main)
+1. Node 22 + npm ci --legacy-peer-deps
+2. node scripts/build-pages.mjs
+3. actions/upload-pages-artifact@v3
+4. actions/deploy-pages@v4
+Env: github-pages · HTTPS enforced" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="562" y="616" width="464" height="146" as="geometry"/></mxCell>
+        <mxCell id="c21" value="Custom Domain &amp; WAF
+DNS + rate limiting" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F4F2EC;strokeColor=#7B8980;fontColor=#3B4943;fontSize=11;dashed=1;dashPattern=6 4;" vertex="1" parent="1"><mxGeometry x="1118" y="616" width="242" height="66" as="geometry"/></mxCell>
+        <mxCell id="c22" value="Live Payment Webhooks
+Stripe / Razorpay" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F4F2EC;strokeColor=#7B8980;fontColor=#3B4943;fontSize=11;dashed=1;dashPattern=6 4;" vertex="1" parent="1"><mxGeometry x="1378" y="616" width="240" height="66" as="geometry"/></mxCell>
+        <mxCell id="c23" value="Observability / APM
+Error &amp; latency tracing" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F4F2EC;strokeColor=#7B8980;fontColor=#3B4943;fontSize=11;dashed=1;dashPattern=6 4;" vertex="1" parent="1"><mxGeometry x="1118" y="696" width="242" height="66" as="geometry"/></mxCell>
+        <mxCell id="c24" value="S3 Object Storage
+Signed upload URLs" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F4F2EC;strokeColor=#7B8980;fontColor=#3B4943;fontSize=11;dashed=1;dashPattern=6 4;" vertex="1" parent="1"><mxGeometry x="1378" y="696" width="240" height="66" as="geometry"/></mxCell>
+        <mxCell id="c25" value="TLS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="344" y="211" as="sourcePoint"/><mxPoint x="400" y="211" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64756B;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="204" y="260" as="sourcePoint"/><mxPoint x="204" y="300" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="344" y="236" as="sourcePoint"/><mxPoint x="400" y="343" as="targetPoint"/><Array as="points"><mxPoint x="372" y="236"/><mxPoint x="372" y="343"/></Array></mxGeometry></mxCell>
+        <mxCell id="c28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="973" y="258" as="sourcePoint"/><mxPoint x="973" y="292" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64756B;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="973" y="390" as="sourcePoint"/><mxPoint x="973" y="418" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1432" y="258" as="sourcePoint"/><mxPoint x="1432" y="292" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c31" value="deploys pages-dist" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="794" y="616" as="sourcePoint"/><mxPoint x="1432" y="390" as="targetPoint"/><Array as="points"><mxPoint x="794" y="540"/><mxPoint x="1432" y="540"/></Array></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

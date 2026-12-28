@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 820" width="1640" height="820" font-family="Manrope, DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<defs>
+  <marker id="arr-norm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#64756B"/>
+  </marker>
+  <marker id="arr-pri" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#173F35"/>
+  </marker>
+  <marker id="arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#A44832"/>
+  </marker>
+  <marker id="arr-fut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#7B8980"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1640" height="820" fill="#FAF8F2"/>
+<rect x="1" y="1" width="1638" height="818" fill="none" stroke="#CFD5CE" stroke-width="1"/>
+<rect x="1" y="1" width="1638" height="81" fill="#FAF8F2"/>
+<line x1="36" y1="82" x2="1604" y2="82" stroke="#173F35" stroke-width="1.5"/>
+<g transform="translate(36,24)" stroke="#173F35" fill="none" stroke-width="1.4">
+    <rect x="0" y="0" width="22" height="22"/>
+    <line x1="7" y1="3" x2="7" y2="19"/>
+    <line x1="15" y1="3" x2="15" y2="19" stroke="#A44832"/>
+    <line x1="3" y1="8" x2="19" y2="8"/>
+    <line x1="3" y1="14" x2="19" y2="14"/>
+  </g>
+<text x="70" y="34" font-size="11" font-weight="700" letter-spacing="1.8" fill="#173F35">TAANA · DIAGRAM 06</text>
+<text x="70" y="59" font-size="23" font-weight="700" letter-spacing="-0.4" fill="#1C2924">Buyer Journey — Retail &amp; Wholesale Export</text>
+<text x="1604" y="35" font-size="11.5" font-weight="500" text-anchor="end" fill="#52635B">Discovery, provenance verification, shopping bag checkout (simulated ledger), or capacity-aware wholesale quote</text>
+<text x="1604" y="55" font-size="10.5" text-anchor="end" fill="#64756B">Hack Uttar Pradesh 2026 · Team QUAD · Source-verified architecture</text>
+<g>
+<rect x="36" y="112" width="1568" height="132" rx="3" fill="#F3F1EA" stroke="#C7CFC8" stroke-width="1.1"/>
+<rect x="36" y="112" width="1568" height="28" rx="3" fill="#E8E6DC"/>
+<rect x="36" y="136" width="1568" height="4" fill="#E8E6DC"/>
+<line x1="36" y1="140" x2="1604" y2="140" stroke="#C7CFC8" stroke-width="0.9"/>
+<text x="48" y="130" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#1C2924">LANE 1 — DOMESTIC / INTERNATIONAL BUYER</text>
+</g>
+<g>
+<rect x="36" y="264" width="1568" height="150" rx="3" fill="#EDF3EE" stroke="#AEC0B3" stroke-width="1.2"/>
+<rect x="36" y="264" width="1568" height="28" rx="3" fill="#DDE8DF"/>
+<rect x="36" y="288" width="1568" height="4" fill="#DDE8DF"/>
+<line x1="36" y1="292" x2="1604" y2="292" stroke="#AEC0B3" stroke-width="0.9"/>
+<text x="48" y="282" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#173F35">LANE 2 — DISCOVERY, FILTERS &amp; CRAFT PASSPORT</text>
+</g>
+<g>
+<rect x="36" y="434" width="1568" height="150" rx="3" fill="#F3F1EA" stroke="#C7CFC8" stroke-width="1.1"/>
+<rect x="36" y="434" width="1568" height="28" rx="3" fill="#E8E6DC"/>
+<rect x="36" y="458" width="1568" height="4" fill="#E8E6DC"/>
+<line x1="36" y1="462" x2="1604" y2="462" stroke="#C7CFC8" stroke-width="0.9"/>
+<text x="48" y="452" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#1C2924">LANE 3 — PURCHASE PATH (RETAIL BAG VS WHOLESALE REQUEST)</text>
+</g>
+<g>
+<rect x="36" y="604" width="1568" height="120" rx="3" fill="#EDF3EE" stroke="#AEC0B3" stroke-width="1.2"/>
+<rect x="36" y="604" width="1568" height="28" rx="3" fill="#DDE8DF"/>
+<rect x="36" y="628" width="1568" height="4" fill="#DDE8DF"/>
+<line x1="36" y1="632" x2="1604" y2="632" stroke="#AEC0B3" stroke-width="0.9"/>
+<text x="48" y="622" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#173F35">LANE 4 — POSTGRESQL ORDER, INVOICE PREVIEW &amp; TRACKING</text>
+</g>
+<polyline points="260,189 320,189" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="524,189 584,189" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="788,189 848,189" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="1062,189 1122,189" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="422,224 422,310" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="686,224 686,310" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="955,224 955,310" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="1217,232 1217,260 1082,260 1082,516 1072,516" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="1217,232 1217,476" fill="none" stroke="#A44832" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-acc)"/>
+<polyline points="1346,516 1384,516" fill="none" stroke="#A44832" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-acc)"/>
+<polyline points="960,556 960,636" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="1234,556 1234,636" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="1479,556 1479,636" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="1072,670 1106,670 1106,712 1586,712 1586,189 1572,189" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="1479,476 1479,224" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" stroke-dasharray="5 3.5" marker-end="url(#arr-pri)"/>
+<rect x="64" y="154" width="196" height="70" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="162" y="184.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">Explore Homepage</text>
+<text x="162" y="203.5" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">EN / हिन्दी · /districts</text>
+<circle cx="74" cy="164" r="9.5" fill="#A44832" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="74" y="167.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">1</text>
+<rect x="320" y="154" width="204" height="70" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="422" y="184.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Filter Marketplace</text>
+<text x="422" y="203.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">District, craft, price, INR/GBP</text>
+<circle cx="330" cy="164" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="330" y="167.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">2</text>
+<rect x="584" y="154" width="204" height="70" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="686" y="184.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Inspect Piece &amp; Maker</text>
+<text x="686" y="203.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">/products/[slug] · MOQ</text>
+<circle cx="594" cy="164" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="594" y="167.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">3</text>
+<rect x="848" y="154" width="214" height="70" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="955" y="184.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Check Craft Passport</text>
+<text x="955" y="203.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">Verify origin &amp; trust badge</text>
+<circle cx="858" cy="164" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="858" y="167.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">4</text>
+<polygon points="1217,146 1312,189 1217,232 1122,189" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="1217" y="186" font-size="11" font-weight="700" text-anchor="middle" fill="#1C2924">Retail or</text>
+<text x="1217" y="200" font-size="11" font-weight="700" text-anchor="middle" fill="#1C2924">Wholesale?</text>
+<rect x="1364" y="154" width="208" height="70" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="1468" y="184.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">Track Order Timeline</text>
+<text x="1468" y="203.5" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">/buyer/orders/[id]</text>
+<circle cx="1374" cy="164" r="9.5" fill="#A44832" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="1374" y="167.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">8</text>
+<rect x="320" y="310" width="204" height="76" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="422" y="343.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">GET /api/products</text>
+<text x="422" y="362.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">URL-persisted query params</text>
+<rect x="584" y="310" width="204" height="76" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="686" y="343.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Save / Wishlist</text>
+<text x="686" y="362.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">POST /api/wishlist</text>
+<rect x="848" y="310" width="214" height="76" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="955" y="343.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">/verify · /passport/[id]</text>
+<text x="955" y="362.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">SHA-256 chain check</text>
+<rect x="848" y="476" width="224" height="80" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="960" y="505" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">Shopping Bag &amp; Checkout</text>
+<text x="960" y="524" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">POST /api/cart → /api/checkout</text>
+<text x="960" y="537" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">Stock check + export estimate</text>
+<circle cx="858" cy="486" r="9.5" fill="#A44832" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="858" y="489.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">5</text>
+<rect x="1122" y="476" width="224" height="80" rx="3" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="1234" y="505" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Wholesale Brief Form</text>
+<text x="1234" y="524" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">Optional Gemini parser</text>
+<text x="1234" y="537" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">POST /api/wholesale/requests</text>
+<circle cx="1132" cy="486" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="1132" y="489.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">6</text>
+<rect x="1384" y="476" width="190" height="80" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="1479" y="511.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Co-op Capacity Split</text>
+<text x="1479" y="530.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">See Diagrams 07 &amp; 08</text>
+<g>
+<path d="M848,646 L848,694 A112,10 0 0,0 1072,694 L1072,646 Z" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<ellipse cx="960" cy="646" rx="112" ry="10" fill="#215044" stroke="#173F35" stroke-width="1.4"/>
+<text x="960" y="666.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">Retail Order Tx</text>
+<text x="960" y="681.5" font-size="10" text-anchor="middle" fill="#D8E5DC">orders · DEMO_LEDGER · DAP</text>
+</g>
+<circle cx="858" cy="646" r="9.5" fill="#A44832" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="858" y="649.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">7</text>
+<g>
+<path d="M1122,646 L1122,694 A112,10 0 0,0 1346,694 L1346,646 Z" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<ellipse cx="1234" cy="646" rx="112" ry="10" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="1234" y="666.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">wholesale_requests</text>
+<text x="1234" y="681.5" font-size="10" text-anchor="middle" fill="#3B4E46">Status OPEN → ALLOCATED</text>
+</g>
+<g>
+<path d="M1384,646 L1384,694 A95,10 0 0,0 1574,694 L1574,646 Z" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<ellipse cx="1479" cy="646" rx="95" ry="10" fill="#215044" stroke="#173F35" stroke-width="1.4"/>
+<text x="1479" y="666.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">production_updates</text>
+<text x="1479" y="681.5" font-size="10" text-anchor="middle" fill="#D8E5DC">60 ordered · live ledger</text>
+</g>
+<rect x="1058.75" y="379" width="46.5" height="18" rx="2" fill="#FAF8F2" stroke="none"/>
+<text x="1082" y="391" font-size="9.8" font-weight="600" text-anchor="middle" fill="#173F35">Retail</text>
+<rect x="1185.125" y="345" width="63.75" height="18" rx="2" fill="#FAF8F2" stroke="none"/>
+<text x="1217" y="357" font-size="9.8" font-weight="600" text-anchor="middle" fill="#A44832">Wholesale</text>
+<line x1="36" y1="750" x2="1604" y2="750" stroke="#CFD5CE" stroke-width="1"/>
+<text x="36" y="775.5" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#64756B">LEGEND</text>
+<rect x="100" y="766" width="18" height="12" rx="1.5" fill="#173F35" stroke="#173F35" stroke-width="1.2"/>
+<text x="124" y="775.5" font-size="10.2" fill="#1C2924">Retail / order DB transaction</text>
+<rect x="318.2" y="766" width="18" height="12" rx="1.5" fill="#FAF0EC" stroke="#A44832" stroke-width="1.2"/>
+<text x="342.2" y="775.5" font-size="10.2" fill="#1C2924">Wholesale brief (multi-workshop)</text>
+<rect x="553.8" y="766" width="18" height="12" rx="1.5" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="577.8" y="775.5" font-size="10.2" fill="#1C2924">Provenance / capacity stage</text>
+<text x="36" y="808" font-size="9.8" fill="#64756B">Checkout records payments in DEMO_LEDGER with status SIMULATED_CAPTURED. Currency FX &amp; export shipping estimates are indicative only.</text>
+</svg>

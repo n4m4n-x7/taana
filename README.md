@@ -69,22 +69,38 @@ TAANA addresses five operational challenges facing micro-scale ODOP artisans, co
 - **Deterministic Capacity-Aware Wholesale Engine:** Zero LLM arithmetic. Filters workshops by craft, district, material, quality tier, and budget, honors Mon–Sat schedules, committed reservations, and finishing buffers, and calculates shortfalls plus earliest feasible dates. Atomic SQL conditional updates prevent double booking; cancellations restore capacity.
 - **Hindi-First Artisan Workspace:** Mobile-friendly touch controls in natural Devanagari Hindi (`मेरे उत्पाद`, `नए ऑर्डर`, `उत्पादन क्षमता`, `क्यूआर कोड डाउनलोड करें`) with optional Gemini listing assistance and complete manual fallback.
 
-## System Architecture Diagram
+## System Architecture & Technical Diagrams
 
-![High-Level System Architecture](./docs/diagrams/01-system-architecture.png)
+![System Architecture — Presentation Overview](./docs/diagrams/01-system-architecture.png)
 
-All 12 editable Mermaid sources, SVGs, and high-DPI PNGs live in [`docs/diagrams/`](./docs/diagrams/README.md).
+All **15 technical diagrams** covering 13 topics (including simplified presentation & detailed engineering views) are exported in **Mermaid (`.mmd`), editable draw.io XML (`.drawio`), vector SVG (`.svg`), and 3840px PNG (`.png`)** under [`docs/diagrams/`](./docs/diagrams/README.md):
+
+| Core Flow | Diagram |
+| --- | --- |
+| Detailed Route & Module Architecture | [01B (`mmd` · `drawio` · `svg` · `png`)](./docs/diagrams/01b-system-architecture-detailed.png) |
+| Craft Passport Trust States & Verification | [03 (`mmd` · `drawio` · `svg` · `png`)](./docs/diagrams/03-craft-passport-verification.png) |
+| QR Verification Sequence | [04 (`mmd` · `drawio` · `svg` · `png`)](./docs/diagrams/04-qr-provenance-sequence.png) |
+| Deterministic Capacity Allocation Engine | [07 (`mmd` · `drawio` · `svg` · `png`)](./docs/diagrams/07-capacity-allocation-algorithm.png) |
+| Distributed Fulfilment & Capacity Locking | [08 (`mmd` · `drawio` · `svg` · `png`)](./docs/diagrams/08-distributed-order-fulfilment.png) |
+| Order State Machine (12 States) | [10 (`mmd` · `drawio` · `svg` · `png`)](./docs/diagrams/10-order-state-machine.png) |
+| Gemini AI Guardrails & Manual Fallback | [11 (`mmd` · `drawio` · `svg` · `png`)](./docs/diagrams/11-gemini-ai-integration.png) |
+| Deployment Architecture (Vercel / PGlite / Pages) | [12 (`mmd` · `drawio` · `svg` · `png`)](./docs/diagrams/12-deployment-architecture.png) |
+| Data Privacy, RBAC & Trust Boundaries | [13 (`mmd` · `drawio` · `svg` · `png`)](./docs/diagrams/13-data-privacy-access-control.png) |
+
+![Deterministic Capacity Allocation Algorithm](./docs/diagrams/07-capacity-allocation-algorithm.png)
 
 ## Technology Stack
 
 - **Frontend:** Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), Tailwind CSS v4, Radix UI primitives, Lucide icons, Motion for React, React Hook Form, Zod, Recharts, self-hosted `@fontsource` Instrument Serif, Manrope, and Noto Sans Devanagari.
-- **Backend & Data:** Next.js Node.js runtime Route Handlers (33 endpoints), Drizzle ORM, Neon serverless PostgreSQL (`@neondatabase/serverless` / `pg` pooled TLS) for connected mode, and explicit embedded local PostgreSQL (`@electric-sql/pglite`) for demonstration mode.
-- **AI:** Official `@google/genai` SDK (server-only, reads `GEMINI_API_KEY` and `GEMINI_MODEL`, Zod-validated JSON output, graceful manual fallback when unconfigured).
+- **Backend & Data:** Next.js Node.js runtime Route Handlers (33 endpoints), Drizzle ORM, Neon serverless PostgreSQL (`pg` pooled TLS default; opt-in `@neondatabase/serverless` HTTP) for connected mode, and explicit embedded local PostgreSQL (`@electric-sql/pglite`) for demonstration mode.
+- **AI:** Official `@google/genai` SDK (server-only, reads `GEMINI_API_KEY` and `GEMINI_MODEL`, Zod-validated JSON output, 15s timeout, graceful manual fallback when unconfigured).
 - **QR & Testing:** `qrcode` (SVG/PNG generation), `jsqr` (client-side camera decoding + manual fallback), Vitest (unit & PGlite concurrency tests), Playwright (E2E against real Chrome).
 
 ## Database Overview
 
-34 normalized PostgreSQL tables defined in [`src/db/schema.ts`](./src/db/schema.ts) and version-controlled in [`drizzle/0000_init_taana_schema.sql`](./drizzle/0000_init_taana_schema.sql). See [`docs/DATABASE.md`](./docs/DATABASE.md) and [`docs/diagrams/02-database-erd.png`](./docs/diagrams/02-database-erd.png).
+34 normalized PostgreSQL tables defined in [`src/db/schema.ts`](./src/db/schema.ts) and version-controlled in [`drizzle/0000_init_taana_schema.sql`](./drizzle/0000_init_taana_schema.sql). See [`docs/DATABASE.md`](./docs/DATABASE.md), the [core ERD (`02`)](./docs/diagrams/02-entity-relationship-diagram.png), and the [full 34-table ERD (`02B`)](./docs/diagrams/02b-entity-relationship-full.png).
+
+![Entity Relationship Diagram — Core Domain](./docs/diagrams/02-entity-relationship-diagram.png)
 
 ## Installation & Setup
 
@@ -125,7 +141,7 @@ npm run typecheck
 npm run test:unit      # Vitest unit + real PostgreSQL concurrency integration tests
 npm run build          # Production Next.js build
 npm run test:e2e       # Playwright E2E against running production server
-npm run diagrams       # Regenerate all 12 Mermaid .mmd/.svg/.png diagrams
+npm run diagrams       # Regenerate all 15 diagrams (.mmd/.drawio/.svg/3840px .png)
 ```
 
 ## Deployment Instructions

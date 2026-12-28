@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 860" width="1640" height="860" font-family="Manrope, DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<defs>
+  <marker id="arr-norm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#64756B"/>
+  </marker>
+  <marker id="arr-pri" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#173F35"/>
+  </marker>
+  <marker id="arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#A44832"/>
+  </marker>
+  <marker id="arr-fut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#7B8980"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1640" height="860" fill="#FAF8F2"/>
+<rect x="1" y="1" width="1638" height="858" fill="none" stroke="#CFD5CE" stroke-width="1"/>
+<rect x="1" y="1" width="1638" height="81" fill="#FAF8F2"/>
+<line x1="36" y1="82" x2="1604" y2="82" stroke="#173F35" stroke-width="1.5"/>
+<g transform="translate(36,24)" stroke="#173F35" fill="none" stroke-width="1.4">
+    <rect x="0" y="0" width="22" height="22"/>
+    <line x1="7" y1="3" x2="7" y2="19"/>
+    <line x1="15" y1="3" x2="15" y2="19" stroke="#A44832"/>
+    <line x1="3" y1="8" x2="19" y2="8"/>
+    <line x1="3" y1="14" x2="19" y2="14"/>
+  </g>
+<text x="70" y="34" font-size="11" font-weight="700" letter-spacing="1.8" fill="#173F35">TAANA · DIAGRAM 11</text>
+<text x="70" y="59" font-size="23" font-weight="700" letter-spacing="-0.4" fill="#1C2924">Gemini AI Integration &amp; Guardrail Architecture</text>
+<text x="1604" y="35" font-size="11.5" font-weight="500" text-anchor="end" fill="#52635B">Server-only @google/genai wrapper with Zod validation, 15s timeout &amp; zero arithmetic authority</text>
+<text x="1604" y="55" font-size="10.5" text-anchor="end" fill="#64756B">Hack Uttar Pradesh 2026 · Team QUAD · Source-verified architecture</text>
+<g>
+<rect x="36" y="110" width="356" height="636" rx="3" fill="#F3F1EA" stroke="#C7CFC8" stroke-width="1.1"/>
+<rect x="36" y="110" width="356" height="28" rx="3" fill="#E8E6DC"/>
+<rect x="36" y="134" width="356" height="4" fill="#E8E6DC"/>
+<line x1="36" y1="138" x2="392" y2="138" stroke="#C7CFC8" stroke-width="0.9"/>
+<text x="48" y="128" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#1C2924">4 SERVER-ONLY API ROUTES</text>
+</g>
+<g>
+<rect x="422" y="110" width="500" height="636" rx="3" fill="#EDF3EE" stroke="#AEC0B3" stroke-width="1.2"/>
+<rect x="422" y="110" width="500" height="28" rx="3" fill="#DDE8DF"/>
+<rect x="422" y="134" width="500" height="4" fill="#DDE8DF"/>
+<line x1="422" y1="138" x2="922" y2="138" stroke="#AEC0B3" stroke-width="0.9"/>
+<text x="434" y="128" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#173F35">SRC/LIB/GEMINI.TS — STRICT GUARDRAIL PIPELINE</text>
+</g>
+<g>
+<rect x="952" y="110" width="292" height="310" rx="3" fill="#FBF4F1" stroke="#A44832" stroke-width="1.25"/>
+<rect x="952" y="110" width="292" height="28" rx="3" fill="#FAF0EC"/>
+<rect x="952" y="134" width="292" height="4" fill="#FAF0EC"/>
+<line x1="952" y1="138" x2="1244" y2="138" stroke="#A44832" stroke-width="0.9"/>
+<text x="964" y="128" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#A44832">EXTERNAL LLM (OPTIONAL)</text>
+</g>
+<g>
+<rect x="952" y="446" width="292" height="300" rx="3" fill="#F5F3EC" stroke="#7B8980" stroke-width="1.3" stroke-dasharray="6 4"/>
+<rect x="952" y="446" width="292" height="28" rx="3" fill="#E9E6DD"/>
+<rect x="952" y="470" width="292" height="4" fill="#E9E6DD"/>
+<line x1="952" y1="474" x2="1244" y2="474" stroke="#7B8980" stroke-width="0.9" stroke-dasharray="6 4"/>
+<text x="964" y="464" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#4A5952">NO-LLM AUTHORITY BOUNDARY</text>
+</g>
+<g>
+<rect x="1274" y="110" width="330" height="636" rx="3" fill="#F3F1EA" stroke="#C7CFC8" stroke-width="1.1"/>
+<rect x="1274" y="110" width="330" height="28" rx="3" fill="#E8E6DC"/>
+<rect x="1274" y="134" width="330" height="4" fill="#E8E6DC"/>
+<line x1="1274" y1="138" x2="1604" y2="138" stroke="#C7CFC8" stroke-width="0.9"/>
+<text x="1286" y="128" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#1C2924">EXPLICIT API RESPONSES &amp; FALLBACKS</text>
+</g>
+<polyline points="370,216 454,216" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="370,352 412,352 412,216 454,216" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="370,488 412,488 412,216" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="370,624 412,624 412,216" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="560,242 560,274" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="666,319 702,319" fill="none" stroke="#A44832" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-acc)"/>
+<polyline points="560,364 560,400" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="890,448 932,448 932,248 982,248" fill="none" stroke="#A44832" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="5 3.5" marker-end="url(#arr-acc)"/>
+<polyline points="1098,304 1098,332" fill="none" stroke="#A44832" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="5 3.5" marker-end="url(#arr-acc)"/>
+<polyline points="982,364 938,364 938,566 1304,566" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="5 3.5" marker-end="url(#arr-norm)"/>
+<polyline points="672,496 672,526" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="672,610 672,640" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="890,568 918,568 918,234 1304,234" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="796,364 796,384 1304,384" fill="none" stroke="#A44832" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="5 3.5" marker-end="url(#arr-acc)"/>
+<rect x="58" y="162" width="312" height="108" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="214" y="198.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">POST /api/ai/listing-assistant</text>
+<text x="214" y="217.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Hindi/EN note → structured draft</text>
+<text x="214" y="230.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Never invents GI, purity, awards</text>
+<text x="214" y="243.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Lists missingInformation[]</text>
+<circle cx="68" cy="172" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="68" y="175.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">A</text>
+<rect x="58" y="298" width="312" height="108" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="214" y="334.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">POST /api/ai/wholesale-interpret</text>
+<text x="214" y="353.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Free-text buyer brief → JSON</text>
+<text x="214" y="366.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Missing fields kept null</text>
+<text x="214" y="379.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Never promises dates or prices</text>
+<circle cx="68" cy="308" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="68" y="311.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">B</text>
+<rect x="58" y="434" width="312" height="108" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="214" y="470.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">POST /api/ai/translate</text>
+<text x="214" y="489.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Buyer ↔ artisan EN / हिन्दी</text>
+<text x="214" y="502.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Preserves numbers, dates &amp; qty</text>
+<text x="214" y="515.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">verbatim</text>
+<circle cx="68" cy="444" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="68" y="447.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">C</text>
+<rect x="58" y="570" width="312" height="108" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="214" y="606.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">POST /api/ai/allocation-explain</text>
+<text x="214" y="625.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">Explains engine JSON in EN / HI</text>
+<text x="214" y="638.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">Zero new arithmetic permitted</text>
+<text x="214" y="651.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">Copies values verbatim</text>
+<circle cx="68" cy="580" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="68" y="583.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">D</text>
+<rect x="454" y="162" width="436" height="80" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="672" y="191" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">getGeminiConfig() Env Gate</text>
+<text x="672" y="210" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">Reads GEMINI_API_KEY + GEMINI_MODEL (server-only)</text>
+<text x="672" y="223" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">No hardcoded model IDs · never NEXT_PUBLIC_</text>
+<circle cx="464" cy="172" r="9.5" fill="#A44832" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="464" y="175.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">1</text>
+<polygon points="560,274 666,319 560,364 454,319" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="560" y="316" font-size="11" font-weight="700" text-anchor="middle" fill="#1C2924">Both env vars</text>
+<text x="560" y="330" font-size="11" font-weight="700" text-anchor="middle" fill="#1C2924">configured?</text>
+<rect x="702" y="274" width="188" height="90" rx="3" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="796" y="308" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Return unavailable</text>
+<text x="796" y="327" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">Explicit reason string</text>
+<text x="796" y="340" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">No silent mock data</text>
+<rect x="454" y="400" width="436" height="96" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="672" y="430.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">callGeminiStructured()</text>
+<text x="672" y="449.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">new GoogleGenAI({ apiKey }) · temperature 0.2</text>
+<text x="672" y="462.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">responseMimeType: &#39;application/json&#39;</text>
+<text x="672" y="475.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">AbortController 15-second timeout</text>
+<circle cx="464" cy="410" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="464" y="413.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">2</text>
+<rect x="454" y="526" width="436" height="84" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="672" y="557" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">extractJsonText() + Zod safeParse()</text>
+<text x="672" y="576" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">Strips markdown code fences if present</text>
+<text x="672" y="589" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">ListingDraft | Wholesale | Translation | Explanation</text>
+<circle cx="464" cy="536" r="9.5" fill="#A44832" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="464" y="539.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">3</text>
+<rect x="454" y="640" width="436" height="74" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="672" y="672.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Human Review Before Any DB Write</text>
+<text x="672" y="691.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Artisan approves draft · Buyer confirms brief fields</text>
+<circle cx="464" cy="650" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="464" y="653.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">4</text>
+<rect x="982" y="192" width="232" height="112" rx="3" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="1098" y="230.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Google Gemini API</text>
+<text x="1098" y="249.5" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">@google/genai SDK</text>
+<text x="1098" y="262.5" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">HTTPS generateContent()</text>
+<text x="1098" y="275.5" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">Model set by GEMINI_MODEL</text>
+<rect x="982" y="332" width="232" height="64" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="1098" y="359.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Timeout / 429 / Bad JSON</text>
+<text x="1098" y="378.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Caught → explicit status:&#39;error&#39;</text>
+<rect x="982" y="498" width="232" height="66" rx="3" fill="#F4F2EC" stroke="#7B8980" stroke-width="1.25" stroke-dasharray="6 4"/>
+<text x="1098" y="535" font-size="12" font-weight="700" text-anchor="middle" fill="#3B4943">NEVER computes capacity</text>
+<rect x="982" y="578" width="232" height="66" rx="3" fill="#F4F2EC" stroke="#7B8980" stroke-width="1.25" stroke-dasharray="6 4"/>
+<text x="1098" y="615" font-size="12" font-weight="700" text-anchor="middle" fill="#3B4943">NEVER sets prices or dates</text>
+<rect x="982" y="658" width="232" height="66" rx="3" fill="#F4F2EC" stroke="#7B8980" stroke-width="1.25" stroke-dasharray="6 4"/>
+<text x="1098" y="695" font-size="12" font-weight="700" text-anchor="middle" fill="#3B4943">NEVER issues passports</text>
+<rect x="1304" y="178" width="270" height="112" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="1439" y="216.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">status: &#39;ok&#39;</text>
+<text x="1439" y="235.5" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">{ data: T, model: GEMINI_MODEL }</text>
+<text x="1439" y="248.5" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">Pre-fills form for human edit</text>
+<text x="1439" y="261.5" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">Never writes directly to DB</text>
+<rect x="1304" y="344" width="270" height="112" rx="3" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="1439" y="382.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">status: &#39;unavailable&#39;</text>
+<text x="1439" y="401.5" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">Missing key or model env var</text>
+<text x="1439" y="414.5" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">UI shows manual Hindi/EN</text>
+<text x="1439" y="427.5" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">workflow immediately</text>
+<rect x="1304" y="510" width="270" height="112" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="1439" y="548.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">status: &#39;error&#39;</text>
+<text x="1439" y="567.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Timeout (15s), API failure,</text>
+<text x="1439" y="580.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">or Zod schema mismatch.</text>
+<text x="1439" y="593.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">Graceful manual fallback</text>
+<rect x="671" y="310" width="26" height="18" rx="2" fill="#FAF8F2" stroke="none"/>
+<text x="684" y="322" font-size="9.8" font-weight="600" text-anchor="middle" fill="#A44832">No</text>
+<rect x="545.375" y="373" width="29.25" height="18" rx="2" fill="#FAF8F2" stroke="none"/>
+<text x="560" y="385" font-size="9.8" font-weight="600" text-anchor="middle" fill="#173F35">Yes</text>
+<rect x="911.625" y="339" width="40.75" height="18" rx="2" fill="#FAF8F2" stroke="none"/>
+<text x="932" y="351" font-size="9.8" font-weight="600" text-anchor="middle" fill="#A44832">HTTPS</text>
+<rect x="886.125" y="392" width="63.75" height="18" rx="2" fill="#FAF8F2" stroke="none"/>
+<text x="918" y="404" font-size="9.8" font-weight="600" text-anchor="middle" fill="#173F35">Valid Zod</text>
+<line x1="36" y1="790" x2="1604" y2="790" stroke="#CFD5CE" stroke-width="1"/>
+<text x="36" y="815.5" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#64756B">LEGEND</text>
+<rect x="100" y="806" width="18" height="12" rx="1.5" fill="#173F35" stroke="#173F35" stroke-width="1.2"/>
+<text x="124" y="815.5" font-size="10.2" fill="#1C2924">Validated server path</text>
+<rect x="271.8" y="806" width="18" height="12" rx="1.5" fill="#FAF0EC" stroke="#A44832" stroke-width="1.2"/>
+<text x="295.8" y="815.5" font-size="10.2" fill="#1C2924">Optional / unconfigured gate</text>
+<rect x="484.20000000000005" y="806" width="18" height="12" rx="1.5" fill="#F4F2EC" stroke="#7B8980" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="508.20000000000005" y="815.5" font-size="10.2" fill="#1C2924">Strictly forbidden AI authority</text>
+<text x="36" y="848" font-size="9.8" fill="#64756B">All 4 schemas verified in src/lib/gemini.ts. Live Gemini API calls require GEMINI_API_KEY and GEMINI_MODEL on the server.</text>
+</svg>

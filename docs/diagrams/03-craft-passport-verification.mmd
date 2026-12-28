@@ -1,0 +1,12 @@
+flowchart TB
+  Start["1. QR Scan or Manual Entry"] --> Parse["2. extractPublicId()"]
+  Parse --> Fetch["3. getPublicPassport() (public fields only)"]
+  Fetch --> Found{"Record found?"}
+  Found -- No --> Unk["UNKNOWN (log scan + report form)"]
+  Found -- Yes --> Chain["4. verifyEventChain() (SHA-256 + HMAC)"]
+  Chain --> Log["5. Insert qr_scan_events"]
+  Chain --> Rev["REVOKED (is_revoked=true)"]
+  Chain --> Und["UNDER_REVIEW"]
+  Chain --> Self["SELF_DECLARED"]
+  Chain --> Coop["COOPERATIVE_REVIEWED"]
+  Chain --> Ind["INDEPENDENTLY_VERIFIED (demo)"]

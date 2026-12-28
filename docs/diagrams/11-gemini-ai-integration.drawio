@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA Diagram Generator" version="24.0.0" type="device">
+  <diagram id="11-gemini-ai-integration" name="11 - Gemini AI Integration &amp; Guardrail Architecture">
+    <mxGraphModel dx="1640" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="860" background="#FAF8F2" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c2" value="TAANA · 11 — Gemini AI Integration &amp; Guardrail Architecture" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Helvetica;fontColor=#1C2924;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="36" y="18" width="1568" height="42" as="geometry"/></mxCell>
+        <mxCell id="c3" value="4 Server-Only API Routes" style="swimlane;horizontal=1;startSize=28;fillColor=#F3F1EA;swimlaneFillColor=#F3F1EA;strokeColor=#C7CFC8;fontColor=#1C2924;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="36" y="110" width="356" height="636" as="geometry"/></mxCell>
+        <mxCell id="c4" value="src/lib/gemini.ts — Strict Guardrail Pipeline" style="swimlane;horizontal=1;startSize=28;fillColor=#EDF3EE;swimlaneFillColor=#EDF3EE;strokeColor=#AEC0B3;fontColor=#173F35;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="422" y="110" width="500" height="636" as="geometry"/></mxCell>
+        <mxCell id="c5" value="External LLM (Optional)" style="swimlane;horizontal=1;startSize=28;fillColor=#FBF4F1;swimlaneFillColor=#FBF4F1;strokeColor=#A44832;fontColor=#A44832;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="952" y="110" width="292" height="310" as="geometry"/></mxCell>
+        <mxCell id="c6" value="No-LLM Authority Boundary" style="swimlane;horizontal=1;startSize=28;fillColor=#F5F3EC;swimlaneFillColor=#F5F3EC;strokeColor=#7B8980;fontColor=#4A5952;fontStyle=1;fontSize=10;dashed=1;dashPattern=6 4;rounded=0;" vertex="1" parent="1"><mxGeometry x="952" y="446" width="292" height="300" as="geometry"/></mxCell>
+        <mxCell id="c7" value="Explicit API Responses &amp; Fallbacks" style="swimlane;horizontal=1;startSize=28;fillColor=#F3F1EA;swimlaneFillColor=#F3F1EA;strokeColor=#C7CFC8;fontColor=#1C2924;fontStyle=1;fontSize=10;rounded=0;" vertex="1" parent="1"><mxGeometry x="1274" y="110" width="330" height="636" as="geometry"/></mxCell>
+        <mxCell id="c8" value="[A] POST /api/ai/listing-assistant
+Hindi/EN note → structured draft
+Never invents GI, purity, awards
+Lists missingInformation[]" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="58" y="162" width="312" height="108" as="geometry"/></mxCell>
+        <mxCell id="c9" value="[B] POST /api/ai/wholesale-interpret
+Free-text buyer brief → JSON
+Missing fields kept null
+Never promises dates or prices" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="58" y="298" width="312" height="108" as="geometry"/></mxCell>
+        <mxCell id="c10" value="[C] POST /api/ai/translate
+Buyer ↔ artisan EN / हिन्दी
+Preserves numbers, dates &amp; qty
+verbatim" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="58" y="434" width="312" height="108" as="geometry"/></mxCell>
+        <mxCell id="c11" value="[D] POST /api/ai/allocation-explain
+Explains engine JSON in EN / HI
+Zero new arithmetic permitted
+Copies values verbatim" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="58" y="570" width="312" height="108" as="geometry"/></mxCell>
+        <mxCell id="c12" value="[1] getGeminiConfig() Env Gate
+Reads GEMINI_API_KEY + GEMINI_MODEL (server-only)
+No hardcoded model IDs · never NEXT_PUBLIC_" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="454" y="162" width="436" height="80" as="geometry"/></mxCell>
+        <mxCell id="c13" value="Both env vars
+configured?" style="rhombus;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="454" y="274" width="212" height="90" as="geometry"/></mxCell>
+        <mxCell id="c14" value="Return unavailable
+Explicit reason string
+No silent mock data" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="702" y="274" width="188" height="90" as="geometry"/></mxCell>
+        <mxCell id="c15" value="[2] callGeminiStructured()
+new GoogleGenAI({ apiKey }) · temperature 0.2
+responseMimeType: &#39;application/json&#39;
+AbortController 15-second timeout" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="454" y="400" width="436" height="96" as="geometry"/></mxCell>
+        <mxCell id="c16" value="[3] extractJsonText() + Zod safeParse()
+Strips markdown code fences if present
+ListingDraft | Wholesale | Translation | Explanation" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="454" y="526" width="436" height="84" as="geometry"/></mxCell>
+        <mxCell id="c17" value="[4] Human Review Before Any DB Write
+Artisan approves draft · Buyer confirms brief fields" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="454" y="640" width="436" height="74" as="geometry"/></mxCell>
+        <mxCell id="c18" value="Google Gemini API
+@google/genai SDK
+HTTPS generateContent()
+Model set by GEMINI_MODEL" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="982" y="192" width="232" height="112" as="geometry"/></mxCell>
+        <mxCell id="c19" value="Timeout / 429 / Bad JSON
+Caught → explicit status:&#39;error&#39;" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="982" y="332" width="232" height="64" as="geometry"/></mxCell>
+        <mxCell id="c20" value="NEVER computes capacity" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F4F2EC;strokeColor=#7B8980;fontColor=#3B4943;fontSize=11;dashed=1;dashPattern=6 4;" vertex="1" parent="1"><mxGeometry x="982" y="498" width="232" height="66" as="geometry"/></mxCell>
+        <mxCell id="c21" value="NEVER sets prices or dates" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F4F2EC;strokeColor=#7B8980;fontColor=#3B4943;fontSize=11;dashed=1;dashPattern=6 4;" vertex="1" parent="1"><mxGeometry x="982" y="578" width="232" height="66" as="geometry"/></mxCell>
+        <mxCell id="c22" value="NEVER issues passports" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F4F2EC;strokeColor=#7B8980;fontColor=#3B4943;fontSize=11;dashed=1;dashPattern=6 4;" vertex="1" parent="1"><mxGeometry x="982" y="658" width="232" height="66" as="geometry"/></mxCell>
+        <mxCell id="c23" value="status: &#39;ok&#39;
+{ data: T, model: GEMINI_MODEL }
+Pre-fills form for human edit
+Never writes directly to DB" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#173F35;strokeColor=#173F35;fontColor=#FAF8F2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1304" y="178" width="270" height="112" as="geometry"/></mxCell>
+        <mxCell id="c24" value="status: &#39;unavailable&#39;
+Missing key or model env var
+UI shows manual Hindi/EN
+workflow immediately" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FAF0EC;strokeColor=#A44832;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1304" y="344" width="270" height="112" as="geometry"/></mxCell>
+        <mxCell id="c25" value="status: &#39;error&#39;
+Timeout (15s), API failure,
+or Zod schema mismatch.
+Graceful manual fallback" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#64756B;fontColor=#1C2924;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1304" y="510" width="270" height="112" as="geometry"/></mxCell>
+        <mxCell id="c26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64756B;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="370" y="216" as="sourcePoint"/><mxPoint x="454" y="216" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64756B;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="370" y="352" as="sourcePoint"/><mxPoint x="454" y="216" as="targetPoint"/><Array as="points"><mxPoint x="412" y="352"/><mxPoint x="412" y="216"/></Array></mxGeometry></mxCell>
+        <mxCell id="c28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64756B;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="370" y="488" as="sourcePoint"/><mxPoint x="412" y="216" as="targetPoint"/><Array as="points"><mxPoint x="412" y="488"/></Array></mxGeometry></mxCell>
+        <mxCell id="c29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64756B;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="370" y="624" as="sourcePoint"/><mxPoint x="412" y="216" as="targetPoint"/><Array as="points"><mxPoint x="412" y="624"/></Array></mxGeometry></mxCell>
+        <mxCell id="c30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="560" y="242" as="sourcePoint"/><mxPoint x="560" y="274" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c31" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="666" y="319" as="sourcePoint"/><mxPoint x="702" y="319" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c32" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="560" y="364" as="sourcePoint"/><mxPoint x="560" y="400" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c33" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="890" y="448" as="sourcePoint"/><mxPoint x="982" y="248" as="targetPoint"/><Array as="points"><mxPoint x="932" y="448"/><mxPoint x="932" y="248"/></Array></mxGeometry></mxCell>
+        <mxCell id="c34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1098" y="304" as="sourcePoint"/><mxPoint x="1098" y="332" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64756B;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="982" y="364" as="sourcePoint"/><mxPoint x="1304" y="566" as="targetPoint"/><Array as="points"><mxPoint x="938" y="364"/><mxPoint x="938" y="566"/></Array></mxGeometry></mxCell>
+        <mxCell id="c36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="672" y="496" as="sourcePoint"/><mxPoint x="672" y="526" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="672" y="610" as="sourcePoint"/><mxPoint x="672" y="640" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="c38" value="Valid Zod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#173F35;strokeWidth=1.4;dashed=0;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="890" y="568" as="sourcePoint"/><mxPoint x="1304" y="234" as="targetPoint"/><Array as="points"><mxPoint x="918" y="568"/><mxPoint x="918" y="234"/></Array></mxGeometry></mxCell>
+        <mxCell id="c39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#A44832;strokeWidth=1.4;dashed=1;endArrow=classic;startArrow=none;fontColor=#1C2924;fontSize=9;labelBackgroundColor=#FAF8F2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="796" y="364" as="sourcePoint"/><mxPoint x="1304" y="384" as="targetPoint"/><Array as="points"><mxPoint x="796" y="384"/></Array></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

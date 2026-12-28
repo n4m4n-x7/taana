@@ -1,0 +1,15 @@
+flowchart TB
+  In["1. Wholesale Request Input"] --> Filt["2. Filter craft, district, material"]
+  Filt --> QB["3. Filter quality tier & max budget"]
+  QB --> Buf["4. lastProdDay = deadline - buffer"]
+  Buf --> Wk["5. Iterate ISO weeks (Mon-Sat only)"]
+  Wk --> Net["6. net = max(0, total - committed); prorate <6d"]
+  Net --> HasCap{"totalAvailable > 0?"}
+  HasCap -- No --> Excl["Append excludedWorkshops reason"]
+  HasCap -- Yes --> Sort["7. Sort price ASC, avail DESC, name ASC"]
+  Sort --> Fill["8. Greedy weekly slice allocation"]
+  Fill --> Rem{"remaining == 0?"}
+  Rem -- Yes --> Ok["9. Feasible plan + paise totals"]
+  Rem -- No --> Short["10. Shortfall + earliestFeasibleDate"]
+  Ok & Short --> Coop["11. Co-op manual override -> persist"]
+  Coop -. read-only .-> AI["Optional Gemini explanation"]

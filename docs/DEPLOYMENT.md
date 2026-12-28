@@ -1,6 +1,6 @@
 # Deployment Guide
 
-![Deployment Architecture](./diagrams/10-deployment-architecture.png)
+![Deployment Architecture](./diagrams/12-deployment-architecture.png)
 
 ## Vercel + Neon PostgreSQL (Proposed Production Path)
 

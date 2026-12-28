@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph Auth["1. Auth Layer"]
+    L["Login / Register (bcryptjs)"] --> JWT["HS256 JWT Cookie (jose, HttpOnly)"]
+    Demo["/demo Switcher (excludes ADMIN)"] --> JWT
+    JWT --> Sess["getSessionUser() + workshopIds"]
+  end
+  subgraph RBAC["2. Role & Ownership Guards"]
+    Pub["PUBLIC: catalogue, /verify"]
+    Buy["BUYER: own orders & bag"]
+    Art["ARTISAN: own workshop only"]
+    Coop["COOP: allocation & COOP_REVIEWED"]
+    Rev["REVIEWER: verify & revoke"]
+    Adm["ADMIN: full (never via /demo)"]
+  end
+  subgraph Data["3. Data Segregation"]
+    Allow["Public Allow-List (queries.ts)"]
+    Strip["Stripped PII (phone, address, KYC, hashes)"]
+    Audit["audit_logs + qr_scan_events"]
+  end
+  Sess --> RBAC
+  Pub --> Allow
+  RBAC --> Audit
+  Allow -. excludes .-> Strip

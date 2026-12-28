@@ -1,0 +1,46 @@
+flowchart LR
+  subgraph Pages["42 App Router Pages"]
+    Pub["Public (13)"]
+    Buy["Buyer (7)"]
+    Art["Artisan (11)"]
+    Coop["Cooperative (5)"]
+    Adm["Admin/Reviewer (5)"]
+  end
+  subgraph API["33 REST Handlers (/api/**)"]
+    AuthAPI["Auth/Locale/Health (7)"]
+    CatAPI["Products/Cart/Wishlist/Checkout (5)"]
+    OrdAPI["Orders & Wholesale (6)"]
+    PassAPI["Passports & Verification (7)"]
+    ArtAPI["Artisan Products/Capacity/Upload (4)"]
+    AiAPI["Gemini AI Endpoints (4)"]
+  end
+  subgraph Lib["src/lib & src/server"]
+    Auth["auth.ts + config.ts"]
+    Queries["queries.ts"]
+    Cap["capacity-engine.ts"]
+    FSM["order-lifecycle.ts + money.ts"]
+    Prov["provenance.ts + qr.ts"]
+    Gem["gemini.ts"]
+    Store["storage.ts"]
+  end
+  subgraph DB["Persistence"]
+    Neon[("Neon PostgreSQL (pg Pool)")]
+    PGlite[("PGlite Local Demo")]
+    Blob["Vercel Blob / public/uploads"]
+    GeminiAPI["Google Gemini API"]
+  end
+  Pub --> CatAPI & PassAPI & AuthAPI
+  Buy --> OrdAPI & CatAPI
+  Art --> ArtAPI & AiAPI & OrdAPI
+  Coop --> OrdAPI & PassAPI
+  Adm --> PassAPI & OrdAPI
+  AuthAPI --> Auth
+  CatAPI --> Queries & FSM
+  OrdAPI --> Cap & FSM
+  PassAPI --> Prov & Queries
+  ArtAPI --> Store
+  AiAPI --> Gem
+  Queries & Cap & FSM & Prov --> Neon
+  Queries -. demo .-> PGlite
+  Store --> Blob
+  Gem -. optional .-> GeminiAPI

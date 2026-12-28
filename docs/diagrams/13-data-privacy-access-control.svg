@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 920" width="1680" height="920" font-family="Manrope, DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<defs>
+  <marker id="arr-norm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#64756B"/>
+  </marker>
+  <marker id="arr-pri" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#173F35"/>
+  </marker>
+  <marker id="arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#A44832"/>
+  </marker>
+  <marker id="arr-fut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#7B8980"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1680" height="920" fill="#FAF8F2"/>
+<rect x="1" y="1" width="1678" height="918" fill="none" stroke="#CFD5CE" stroke-width="1"/>
+<rect x="1" y="1" width="1678" height="81" fill="#FAF8F2"/>
+<line x1="36" y1="82" x2="1644" y2="82" stroke="#173F35" stroke-width="1.5"/>
+<g transform="translate(36,24)" stroke="#173F35" fill="none" stroke-width="1.4">
+    <rect x="0" y="0" width="22" height="22"/>
+    <line x1="7" y1="3" x2="7" y2="19"/>
+    <line x1="15" y1="3" x2="15" y2="19" stroke="#A44832"/>
+    <line x1="3" y1="8" x2="19" y2="8"/>
+    <line x1="3" y1="14" x2="19" y2="14"/>
+  </g>
+<text x="70" y="34" font-size="11" font-weight="700" letter-spacing="1.8" fill="#173F35">TAANA · DIAGRAM 13</text>
+<text x="70" y="59" font-size="23" font-weight="700" letter-spacing="-0.4" fill="#1C2924">Data Privacy, Trust Boundaries &amp; Access Control</text>
+<text x="1644" y="35" font-size="11.5" font-weight="500" text-anchor="end" fill="#52635B">RBAC isolation, /demo non-ADMIN restriction, public vs private artisan fields &amp; security headers</text>
+<text x="1644" y="55" font-size="10.5" text-anchor="end" fill="#64756B">Hack Uttar Pradesh 2026 · Team QUAD · Source-verified architecture</text>
+<g>
+<rect x="36" y="108" width="320" height="688" rx="3" fill="#F3F1EA" stroke="#C7CFC8" stroke-width="1.1"/>
+<rect x="36" y="108" width="320" height="28" rx="3" fill="#E8E6DC"/>
+<rect x="36" y="132" width="320" height="4" fill="#E8E6DC"/>
+<line x1="36" y1="136" x2="356" y2="136" stroke="#C7CFC8" stroke-width="0.9"/>
+<text x="48" y="126" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#1C2924">1. AUTHENTICATION &amp; SESSION LAYER</text>
+</g>
+<g>
+<rect x="386" y="108" width="616" height="688" rx="3" fill="#EDF3EE" stroke="#AEC0B3" stroke-width="1.2"/>
+<rect x="386" y="108" width="616" height="28" rx="3" fill="#DDE8DF"/>
+<rect x="386" y="132" width="616" height="4" fill="#DDE8DF"/>
+<line x1="386" y1="136" x2="1002" y2="136" stroke="#AEC0B3" stroke-width="0.9"/>
+<text x="398" y="126" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#173F35">2. SERVER-SIDE RBAC &amp; OWNERSHIP MATRIX</text>
+</g>
+<g>
+<rect x="1032" y="108" width="612" height="374" rx="3" fill="#FBF4F1" stroke="#A44832" stroke-width="1.25"/>
+<rect x="1032" y="108" width="612" height="28" rx="3" fill="#FAF0EC"/>
+<rect x="1032" y="132" width="612" height="4" fill="#FAF0EC"/>
+<line x1="1032" y1="136" x2="1644" y2="136" stroke="#A44832" stroke-width="0.9"/>
+<text x="1044" y="126" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#A44832">3. PUBLIC VS PRIVATE DATA SEGREGATION</text>
+</g>
+<g>
+<rect x="1032" y="506" width="612" height="290" rx="3" fill="#F3F1EA" stroke="#C7CFC8" stroke-width="1.1"/>
+<rect x="1032" y="506" width="612" height="28" rx="3" fill="#E8E6DC"/>
+<rect x="1032" y="530" width="612" height="4" fill="#E8E6DC"/>
+<line x1="1032" y1="534" x2="1644" y2="534" stroke="#C7CFC8" stroke-width="0.9"/>
+<text x="1044" y="524" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#1C2924">4. INTEGRITY, HEADERS &amp; AUDIT CONTROLS</text>
+</g>
+<polyline points="196,246 196,400" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="332,323 358,323 358,449 332,449" fill="none" stroke="#A44832" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-acc)"/>
+<polyline points="196,498 196,526" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="332,574 386,574" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="974,200 1060,200" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="974,524 1014,524 1014,671 1060,671" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="974,632 1014,632 1014,671" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter"/>
+<rect x="60" y="160" width="272" height="86" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="196" y="192" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Credentials Login / Register</text>
+<text x="196" y="211" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">bcryptjs password hash (cost 10)</text>
+<text x="196" y="224" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">POST /api/auth/{login,register}</text>
+<circle cx="70" cy="170" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="70" y="173.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">1</text>
+<rect x="60" y="274" width="272" height="98" rx="3" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="196" y="305.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">/demo Isolated Role Switcher</text>
+<text x="196" y="324.5" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">Maps ONLY to is_demo_account=true</text>
+<text x="196" y="337.5" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">buyer, artisan, cooperative, reviewer</text>
+<text x="196" y="350.5" font-size="10" font-weight="400" text-anchor="middle" fill="#7A3525">STRICTLY EXCLUDES ADMIN</text>
+<circle cx="70" cy="284" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="70" y="287.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">2</text>
+<rect x="60" y="400" width="272" height="98" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="196" y="431.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">HS256 JWT Session Cookie</text>
+<text x="196" y="450.5" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">jose SignJWT / jwtVerify (7d TTL)</text>
+<text x="196" y="463.5" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">HttpOnly · SameSite=Lax · Secure*</text>
+<text x="196" y="476.5" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">(*production HTTPS only)</text>
+<circle cx="70" cy="410" r="9.5" fill="#A44832" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="70" y="413.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">3</text>
+<rect x="60" y="526" width="272" height="96" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="196" y="556.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">getSessionUser() Resolution</text>
+<text x="196" y="575.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">Reads users + workshop_members</text>
+<text x="196" y="588.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">+ artisans.id on every protected</text>
+<text x="196" y="601.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">SSR page &amp; API route handler</text>
+<circle cx="70" cy="536" r="9.5" fill="#173F35" stroke="#FAF8F2" stroke-width="1.2"/>
+<text x="70" y="539.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FAF8F2">4</text>
+<rect x="60" y="650" width="272" height="118" fill="#F3F1EA" stroke="#CFD5CE" stroke-width="0.9"/>
+<rect x="60" y="650" width="3.5" height="118" fill="#173F35"/>
+<text x="73" y="668" font-size="11" font-weight="700" fill="#1C2924">No Middleware File</text>
+<text x="73" y="683" font-size="10.2" font-weight="400" fill="#1C2924">Authorization is enforced inside</text>
+<text x="73" y="698" font-size="10.2" font-weight="400" fill="#1C2924">each API handler &amp; Server</text>
+<text x="73" y="713" font-size="10.2" font-weight="400" fill="#1C2924">Component via hasRole() and</text>
+<text x="73" y="728" font-size="10.2" font-weight="400" fill="#1C2924">canManageWorkshop().</text>
+<rect x="414" y="162" width="560" height="78" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="428" y="190" font-size="12" font-weight="700" text-anchor="start" fill="#1C2924">PUBLIC (Unauthenticated)</text>
+<text x="428" y="209" font-size="10" font-weight="400" text-anchor="start" fill="#52635B">ALLOWED: Browse catalogue, districts, public passports, /verify, flag tag</text>
+<text x="428" y="222" font-size="10" font-weight="400" text-anchor="start" fill="#52635B">BLOCKED: All workspace APIs, orders, products CRUD, uploads, AI routes*</text>
+<rect x="414" y="262" width="560" height="84" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="428" y="293" font-size="12" font-weight="700" text-anchor="start" fill="#1C2924">BUYER</text>
+<text x="428" y="312" font-size="10" font-weight="400" text-anchor="start" fill="#52635B">ALLOWED: Cart, wishlist, simulated checkout, own orders &amp; wholesale briefs</text>
+<text x="428" y="325" font-size="10" font-weight="400" text-anchor="start" fill="#52635B">BLOCKED: Other buyers&#39; orders, cancel after ACCEPTED, workshop writes</text>
+<rect x="414" y="368" width="560" height="92" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="428" y="403" font-size="12" font-weight="700" text-anchor="start" fill="#1C2924">ARTISAN</text>
+<text x="428" y="422" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">ALLOWED: Own workshop products, capacity, uploads, accept/counter allocations</text>
+<text x="428" y="435" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">BLOCKED: Other workshops&#39; products/orders (HTTP 403 — tested in E2E)</text>
+<rect x="414" y="482" width="560" height="86" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="428" y="514" font-size="12" font-weight="700" text-anchor="start" fill="#1C2924">COOPERATIVE</text>
+<text x="428" y="533" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">ALLOWED: Allocation desk, multi-workshop visibility, review up to COOP_REVIEWED</text>
+<text x="428" y="546" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">ALLOWED: Revoke passports, manage transitions across cooperative orders</text>
+<rect x="414" y="590" width="560" height="86" rx="3" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="428" y="622" font-size="12" font-weight="700" text-anchor="start" fill="#1C2924">REVIEWER</text>
+<text x="428" y="641" font-size="10" font-weight="400" text-anchor="start" fill="#7A3525">ALLOWED: Evidence review, INDEPENDENTLY_VERIFIED upgrades, revocations</text>
+<text x="428" y="654" font-size="10" font-weight="400" text-anchor="start" fill="#7A3525">BLOCKED: Wholesale allocation publishing &amp; artisan product edits</text>
+<rect x="414" y="698" width="560" height="72" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="428" y="729.5" font-size="12" font-weight="700" text-anchor="start" fill="#FAF8F2">ADMIN (Excluded from /demo)</text>
+<text x="428" y="748.5" font-size="10" font-weight="400" text-anchor="start" fill="#D8E5DC">Full platform governance &amp; audit access; requires seeded/real credentials</text>
+<rect x="1060" y="162" width="266" height="196" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="1074" y="216.5" font-size="12" font-weight="700" text-anchor="start" fill="#1C2924">EXPOSED on /passport &amp; /verify</text>
+<text x="1074" y="235.5" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">• public_id (LKO-CHK-...)</text>
+<text x="1074" y="248.5" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">• Consented public maker name</text>
+<text x="1074" y="261.5" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">• Workshop name &amp; public locality</text>
+<text x="1074" y="274.5" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">• District, craft, material, date</text>
+<text x="1074" y="287.5" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">• Append-only event titles &amp; notes</text>
+<text x="1074" y="300.5" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">• Evidence caption + SHA-256</text>
+<text x="1074" y="313.5" font-size="10" font-weight="400" text-anchor="start" fill="#3B4E46">• Trust state &amp; revocation reason</text>
+<rect x="1350" y="162" width="266" height="196" rx="3" fill="#FAF0EC" stroke="#A44832" stroke-width="1.35"/>
+<text x="1364" y="216.5" font-size="12" font-weight="700" text-anchor="start" fill="#1C2924">STRIPPED (Never Public)</text>
+<text x="1364" y="235.5" font-size="10" font-weight="400" text-anchor="start" fill="#7A3525">• artisan.private_phone</text>
+<text x="1364" y="248.5" font-size="10" font-weight="400" text-anchor="start" fill="#7A3525">• artisan.private_address</text>
+<text x="1364" y="261.5" font-size="10" font-weight="400" text-anchor="start" fill="#7A3525">• profile.phone_private / street</text>
+<text x="1364" y="274.5" font-size="10" font-weight="400" text-anchor="start" fill="#7A3525">• KYC notes &amp; identity docs</text>
+<text x="1364" y="287.5" font-size="10" font-weight="400" text-anchor="start" fill="#7A3525">• users.password_hash</text>
+<text x="1364" y="300.5" font-size="10" font-weight="400" text-anchor="start" fill="#7A3525">• Raw JWT / AUTH_SECRET</text>
+<text x="1364" y="313.5" font-size="10" font-weight="400" text-anchor="start" fill="#7A3525">• PROVENANCE_HMAC_SECRET</text>
+<rect x="1060" y="382" width="556" height="76" fill="#F3F1EA" stroke="#CFD5CE" stroke-width="0.9"/>
+<rect x="1060" y="382" width="3.5" height="76" fill="#A44832"/>
+<text x="1073" y="400" font-size="11" font-weight="700" fill="#1C2924">Projection Enforcement (src/server/queries.ts)</text>
+<text x="1073" y="415" font-size="10.2" font-weight="400" fill="#1C2924">getPublicPassport() &amp; getPublicArtisanBySlug() use explicit column</text>
+<text x="1073" y="430" font-size="10.2" font-weight="400" fill="#1C2924">allow-lists so private fields cannot leak into SSR props or QR JSON.</text>
+<rect x="1060" y="558" width="556" height="66" rx="3" fill="#FFFFFF" stroke="#64756B" stroke-width="1.15"/>
+<text x="1338" y="586.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">HTTP Security Headers (next.config.ts)</text>
+<text x="1338" y="605.5" font-size="10" font-weight="400" text-anchor="middle" fill="#52635B">X-Content-Type-Options: nosniff · X-Frame-Options: SAMEORIGIN · camera=(self)</text>
+<rect x="1060" y="638" width="556" height="66" rx="3" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="1338" y="666.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2924">Immutable Audit &amp; Scan Logs</text>
+<text x="1338" y="685.5" font-size="10" font-weight="400" text-anchor="middle" fill="#3B4E46">audit_logs (allocations, transitions, revocations) + qr_scan_events</text>
+<rect x="1060" y="718" width="556" height="56" rx="3" fill="#173F35" stroke="#173F35" stroke-width="1.4"/>
+<text x="1338" y="741.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FAF8F2">Secret Hygiene — Server-Only Gemini &amp; HMAC Keys</text>
+<text x="1338" y="760.5" font-size="10" font-weight="400" text-anchor="middle" fill="#D8E5DC">Zero secrets prefixed NEXT_PUBLIC_; prod connected mode rejects weak defaults</text>
+<rect x="340.5" y="377" width="35" height="18" rx="2" fill="#FAF8F2" stroke="none"/>
+<text x="358" y="389" font-size="9.8" font-weight="600" text-anchor="middle" fill="#A44832">demo</text>
+<rect x="982.25" y="191" width="69.5" height="18" rx="2" fill="#FAF8F2" stroke="none"/>
+<text x="1017" y="203" font-size="9.8" font-weight="600" text-anchor="middle" fill="#173F35">allow-list</text>
+<line x1="36" y1="850" x2="1644" y2="850" stroke="#CFD5CE" stroke-width="1"/>
+<text x="36" y="875.5" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#64756B">LEGEND</text>
+<rect x="100" y="866" width="18" height="12" rx="1.5" fill="#173F35" stroke="#173F35" stroke-width="1.2"/>
+<text x="124" y="875.5" font-size="10.2" fill="#1C2924">Enforced auth / server secret guard</text>
+<rect x="353" y="866" width="18" height="12" rx="1.5" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2"/>
+<text x="377" y="875.5" font-size="10.2" fill="#1C2924">Authorized / allow-listed public view</text>
+<rect x="617.6" y="866" width="18" height="12" rx="1.5" fill="#FAF0EC" stroke="#A44832" stroke-width="1.2"/>
+<text x="641.6" y="875.5" font-size="10.2" fill="#1C2924">Strict exclusion / non-public PII</text>
+<text x="36" y="908" font-size="9.8" fill="#64756B">Cross-workshop RBAC verified in tests/e2e/taana.spec.ts (artisan PATCH /api/artisan/products/prod-noor returns HTTP 403).</text>
+</svg>

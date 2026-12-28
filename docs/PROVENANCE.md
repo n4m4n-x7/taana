@@ -1,6 +1,8 @@
 # Craft Passport & Provenance Integrity
 
-![Passport Verification Sequence](./diagrams/03-passport-verification-sequence.png)
+![Craft Passport Verification & Trust States](./diagrams/03-craft-passport-verification.png)
+
+![QR Provenance Verification Sequence](./diagrams/04-qr-provenance-sequence.png)
 
 ## Honest Trust Model
 

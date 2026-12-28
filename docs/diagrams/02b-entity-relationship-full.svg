@@ -1,0 +1,458 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1020" width="1760" height="1020" font-family="Manrope, DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<defs>
+  <marker id="arr-norm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#64756B"/>
+  </marker>
+  <marker id="arr-pri" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#173F35"/>
+  </marker>
+  <marker id="arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#A44832"/>
+  </marker>
+  <marker id="arr-fut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#7B8980"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1760" height="1020" fill="#FAF8F2"/>
+<rect x="1" y="1" width="1758" height="1018" fill="none" stroke="#CFD5CE" stroke-width="1"/>
+<rect x="1" y="1" width="1758" height="81" fill="#FAF8F2"/>
+<line x1="36" y1="82" x2="1724" y2="82" stroke="#173F35" stroke-width="1.5"/>
+<g transform="translate(36,24)" stroke="#173F35" fill="none" stroke-width="1.4">
+    <rect x="0" y="0" width="22" height="22"/>
+    <line x1="7" y1="3" x2="7" y2="19"/>
+    <line x1="15" y1="3" x2="15" y2="19" stroke="#A44832"/>
+    <line x1="3" y1="8" x2="19" y2="8"/>
+    <line x1="3" y1="14" x2="19" y2="14"/>
+  </g>
+<text x="70" y="34" font-size="11" font-weight="700" letter-spacing="1.8" fill="#173F35">TAANA · DIAGRAM 02B</text>
+<text x="70" y="59" font-size="23" font-weight="700" letter-spacing="-0.4" fill="#1C2924">Entity Relationship Diagram — Full 34-Table Schema</text>
+<text x="1724" y="35" font-size="11.5" font-weight="500" text-anchor="end" fill="#52635B">Complete Drizzle ORM inventory grouped by domain (drizzle/0000_init_taana_schema.sql)</text>
+<text x="1724" y="55" font-size="10.5" text-anchor="end" fill="#64756B">Hack Uttar Pradesh 2026 · Team QUAD · Source-verified architecture</text>
+<g>
+<rect x="36" y="108" width="318" height="774" rx="3" fill="#F3F1EA" stroke="#C7CFC8" stroke-width="1.1"/>
+<rect x="36" y="108" width="318" height="28" rx="3" fill="#E8E6DC"/>
+<rect x="36" y="132" width="318" height="4" fill="#E8E6DC"/>
+<line x1="36" y1="136" x2="354" y2="136" stroke="#C7CFC8" stroke-width="0.9"/>
+<text x="48" y="126" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#1C2924">IDENTITY &amp; ACCESS (5 TABLES)</text>
+</g>
+<g>
+<rect x="374" y="108" width="318" height="774" rx="3" fill="#EDF3EE" stroke="#AEC0B3" stroke-width="1.2"/>
+<rect x="374" y="108" width="318" height="28" rx="3" fill="#DDE8DF"/>
+<rect x="374" y="132" width="318" height="4" fill="#DDE8DF"/>
+<line x1="374" y1="136" x2="692" y2="136" stroke="#AEC0B3" stroke-width="0.9"/>
+<text x="386" y="126" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#173F35">ODOP &amp; CATALOGUE (9 TABLES)</text>
+</g>
+<g>
+<rect x="712" y="108" width="318" height="774" rx="3" fill="#F3F1EA" stroke="#C7CFC8" stroke-width="1.1"/>
+<rect x="712" y="108" width="318" height="28" rx="3" fill="#E8E6DC"/>
+<rect x="712" y="132" width="318" height="4" fill="#E8E6DC"/>
+<line x1="712" y1="136" x2="1030" y2="136" stroke="#C7CFC8" stroke-width="0.9"/>
+<text x="724" y="126" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#1C2924">PROVENANCE &amp; TRUST (5 TABLES)</text>
+</g>
+<g>
+<rect x="1050" y="108" width="334" height="774" rx="3" fill="#EDF3EE" stroke="#AEC0B3" stroke-width="1.2"/>
+<rect x="1050" y="108" width="334" height="28" rx="3" fill="#DDE8DF"/>
+<rect x="1050" y="132" width="334" height="4" fill="#DDE8DF"/>
+<line x1="1050" y1="136" x2="1384" y2="136" stroke="#AEC0B3" stroke-width="0.9"/>
+<text x="1062" y="126" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#173F35">WHOLESALE &amp; ORDERS (11 TABLES)</text>
+</g>
+<g>
+<rect x="1404" y="108" width="320" height="774" rx="3" fill="#F3F1EA" stroke="#C7CFC8" stroke-width="1.1"/>
+<rect x="1404" y="108" width="320" height="28" rx="3" fill="#E8E6DC"/>
+<rect x="1404" y="132" width="320" height="4" fill="#E8E6DC"/>
+<line x1="1404" y1="136" x2="1724" y2="136" stroke="#C7CFC8" stroke-width="0.9"/>
+<text x="1416" y="126" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#1C2924">COMMERCE &amp; AUDIT (4 TABLES)</text>
+</g>
+<polyline points="195,222 195,242" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="195,348 195,368" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="336,295 364,295 364,470 392,470" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="533,228 533,244" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="533,316 533,332" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="533,418 533,434" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="533,506 533,522" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="533,606 533,622" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="674,834 696,834 696,206 730,206" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="871,256 871,278" fill="none" stroke="#A44832" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-acc)"/>
+<polyline points="871,384 871,406" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="871,492 871,514" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="871,600 871,622" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="674,375 702,375 702,144 1042,144 1042,185 1068,185" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<polyline points="1217,282 1217,292" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="1217,350 1217,360" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="1217,418 1217,428" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="1217,486 1217,496" fill="none" stroke="#64756B" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-norm)"/>
+<polyline points="1217,626 1217,636" fill="none" stroke="#A44832" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arr-acc)"/>
+<polyline points="1366,460 1394,460 1394,492 1422,492" fill="none" stroke="#173F35" stroke-width="1.65" stroke-linejoin="miter" marker-end="url(#arr-pri)"/>
+<g>
+<rect x="54" y="156" width="282" height="66" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="54" y="156" width="282" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="54" y="177" width="282" height="3" fill="#DDE8DF"/>
+<text x="63" y="171.5" font-size="10.5" font-weight="700" fill="#173F35">roles</text>
+<text x="62" y="193" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="80" y="193" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">code (BUYER|ARTISAN|...)</text>
+<text x="63" y="209" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">label_en</text>
+<text x="329" y="209" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+</g>
+<g>
+<rect x="54" y="242" width="282" height="106" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="54" y="242" width="282" height="24" rx="2" fill="#173F35"/>
+<rect x="54" y="263" width="282" height="3" fill="#173F35"/>
+<text x="63" y="257.5" font-size="10.5" font-weight="700" fill="#FAF8F2">users</text>
+<text x="62" y="279" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="80" y="279" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="329" y="279" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="63" y="295" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">email (uq) · password_hash</text>
+<text x="62" y="311" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="80" y="311" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">role → roles.code</text>
+<text x="63" y="327" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">is_demo_account</text>
+<text x="329" y="327" font-size="8.5" text-anchor="end" fill="#64756B">bool</text>
+</g>
+<g>
+<rect x="54" y="368" width="282" height="80" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="54" y="368" width="282" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="54" y="389" width="282" height="3" fill="#DDE8DF"/>
+<text x="63" y="383.5" font-size="10.5" font-weight="700" fill="#173F35">profiles</text>
+<text x="62" y="405" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="80" y="405" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">user_id → users.id</text>
+<text x="329" y="405" font-size="8.5" text-anchor="end" fill="#64756B">1:1</text>
+<text x="63" y="421" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">phone_private · city</text>
+</g>
+<g>
+<rect x="54" y="468" width="282" height="82" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="54" y="468" width="282" height="24" rx="2" fill="#5D6B62"/>
+<rect x="54" y="489" width="282" height="3" fill="#5D6B62"/>
+<text x="63" y="483.5" font-size="10.5" font-weight="700" fill="#FAF8F2">accounts (future OAuth)</text>
+<text x="62" y="505" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="80" y="505" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="329" y="505" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="62" y="521" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="80" y="521" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">user_id → users.id</text>
+</g>
+<g>
+<rect x="54" y="570" width="282" height="82" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="54" y="570" width="282" height="24" rx="2" fill="#5D6B62"/>
+<rect x="54" y="591" width="282" height="3" fill="#5D6B62"/>
+<text x="63" y="585.5" font-size="10.5" font-weight="700" fill="#FAF8F2">sessions (JWT used active)</text>
+<text x="62" y="607" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="80" y="607" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="329" y="607" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="62" y="623" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="80" y="623" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">user_id → users.id</text>
+</g>
+<rect x="54" y="690" width="282" height="158" fill="#F3F1EA" stroke="#CFD5CE" stroke-width="0.9"/>
+<rect x="54" y="690" width="3.5" height="158" fill="#173F35"/>
+<text x="67" y="708" font-size="11" font-weight="700" fill="#1C2924">Active Auth Note</text>
+<text x="67" y="723" font-size="10.2" font-weight="400" fill="#1C2924">Runtime uses signed HS256</text>
+<text x="67" y="738" font-size="10.2" font-weight="400" fill="#1C2924">JWT cookies via jose.</text>
+<text x="67" y="753" font-size="10.2" font-weight="400" fill="#1C2924">accounts &amp; sessions tables</text>
+<text x="67" y="768" font-size="10.2" font-weight="400" fill="#1C2924">are provisioned for future</text>
+<text x="67" y="783" font-size="10.2" font-weight="400" fill="#1C2924">Auth.js / OAuth adapter.</text>
+<g>
+<rect x="392" y="156" width="282" height="72" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="392" y="156" width="282" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="392" y="177" width="282" height="3" fill="#DDE8DF"/>
+<text x="401" y="171.5" font-size="10.5" font-weight="700" fill="#173F35">districts</text>
+<text x="400" y="193" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="418" y="193" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="667" y="193" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="401" y="209" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">slug (uq) · odop_product</text>
+</g>
+<g>
+<rect x="392" y="244" width="282" height="72" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="392" y="244" width="282" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="392" y="265" width="282" height="3" fill="#DDE8DF"/>
+<text x="401" y="259.5" font-size="10.5" font-weight="700" fill="#173F35">crafts</text>
+<text x="400" y="281" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="418" y="281" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="667" y="281" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="400" y="297" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="418" y="297" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">district_id · gi_registered</text>
+</g>
+<g>
+<rect x="392" y="332" width="282" height="86" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="392" y="332" width="282" height="24" rx="2" fill="#173F35"/>
+<rect x="392" y="353" width="282" height="3" fill="#173F35"/>
+<text x="401" y="347.5" font-size="10.5" font-weight="700" fill="#FAF8F2">workshops</text>
+<text x="400" y="369" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="418" y="369" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="667" y="369" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="400" y="385" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="418" y="385" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">district_id · craft_id</text>
+<text x="400" y="401" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="418" y="401" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">manager_user_id</text>
+</g>
+<g>
+<rect x="392" y="434" width="282" height="72" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="392" y="434" width="282" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="392" y="455" width="282" height="3" fill="#DDE8DF"/>
+<text x="401" y="449.5" font-size="10.5" font-weight="700" fill="#173F35">workshop_members</text>
+<text x="400" y="471" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="418" y="471" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="667" y="471" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="400" y="487" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="418" y="487" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">workshop_id · user_id</text>
+<text x="667" y="487" font-size="8.5" text-anchor="end" fill="#64756B">uq</text>
+</g>
+<g>
+<rect x="392" y="522" width="282" height="84" rx="2" fill="#FFFFFF" stroke="#A44832" stroke-width="1.2"/>
+<rect x="392" y="522" width="282" height="24" rx="2" fill="#A44832"/>
+<rect x="392" y="543" width="282" height="3" fill="#A44832"/>
+<text x="401" y="537.5" font-size="10.5" font-weight="700" fill="#FAF8F2">artisans (PII split)</text>
+<text x="400" y="559" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="418" y="559" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="667" y="559" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="400" y="575" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="418" y="575" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">user_id · workshop_id</text>
+<text x="401" y="591" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">public_name vs private_*</text>
+</g>
+<g>
+<rect x="392" y="622" width="282" height="84" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="392" y="622" width="282" height="24" rx="2" fill="#173F35"/>
+<rect x="392" y="643" width="282" height="3" fill="#173F35"/>
+<text x="401" y="637.5" font-size="10.5" font-weight="700" fill="#FAF8F2">products</text>
+<text x="400" y="659" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="418" y="659" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="667" y="659" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="400" y="675" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="418" y="675" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">artisan · workshop · craft</text>
+<text x="401" y="691" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">retail/wholesale_paise</text>
+</g>
+<g>
+<rect x="392" y="722" width="136" height="68" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="392" y="722" width="136" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="392" y="743" width="136" height="3" fill="#DDE8DF"/>
+<text x="401" y="737.5" font-size="10.5" font-weight="700" fill="#173F35">product_images</text>
+<text x="400" y="759" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="418" y="759" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">product_id</text>
+<text x="401" y="775" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">url</text>
+</g>
+<g>
+<rect x="538" y="722" width="136" height="68" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="538" y="722" width="136" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="538" y="743" width="136" height="3" fill="#DDE8DF"/>
+<text x="547" y="737.5" font-size="10.5" font-weight="700" fill="#173F35">product_variants</text>
+<text x="546" y="759" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="564" y="759" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">product_id</text>
+<text x="547" y="775" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">sku/price</text>
+</g>
+<g>
+<rect x="392" y="804" width="282" height="60" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="392" y="804" width="282" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="392" y="825" width="282" height="3" fill="#DDE8DF"/>
+<text x="401" y="819.5" font-size="10.5" font-weight="700" fill="#173F35">product_instances</text>
+<text x="400" y="841" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="418" y="841" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">product · workshop · artisan</text>
+</g>
+<g>
+<rect x="730" y="156" width="282" height="100" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="730" y="156" width="282" height="24" rx="2" fill="#173F35"/>
+<rect x="730" y="177" width="282" height="3" fill="#173F35"/>
+<text x="739" y="171.5" font-size="10.5" font-weight="700" fill="#FAF8F2">craft_passports</text>
+<text x="738" y="193" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="756" y="193" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id · public_id (uq)</text>
+<text x="738" y="209" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="756" y="209" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">instance_id · product_id</text>
+<text x="739" y="225" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">trust_status · is_revoked</text>
+</g>
+<g>
+<rect x="730" y="278" width="282" height="106" rx="2" fill="#FFFFFF" stroke="#A44832" stroke-width="1.2"/>
+<rect x="730" y="278" width="282" height="24" rx="2" fill="#A44832"/>
+<rect x="730" y="299" width="282" height="3" fill="#A44832"/>
+<text x="739" y="293.5" font-size="10.5" font-weight="700" fill="#FAF8F2">provenance_events</text>
+<text x="738" y="315" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="756" y="315" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id · (passport_id, seq)</text>
+<text x="1005" y="315" font-size="8.5" text-anchor="end" fill="#64756B">uq</text>
+<text x="738" y="331" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="756" y="331" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">issuer_user_id</text>
+<text x="739" y="347" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">prev/event_hash · hmac</text>
+</g>
+<g>
+<rect x="730" y="406" width="282" height="86" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="730" y="406" width="282" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="730" y="427" width="282" height="3" fill="#DDE8DF"/>
+<text x="739" y="421.5" font-size="10.5" font-weight="700" fill="#173F35">evidence_files</text>
+<text x="738" y="443" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="756" y="443" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">passport_id · event_id</text>
+<text x="739" y="459" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">sha256_digest · url</text>
+</g>
+<g>
+<rect x="730" y="514" width="282" height="86" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="730" y="514" width="282" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="730" y="535" width="282" height="3" fill="#DDE8DF"/>
+<text x="739" y="529.5" font-size="10.5" font-weight="700" fill="#173F35">verification_requests</text>
+<text x="738" y="551" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="756" y="551" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">passport_id · workshop_id</text>
+<text x="738" y="567" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="756" y="567" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">requested_by · reviewer</text>
+</g>
+<g>
+<rect x="730" y="622" width="282" height="86" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="730" y="622" width="282" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="730" y="643" width="282" height="3" fill="#DDE8DF"/>
+<text x="739" y="637.5" font-size="10.5" font-weight="700" fill="#173F35">qr_scan_events</text>
+<text x="738" y="659" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="756" y="659" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">passport_id (nullable)</text>
+<text x="739" y="675" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">outcome · suspicious_flag</text>
+</g>
+<rect x="730" y="740" width="282" height="120" fill="#F3F1EA" stroke="#CFD5CE" stroke-width="0.9"/>
+<rect x="730" y="740" width="3.5" height="120" fill="#A44832"/>
+<text x="743" y="758" font-size="11" font-weight="700" fill="#1C2924">Not a Public Blockchain</text>
+<text x="743" y="773" font-size="10.2" font-weight="400" fill="#1C2924">Hash chain &amp; HMAC-SHA256</text>
+<text x="743" y="788" font-size="10.2" font-weight="400" fill="#1C2924">execute inside Node.js</text>
+<text x="743" y="803" font-size="10.2" font-weight="400" fill="#1C2924">crypto and persist in</text>
+<text x="743" y="818" font-size="10.2" font-weight="400" fill="#1C2924">PostgreSQL rows.</text>
+<g>
+<rect x="1068" y="156" width="298" height="58" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1068" y="156" width="298" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1068" y="177" width="298" height="3" fill="#DDE8DF"/>
+<text x="1077" y="171.5" font-size="10.5" font-weight="700" fill="#173F35">workshop_capacity</text>
+<text x="1076" y="193" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="193" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">workshop_id · week_start (uq)</text>
+</g>
+<g>
+<rect x="1068" y="224" width="298" height="58" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1068" y="224" width="298" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1068" y="245" width="298" height="3" fill="#DDE8DF"/>
+<text x="1077" y="239.5" font-size="10.5" font-weight="700" fill="#173F35">wholesale_requests</text>
+<text x="1076" y="261" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="261" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">buyer_user_id · craft_id · dist</text>
+</g>
+<g>
+<rect x="1068" y="292" width="298" height="58" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1068" y="292" width="298" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1068" y="313" width="298" height="3" fill="#DDE8DF"/>
+<text x="1077" y="307.5" font-size="10.5" font-weight="700" fill="#173F35">quotes</text>
+<text x="1076" y="329" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="329" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">wholesale_request_id · buyer</text>
+</g>
+<g>
+<rect x="1068" y="360" width="298" height="58" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1068" y="360" width="298" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1068" y="381" width="298" height="3" fill="#DDE8DF"/>
+<text x="1077" y="375.5" font-size="10.5" font-weight="700" fill="#173F35">quote_items</text>
+<text x="1076" y="397" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="397" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">quote_id · workshop_id</text>
+</g>
+<g>
+<rect x="1068" y="428" width="298" height="58" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1068" y="428" width="298" height="24" rx="2" fill="#173F35"/>
+<rect x="1068" y="449" width="298" height="3" fill="#173F35"/>
+<text x="1077" y="443.5" font-size="10.5" font-weight="700" fill="#FAF8F2">orders</text>
+<text x="1076" y="465" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="465" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">buyer · wholesale_req · quote</text>
+</g>
+<g>
+<rect x="1068" y="496" width="298" height="58" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1068" y="496" width="298" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1068" y="517" width="298" height="3" fill="#DDE8DF"/>
+<text x="1077" y="511.5" font-size="10.5" font-weight="700" fill="#173F35">order_items</text>
+<text x="1076" y="533" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="533" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">order_id · product_id</text>
+</g>
+<g>
+<rect x="1068" y="564" width="298" height="62" rx="2" fill="#FFFFFF" stroke="#A44832" stroke-width="1.2"/>
+<rect x="1068" y="564" width="298" height="24" rx="2" fill="#A44832"/>
+<rect x="1068" y="585" width="298" height="3" fill="#A44832"/>
+<text x="1077" y="579.5" font-size="10.5" font-weight="700" fill="#FAF8F2">order_allocations</text>
+<text x="1076" y="601" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="601" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">wholesale_req · order · workshop</text>
+</g>
+<g>
+<rect x="1068" y="636" width="298" height="62" rx="2" fill="#FFFFFF" stroke="#A44832" stroke-width="1.2"/>
+<rect x="1068" y="636" width="298" height="24" rx="2" fill="#A44832"/>
+<rect x="1068" y="657" width="298" height="3" fill="#A44832"/>
+<text x="1077" y="651.5" font-size="10.5" font-weight="700" fill="#FAF8F2">capacity_reservations</text>
+<text x="1076" y="673" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="673" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">allocation_id · workshop_id</text>
+</g>
+<g>
+<rect x="1068" y="708" width="298" height="56" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1068" y="708" width="298" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1068" y="729" width="298" height="3" fill="#DDE8DF"/>
+<text x="1077" y="723.5" font-size="10.5" font-weight="700" fill="#173F35">production_updates</text>
+<text x="1076" y="745" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="745" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">order_id · allocation_id · actor</text>
+</g>
+<g>
+<rect x="1068" y="774" width="144" height="56" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1068" y="774" width="144" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1068" y="795" width="144" height="3" fill="#DDE8DF"/>
+<text x="1077" y="789.5" font-size="10.5" font-weight="700" fill="#173F35">payments</text>
+<text x="1076" y="811" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1094" y="811" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">order_id (DEMO)</text>
+</g>
+<g>
+<rect x="1222" y="774" width="144" height="56" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1222" y="774" width="144" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1222" y="795" width="144" height="3" fill="#DDE8DF"/>
+<text x="1231" y="789.5" font-size="10.5" font-weight="700" fill="#173F35">shipments</text>
+<text x="1230" y="811" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1248" y="811" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">order_id (DAP)</text>
+</g>
+<g>
+<rect x="1422" y="156" width="284" height="78" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1422" y="156" width="284" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1422" y="177" width="284" height="3" fill="#DDE8DF"/>
+<text x="1431" y="171.5" font-size="10.5" font-weight="700" fill="#173F35">wishlists</text>
+<text x="1430" y="193" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="1448" y="193" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="1699" y="193" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="1430" y="209" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1448" y="209" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">user_id · product_id</text>
+<text x="1699" y="209" font-size="8.5" text-anchor="end" fill="#64756B">uq</text>
+</g>
+<g>
+<rect x="1422" y="254" width="284" height="78" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1422" y="254" width="284" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1422" y="275" width="284" height="3" fill="#DDE8DF"/>
+<text x="1431" y="269.5" font-size="10.5" font-weight="700" fill="#173F35">cart_items</text>
+<text x="1430" y="291" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="1448" y="291" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id · qty &gt; 0 check</text>
+<text x="1430" y="307" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1448" y="307" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">user_id · product_id</text>
+<text x="1699" y="307" font-size="8.5" text-anchor="end" fill="#64756B">uq</text>
+</g>
+<g>
+<rect x="1422" y="352" width="284" height="78" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1422" y="352" width="284" height="24" rx="2" fill="#DDE8DF"/>
+<rect x="1422" y="373" width="284" height="3" fill="#DDE8DF"/>
+<text x="1431" y="367.5" font-size="10.5" font-weight="700" fill="#173F35">notifications</text>
+<text x="1430" y="389" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="1448" y="389" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="1699" y="389" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="1430" y="405" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1448" y="405" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">user_id · is_read</text>
+</g>
+<g>
+<rect x="1422" y="450" width="284" height="86" rx="2" fill="#FFFFFF" stroke="#173F35" stroke-width="1.2"/>
+<rect x="1422" y="450" width="284" height="24" rx="2" fill="#173F35"/>
+<rect x="1422" y="471" width="284" height="3" fill="#173F35"/>
+<text x="1431" y="465.5" font-size="10.5" font-weight="700" fill="#FAF8F2">audit_logs</text>
+<text x="1430" y="487" font-size="8.5" font-weight="700" fill="#173F35">PK</text>
+<text x="1448" y="487" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">id</text>
+<text x="1699" y="487" font-size="8.5" text-anchor="end" fill="#64756B">text</text>
+<text x="1430" y="503" font-size="8.5" font-weight="700" fill="#A44832">FK</text>
+<text x="1448" y="503" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">actor_user_id (set null)</text>
+<text x="1431" y="519" font-size="9.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" fill="#1C2924">action · entity · metadata</text>
+</g>
+<rect x="1422" y="576" width="284" height="170" fill="#F3F1EA" stroke="#CFD5CE" stroke-width="0.9"/>
+<rect x="1422" y="576" width="3.5" height="170" fill="#173F35"/>
+<text x="1435" y="594" font-size="11" font-weight="700" fill="#1C2924">Table Count Verification</text>
+<text x="1435" y="609" font-size="10.2" font-weight="400" fill="#1C2924">5  Identity &amp; Access</text>
+<text x="1435" y="624" font-size="10.2" font-weight="400" fill="#1C2924">9  ODOP &amp; Catalogue</text>
+<text x="1435" y="639" font-size="10.2" font-weight="400" fill="#1C2924">5  Provenance &amp; Trust</text>
+<text x="1435" y="654" font-size="10.2" font-weight="400" fill="#1C2924">11 Wholesale &amp; Orders</text>
+<text x="1435" y="669" font-size="10.2" font-weight="400" fill="#1C2924">4  Commerce &amp; Audit</text>
+<text x="1435" y="684" font-size="10.2" font-weight="400" fill="#1C2924">────────────────────────</text>
+<text x="1435" y="699" font-size="10.2" font-weight="400" fill="#1C2924">34 Total pgTable() exports</text>
+<text x="1435" y="714" font-size="10.2" font-weight="400" fill="#1C2924">Source: src/db/schema.ts</text>
+<line x1="36" y1="950" x2="1724" y2="950" stroke="#CFD5CE" stroke-width="1"/>
+<text x="36" y="975.5" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#64756B">LEGEND</text>
+<rect x="100" y="966" width="18" height="12" rx="1.5" fill="#173F35" stroke="#173F35" stroke-width="1.2"/>
+<text x="124" y="975.5" font-size="10.2" fill="#1C2924">Core root table</text>
+<rect x="237" y="966" width="18" height="12" rx="1.5" fill="#A44832" stroke="#A44832" stroke-width="1.2"/>
+<text x="261" y="975.5" font-size="10.2" fill="#1C2924">Integrity / PII / lock table</text>
+<rect x="449.4" y="966" width="18" height="12" rx="1.5" fill="#F4F2EC" stroke="#7B8980" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="473.4" y="975.5" font-size="10.2" fill="#1C2924">Schema ready (not active driver)</text>
+<text x="36" y="1008" font-size="9.8" fill="#64756B">All 34 pgTable() exports verified directly from src/db/schema.ts (5 + 9 + 5 + 11 + 4 = 34).</text>
+</svg>
