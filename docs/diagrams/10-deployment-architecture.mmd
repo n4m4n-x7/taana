@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph Demo["Implemented Local Demo Mode (DATABASE_URL unset)"]
+    D1["Next.js Server (Node 22)"] --> D2[("PGlite ./.taana-data/pgdata")]
+    D1 --> D3["Local Disk ./public/uploads"]
+  end
+
+  subgraph Prod["Proposed Production Deployment (Connected Mode)"]
+    GH["GitHub Actions CI (Lint, TSC, Vitest, Build)"] --> V["Vercel (bom1 Region)"]
+    V --> N[("Neon Serverless PostgreSQL (Pooled TLS)")]
+    V --> B["Vercel Blob Object Storage"]
+    V -.-> G["Google Gemini API (@google/genai)"]
+  end

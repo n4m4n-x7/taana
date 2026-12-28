@@ -1,0 +1,35 @@
+flowchart TB
+  subgraph Clients["Users & Browsers"]
+    B["Buyer (Domestic / Export)"]
+    A["Artisan Mobile (Hindi / EN)"]
+    C["Cooperative Manager"]
+    R["Verification Reviewer"]
+  end
+
+  subgraph NextApp["Next.js 16 App Router (Node Runtime)"]
+    UI["42 Server & Client Pages"]
+    API["33 REST API Route Handlers"]
+    Auth["JWT Cookie + bcrypt + RBAC"]
+    Engine["Deterministic Capacity Engine"]
+    Prov["SHA-256 + HMAC Integrity"]
+    QR["QR Code Generator (SVG / PNG)"]
+  end
+
+  subgraph Storage["Data & Optional External Services"]
+    DB[("PostgreSQL (Neon Connected / PGlite Demo)")]
+    Obj["Object Storage (Local Demo / Vercel Blob)"]
+    AI["Google Gemini (@google/genai · Optional)"]
+  end
+
+  B --> UI
+  A --> UI
+  C --> UI
+  R --> UI
+  UI --> API
+  API --> Auth
+  API --> Engine
+  API --> Prov
+  API --> QR
+  API --> DB
+  API --> Obj
+  API -. "Optional (Server-Only)" .-> AI

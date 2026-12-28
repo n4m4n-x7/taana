@@ -1,36 +1,161 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+![TAANA Banner](./public/brand/taana-banner.svg)
 
-## Getting Started
+# TAANA — Craft Commerce & Provenance for Uttar Pradesh
 
-First, run the development server:
+**Made by hand. Known by name.**
+
+TAANA is a functional, full-stack craft commerce, product provenance, and capacity-aware wholesale platform built for **Hack Uttar Pradesh 2026 — Problem Statement 02 (ODOP & Cultural Heritage Tech)**. It centers on **Lucknow Chikankari** and demonstrates seven additional Uttar Pradesh One District One Product (ODOP) districts.
+
+## Hackathon & Team
+
+- **Hackathon:** Hack Uttar Pradesh 2026 (Problem Statement 02 — ODOP & Cultural Heritage Tech)
+- **Team:** QUAD
+- **Institution:** Centre for Advanced Studies, AKTU Lucknow
+
+| Member | Role |
+| --- | --- |
+| Vikki Kharwar | Team Leader and Product |
+| Shivam Shukla | Backend and Architecture |
+| Shubh Rai | Frontend and User Experience |
+| Nishant Kumar | Quality Engineering and Deployment |
+
+## Problem & Target Audience
+
+TAANA addresses five operational challenges facing micro-scale ODOP artisans, cooperatives, and domestic/international buyers:
+1. Difficulty tracing a handmade piece back to its workshop and craftsperson.
+2. Limited visibility into weekly artisan production capacity.
+3. Inability of a single small household workshop to fulfil large wholesale orders alone.
+4. Lack of transparent stage-by-stage production and dispatch tracking.
+5. Language and digital literacy barriers for Hindi-speaking makers.
+
+## Product Screenshots (Captured from Running Build)
+
+| Desktop Editorial Homepage | Mobile Homepage (390px) |
+| --- | --- |
+| ![Homepage desktop](./docs/screenshots/01-homepage-desktop.png) | ![Homepage mobile](./docs/screenshots/02-homepage-mobile.png) |
+
+| Lucknow Marketplace | Craft Passport & QR Verification |
+| --- | --- |
+| ![Marketplace](./docs/screenshots/03-marketplace-lucknow.png) | ![Craft Passport](./docs/screenshots/04-craft-passport.png) |
+
+| Cooperative Allocation Engine | Artisan Hindi Workspace (Mobile) |
+| --- | --- |
+| ![Allocation engine](./docs/screenshots/06-cooperative-allocation.png) | ![Artisan Hindi mobile](./docs/screenshots/07-artisan-hindi-mobile.png) |
+
+| Distributed 60-Piece Order Timeline | Unknown QR Safety Handling |
+| --- | --- |
+| ![Distributed order](./docs/screenshots/08-buyer-distributed-order.png) | ![Unknown QR verify](./docs/screenshots/05-verify-unknown.png) |
+
+## Working Demonstration Instructions
+
+1. Start the app locally (`npm run dev` or `npm run build && npm run start`).
+2. Visit `/demo` and explore four isolated fictional roles (**no public admin access**):
+   - **Buyer (London Boutique):** Inspect `ord-whl-60-live` (`60 ordered · 42 completed · 12 quality review · 6 in production`).
+   - **Cooperative Manager:** Open `/cooperative/allocation`, select `WHL-2026-0101` (60 Chikankari kurtas in 30 days, ₹2,500 budget), and run the deterministic capacity engine.
+   - **Artisan (Hindi mobile):** Opens in हिन्दी with large touch controls to accept proposals, edit weekly capacity, log progress, and print QR labels.
+   - **Verification Reviewer:** Approve evidence upgrades or revoke identifiers on `/admin/verifications`.
+3. Test QR verification states on `/verify`:
+   - `LKO-CHK-2026-0042` (Cooperative reviewed, 8 append-only hash-chained steps)
+   - `LKO-CHK-2026-0043` (Independently verified demo record)
+   - `LKO-CHK-2026-0099` (Revoked identifier)
+   - `UNKNOWN-FAKE-404` (Unknown identifier + suspicious scan report)
+
+## Core Differentiators
+
+- **Honest Craft Passport (Not Fake Blockchain):** Append-only PostgreSQL event log verified with SHA-256 chaining and HMAC-SHA256 via Node.js `crypto`. Distinct trust states (`SELF_DECLARED`, `COOPERATIVE_REVIEWED`, `INDEPENDENTLY_VERIFIED`, `UNDER_REVIEW`, `REVOKED`, `UNKNOWN`).
+- **Deterministic Capacity-Aware Wholesale Engine:** Zero LLM arithmetic. Filters workshops by craft, district, material, quality tier, and budget, honors Mon–Sat schedules, committed reservations, and finishing buffers, and calculates shortfalls plus earliest feasible dates. Atomic SQL conditional updates prevent double booking; cancellations restore capacity.
+- **Hindi-First Artisan Workspace:** Mobile-friendly touch controls in natural Devanagari Hindi (`मेरे उत्पाद`, `नए ऑर्डर`, `उत्पादन क्षमता`, `क्यूआर कोड डाउनलोड करें`) with optional Gemini listing assistance and complete manual fallback.
+
+## System Architecture Diagram
+
+![High-Level System Architecture](./docs/diagrams/01-system-architecture.png)
+
+All 12 editable Mermaid sources, SVGs, and high-DPI PNGs live in [`docs/diagrams/`](./docs/diagrams/README.md).
+
+## Technology Stack
+
+- **Frontend:** Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), Tailwind CSS v4, Radix UI primitives, Lucide icons, Motion for React, React Hook Form, Zod, Recharts, self-hosted `@fontsource` Instrument Serif, Manrope, and Noto Sans Devanagari.
+- **Backend & Data:** Next.js Node.js runtime Route Handlers (33 endpoints), Drizzle ORM, Neon serverless PostgreSQL (`@neondatabase/serverless` / `pg` pooled TLS) for connected mode, and explicit embedded local PostgreSQL (`@electric-sql/pglite`) for demonstration mode.
+- **AI:** Official `@google/genai` SDK (server-only, reads `GEMINI_API_KEY` and `GEMINI_MODEL`, Zod-validated JSON output, graceful manual fallback when unconfigured).
+- **QR & Testing:** `qrcode` (SVG/PNG generation), `jsqr` (client-side camera decoding + manual fallback), Vitest (unit & PGlite concurrency tests), Playwright (E2E against real Chrome).
+
+## Database Overview
+
+34 normalized PostgreSQL tables defined in [`src/db/schema.ts`](./src/db/schema.ts) and version-controlled in [`drizzle/0000_init_taana_schema.sql`](./drizzle/0000_init_taana_schema.sql). See [`docs/DATABASE.md`](./docs/DATABASE.md) and [`docs/diagrams/02-database-erd.png`](./docs/diagrams/02-database-erd.png).
+
+## Installation & Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci --legacy-peer-deps
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Local Explicit Demonstration Mode (Zero External Credentials)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+When `DATABASE_URL` is unset, TAANA explicitly runs in **Demonstration Mode** backed by local embedded PostgreSQL (`@electric-sql/pglite`) persisted under `./.taana-data/pgdata`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
 
-## Learn More
+### Neon Serverless PostgreSQL Setup (Connected Mode)
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a Neon PostgreSQL database project and copy the pooled connection string to `DATABASE_URL` (and optional direct string to `DIRECT_DATABASE_URL`).
+2. Set `TAANA_MODE=connected`, `AUTH_SECRET`, and `PROVENANCE_HMAC_SECRET` (minimum 16 chars; 32+ random bytes recommended).
+3. Run `npm run db:migrate && npm run db:seed`. TAANA **refuses to silently substitute demo data** if connected mode fails.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Gemini AI Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Set `GEMINI_API_KEY` and a currently supported stable `GEMINI_MODEL` (for example `gemini-2.5-flash`) exclusively on the server (never `NEXT_PUBLIC_`). No model ID is hardcoded.
 
-## Deploy on Vercel
+### Seed Instructions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`npm run db:seed` runs idempotently (`onConflictDoNothing`), populating 8 UP ODOP districts, 8 crafts, 11 workshops (4 Lucknow), 12 fictional artisans, 24 products, 20 Craft Passports, 8 wholesale requests, and 12 orders.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Test Commands
+
+```bash
+npm run lint
+npm run typecheck
+npm run test:unit      # Vitest unit + real PostgreSQL concurrency integration tests
+npm run build          # Production Next.js build
+npm run test:e2e       # Playwright E2E against running production server
+npm run diagrams       # Regenerate all 12 Mermaid .mmd/.svg/.png diagrams
+```
+
+## Deployment Instructions
+
+Vercel-compatible configuration is included in [`vercel.json`](./vercel.json) (`bom1` Mumbai region). See [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) for environment setup, Neon pooling, and CI pipeline details ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)).
+
+## Security & Privacy Considerations
+
+- Private artisan phone numbers, home addresses, and KYC notes are isolated in private tables/columns and never returned on public `/passport` or `/verify` endpoints.
+- Passwords hashed with `bcryptjs`; sessions stored in `HttpOnly`, `SameSite=Lax` HS256 JWT cookies via `jose`.
+- `/demo` switching strictly excludes `ADMIN`.
+- See [`SECURITY.md`](./SECURITY.md).
+
+## Current Limitations & Roadmap
+
+- No live payment gateway processing (simulated demo ledger only).
+- Indicative fixed currency conversion & export freight estimates (not live FX/carrier APIs).
+- Not a public blockchain; hash-chain integrity is server-attested inside PostgreSQL.
+- No SMS/WhatsApp OTP or voice-note transcription yet (planned in [`docs/PILOT_PLAN.md`](./docs/PILOT_PLAN.md)).
+- Full list in [`docs/LIMITATIONS.md`](./docs/LIMITATIONS.md).
+
+## Team Responsibilities
+
+- **Vikki Kharwar** — Problem discovery, ODOP domain framing, wholesale workflow spec, demo narrative.
+- **Shivam Shukla** — PostgreSQL schema, Drizzle migrations, deterministic allocation engine, RBAC & provenance integrity.
+- **Shubh Rai** — Visual identity, editorial design system, Hindi/English UX, responsive marketplace & artisan screens.
+- **Nishant Kumar** — Automated tests (Vitest/Playwright), CI workflow, deployment config, docs & diagram pipeline.
+
+## References & Third-Party Credits
+
+- See [`docs/REFERENCES.md`](./docs/REFERENCES.md) for ODOP & GI registry sources and package attributions.
+- **Illustrative imagery:** 12 raster craft editorial images were generated specifically for this demonstration with cohesive lighting; 3 district plates (Kannauj, Saharanpur, Gorakhpur) are bespoke local SVG editorial illustrations. None depict real artisans or official government certification marks.
+
+## AI-Assisted Development Disclosure
+
+This repository was developed with AI-assisted coding tools for scaffolding, editorial asset generation, and documentation structuring. All architectural boundaries, deterministic algorithms, SQL migrations, test executions, and verification runs were reviewed and validated directly in this workspace. Runtime Gemini AI integration (`@google/genai`) is strictly optional and separated from financial, capacity, and provenance integrity logic.

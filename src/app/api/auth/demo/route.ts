@@ -11,11 +11,11 @@ import type { UserRole } from "@/lib/order-lifecycle";
  * Isolated demonstration role switcher for hackathon judges on /demo.
  * STRICTLY excludes ADMIN — only maps to fictional sample accounts flagged isDemoAccount=true.
  */
-const DEMO_ROLE_USER_MAP: Record<string, { email: string; redirect: string; defaultLocale?: string }> = {
-  buyer: { email: "buyer@demo.taana.in", redirect: "/buyer" },
+const DEMO_ROLE_USER_MAP: Record<string, { email: string; redirect: string; defaultLocale: string }> = {
+  buyer: { email: "buyer@demo.taana.in", redirect: "/buyer", defaultLocale: "en" },
   artisan: { email: "artisan@demo.taana.in", redirect: "/artisan", defaultLocale: "hi" },
-  cooperative: { email: "coop@demo.taana.in", redirect: "/cooperative" },
-  reviewer: { email: "reviewer@demo.taana.in", redirect: "/admin/verifications" },
+  cooperative: { email: "coop@demo.taana.in", redirect: "/cooperative", defaultLocale: "en" },
+  reviewer: { email: "reviewer@demo.taana.in", redirect: "/admin/verifications", defaultLocale: "en" },
 };
 
 const DemoSchema = z.object({

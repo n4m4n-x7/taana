@@ -15,7 +15,7 @@ const DEMO_ROLES = [
       "Inspect GBP-indicative catalogue prices, view the 60-kurta distributed order timeline, and submit wholesale briefs.",
     target: "/buyer",
     icon: ShoppingBag,
-    switchLocale: false,
+    switchLocale: true,
   },
   {
     key: "artisan" as const,
@@ -35,7 +35,7 @@ const DEMO_ROLES = [
       "Run the deterministic capacity allocation engine on the 60-piece London kurta request across four Lucknow workshops.",
     target: "/cooperative/allocation",
     icon: Layers,
-    switchLocale: false,
+    switchLocale: true,
   },
   {
     key: "reviewer" as const,
@@ -45,7 +45,7 @@ const DEMO_ROLES = [
       "Examine submitted evidence, upgrade Craft Passport trust status, or test revocation without exposing private maker data.",
     target: "/admin/verifications",
     icon: ShieldCheck,
-    switchLocale: false,
+    switchLocale: true,
   },
 ];
 

@@ -1,0 +1,7 @@
+flowchart LR
+  Public["Public Unauthenticated Zone"] -->|"No PII, Consented Name Only"| PassAPI["/api/passports & /api/verify"]
+  DemoSwitch["/demo Role Switch"] -->|"Excludes ADMIN"| Session["HttpOnly HS256 JWT Cookie"]
+  Login["/api/auth/login (bcrypt)"] --> Session
+  Session --> RBAC["Server-Side RBAC & Workshop Ownership Check"]
+  RBAC --> Private["Private Workspace Data & Mutations"]
+  Secrets["Server Env (DATABASE_URL, GEMINI_API_KEY, AUTH_SECRET)"] -. "Never Sent to Client" .-> Private

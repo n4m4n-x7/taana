@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor Buyer
+  participant Scanner as /verify (jsQR or Manual)
+  participant API as GET /api/verify
+  participant DB as PostgreSQL
+  participant Crypto as HMAC Hash-Chain Check
+
+  Buyer->>Scanner: Scan QR tag or enter ID
+  Scanner->>API: Query code & method
+  API->>DB: Lookup craft_passports (public fields only)
+  alt Unknown identifier
+    DB-->>API: Not found
+    API->>DB: Log qr_scan_events (UNKNOWN)
+    API-->>Scanner: Return UNKNOWN + report option
+  else Found record
+    DB-->>API: Passport + append-only provenance_events
+    API->>Crypto: Recompute SHA-256 chain & HMAC-SHA256
+    Crypto-->>API: intact true/false
+    API->>DB: Log qr_scan_events (trust outcome)
+    API-->>Scanner: Return status (Self-declared / Reviewed / Verified / Revoked)
+  end
